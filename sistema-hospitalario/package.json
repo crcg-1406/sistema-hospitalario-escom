@@ -1,0 +1,23 @@
+{
+  "name": "sistema-hospitalario-admision-consulta",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión Hospitalaria - Módulo de Admisión y Consulta General (Equipo 1)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "local": "node server.js --local",
+    "logs": "tail -f logs/accesos.log",
+    "remote": "bash iniciar-remoto.sh",
+    "test": "node test-suite.js"
+  },
+  "keywords": [
+    "hospital",
+    "admision",
+    "consulta-general",
+    "nom-024",
+    "sqlite"
+  ],
+  "author": "Equipo 1 - Admisión y Consulta General",
+  "license": "MIT"
+}

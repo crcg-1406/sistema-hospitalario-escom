@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complejo Hospitalario ESCOM | Admisión y Consulta General</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <header class="top-navbar">
+    <div class="brand">
+      <div class="brand-icon">+</div>
+      <div class="brand-text">
+        <h1>Complejo Hospitalario Privado ESCOM</h1>
+        <span>Sistema de Gestión Hospitalaria — Módulo de Admisión y Consulta General (Equipo 1)</span>
+      </div>
+    </div>
+    <nav class="nav-Mode-switcher">
+      <button class="nav-btn active" onclick="cambiarVistaPrincipal('home')" id="nav-home">
+        Página Principal
+      </button>
+      <button class="nav-btn" onclick="cambiarVistaPrincipal('recepcion')" id="nav-recepcion">
+        Recepcionista (ACT-02)
+      </button>
+      <button class="nav-btn" onclick="cambiarVistaPrincipal('medico')" id="nav-medico">
+        Médico General (ACT-03)
+      </button>
+      <button class="nav-btn" onclick="cambiarVistaPrincipal('paciente')" id="nav-paciente">
+        Portal Paciente (ACT-01)
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- BANNER DE RETROALIMENTACIÓN (MENSAJES Y ERRORES) -->
+    <div id="toast-banner" class="toast-banner">
+      <span id="toast-text"></span>
+      <button class="btn btn-sm btn-light" onclick="cerrarToast()">Cerrar</button>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VISTA 1: PÁGINA PRINCIPAL DEL HOSPITAL (ENFOQUE ADMISIÓN/CONSULTA) -->
+    <!-- ================================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-card">
+        <div>
+          <span class="hero-badge">Módulo 1 · Admisión y Consulta General</span>
+          <h2>Portal Integral de Admisión, Agenda Médica y Consulta General</h2>
+          <p>
+            Gestión centralizada de registro de derechohabientes y dependientes (CURP/RFC), actualización automática de Cartilla Médica por edad, programación de citas sin solapamiento, atención de consulta general, emisión de recetas bajo la norma <strong>NOM-024-SSA3-2012</strong>, referencias a más de 20 especialidades y facturación al egreso.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-light" onclick="cambiarVistaPrincipal('recepcion')">
+              Entrar como Recepcionista
+            </button>
+            <button class="btn btn-secondary" onclick="cambiarVistaPrincipal('medico')">
+              Entrar como Médico General
+            </button>
+            <button class="btn btn-light" onclick="cambiarVistaPrincipal('paciente')">
+              Consultar Cartilla de Paciente
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats-box">
+          <div class="stat-item">
+            <span class="stat-num" id="kpi-pacientes">0</span>
+            <span class="stat-label">Pacientes con Cartilla</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="kpi-citas">0</span>
+            <span class="stat-label">Citas Activas</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="kpi-consultas">0</span>
+            <span class="stat-label">Consultas Atendidas</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="kpi-especialidades">22</span>
+            <span class="stat-label">Especialidades Médicas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Acceso Directo por Actor del Módulo -->
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <h3>ACT-02 · Recepcionista</h3>
+            <span class="badge badge-blue">Admisión y Caja</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+            Registro de pacientes con CURP/RFC y código de parentesco (1 al 5), programación de citas de medicina general (09:00-16:00), citas de especialidad con referencia previa, admisión a urgencias sin cita, reasignación médica por SMS y facturación al egreso.
+          </p>
+          <button class="btn btn-primary" style="width:100%" onclick="cambiarVistaPrincipal('recepcion')">
+            Abrir Panel de Recepción
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>ACT-03 · Médico General</h3>
+            <span class="badge badge-green">Consulta Externa</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+            Revisión de agenda diaria (citas de 15 a 30 min), acceso exclusivo al expediente de sus pacientes asignados, registro clínico y actualización de Cartilla Médica, expedición de Receta NOM-024-SSA3-2012 (72 hrs) y solicitud de referencia a especialidad.
+          </p>
+          <button class="btn btn-secondary" style="width:100%" onclick="cambiarVistaPrincipal('medico')">
+            Abrir Consultorio Médico General
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>ACT-01 · Paciente</h3>
+            <span class="badge badge-purple">Cartilla y Citas</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+            Visualización de Cartilla Médica Digital con clasificación automática por etapa de vida (Infante, Adolescente, Adulto Joven, Mediana Edad, Adulto Mayor), vacunas, historial de citas (sin acceso a notas de expediente) y reprogramación vía Bot SMS.
+          </p>
+          <button class="btn btn-outline" style="width:100%" onclick="cambiarVistaPrincipal('paciente')">
+            Abrir Portal del Paciente
+          </button>
+        </div>
+      </div>
+
+      <!-- Reglas Operativas del Complejo Hospitalario en Página Principal -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Horarios, Tarifas Oficiales y Reglas de Admisión</h3>
+            <span class="badge badge-amber">Complejo Privado</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Servicio / Concepto</th>
+                  <th>Horario / Regla</th>
+                  <th>Costo Oficial (MXN)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Consulta Medicina General</strong></td>
+                  <td>Lunes a Viernes 09:00 a 16:00 hrs (15 a 30 min)</td>
+                  <td><strong>$500.00</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Consulta de Especialidad</strong></td>
+                  <td>L-V 09:00-14:00 y 15:00-20:00 (Requiere Referencia)</td>
+                  <td><strong>$1,200.00 - $2,000.00</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Admisión a Urgencias</strong></td>
+                  <td>24/7 sin cita (Máx. 200 pac/turno, ratio ideal 1:5)</td>
+                  <td><strong>$1,000.00</strong> (con estancia)</td>
+                </tr>
+                <tr>
+                  <td><strong>Hospitalización en Piso</strong></td>
+                  <td>2 cuartos/área (5-10 camas) + Honorarios cada 3 días</td>
+                  <td><strong>$200.00 / día</strong> + Ciclo 3 días</td>
+                </tr>
+                <tr>
+                  <td><strong>Farmacia y Recetas NOM-024</strong></td>
+                  <td>Vigencia 72 hrs naturales (Gral) / Margen 15%-20%</td>
+                  <td>Costo base + 18%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Clasificación Automática de Cartilla y Parentesco</h3>
+            <span class="badge badge-blue">RN-01 y RN-02</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rango de Edad</th>
+                  <th>Categoría Automática de Cartilla</th>
+                  <th>Códigos de Parentesco</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Menos de 12 años (0 - 11)</td>
+                  <td><span class="badge badge-blue">Menores de Edad / Infantes</span></td>
+                  <td><strong>1:</strong> Titular (Derechohabiente)</td>
+                </tr>
+                <tr>
+                  <td>De 12 a 17 años</td>
+                  <td><span class="badge badge-purple">Adolescentes</span></td>
+                  <td><strong>2:</strong> Esposa o Cónyuge</td>
+                </tr>
+                <tr>
+                  <td>De 18 a 39 años</td>
+                  <td><span class="badge badge-green">Adultos Jóvenes</span></td>
+                  <td><strong>3:</strong> Hijos</td>
+                </tr>
+                <tr>
+                  <td>De 40 a 64 años</td>
+                  <td><span class="badge badge-amber">Adultos de Mediana Edad</span></td>
+                  <td><strong>4:</strong> Padres</td>
+                </tr>
+                <tr>
+                  <td>65 años y más</td>
+                  <td><span class="badge badge-red">Adultos Mayores</span></td>
+                  <td><strong>5:</strong> Hermanos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogo de las 22 Especialidades Médicas del Hospital -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Catálogo de Especialidades Médicas (Derivación desde Consulta General)</h3>
+          <span class="badge badge-green">22 Especialidades Activas (Mínimo requerido: 20)</span>
+        </div>
+        <div id="home-especialidades-grid" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISTA 2: MÓDULO DE RECEPCIONISTA (ACT-02)                          -->
+    <!-- ================================================================== -->
+    <section id="view-recepcion" class="view-section">
+      <div class="card" style="background: var(--primary-light); border-color: #93c5fd;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="color:var(--primary-dark); font-size:1.35rem;">Panel de Admisión y Recepción Hospitalaria (ACT-02)</h2>
+            <p style="font-size:0.88rem; color:#334155;">
+              Gestión de pacientes (CURP/RFC + Parentesco), programación de citas generales y de especialidad con referencia, admisión a urgencias y facturación.
+            </p>
+          </div>
+          <span class="badge badge-blue">Rol Activo: Recepcionista</span>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="cambiarSubtab('recepcion', 'rec-pacientes', this)">
+          1. Registro de Pacientes (CURP/Cartilla)
+        </button>
+        <button class="subtab-btn" onclick="cambiarSubtab('recepcion', 'rec-citas', this)">
+          2. Agendar y Reasignar Citas
+        </button>
+        <button class="subtab-btn" onclick="cambiarSubtab('recepcion', 'rec-urgencias', this)">
+          3. Admisión a Urgencias (Sin Cita)
+        </button>
+        <button class="subtab-btn" onclick="cambiarSubtab('recepcion', 'rec-facturacion', this)">
+          4. Pagos y Facturación al Egreso
+        </button>
+      </div>
+
+      <!-- SUBVISTA 2.1: REGISTRO DE PACIENTES -->
+      <div id="rec-pacientes" class="subview active">
+        <div class="card">
+          <div class="card-header">
+            <h3>Alta de Paciente y Asignación Automática de Cartilla Médica (CU-01)</h3>
+            <span class="badge badge-blue">RN-01 · RN-02</span>
+          </div>
+          <form id="form-nuevo-paciente" onsubmit="registrarPaciente(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre Completo del Paciente *</label>
+                <input type="text" class="form-control" id="pac-nombre" required placeholder="Ej. Ana Sofía López Díaz" />
+              </div>
+              <div class="form-group">
+                <label>CURP (18 caracteres) *</label>
+                <input type="text" class="form-control" id="pac-curp" required maxlength="18" placeholder="Ej. LODA950412MDFRRL08" />
+              </div>
+              <div class="form-group">
+                <label>RFC con Homoclave (13 caracteres) *</label>
+                <input type="text" class="form-control" id="pac-rfc" required maxlength="13" placeholder="Ej. LODA950412AB3" />
+              </div>
+              <div class="form-group">
+                <label>Código de Parentesco (RN-01) *</label>
+                <select class="form-control" id="pac-parentesco" required></select>
+              </div>
+              <div class="form-group">
+                <label>CURP del Titular (si es dependiente 2 a 5)</label>
+                <input type="text" class="form-control" id="pac-curp-titular" placeholder="Dejar vacío si es 1 - Titular" />
+              </div>
+              <div class="form-group">
+                <label>Fecha de Nacimiento (Calcula Cartilla RN-02) *</label>
+                <input type="date" class="form-control" id="pac-fechanac" required />
+              </div>
+              <div class="form-group">
+                <label>Sexo *</label>
+                <select class="form-control" id="pac-sexo">
+                  <option value="F">Femenino (F)</option>
+                  <option value="M">Masculino (M)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tipo de Sangre *</label>
+                <select class="form-control" id="pac-sangre">
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="AB+">AB+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Peso (kg) *</label>
+                <input type="number" step="0.1" class="form-control" id="pac-peso" value="68.0" required />
+              </div>
+              <div class="form-group">
+                <label>Talla (cm) *</label>
+                <input type="number" step="0.1" class="form-control" id="pac-talla" value="165.0" required />
+              </div>
+              <div class="form-group">
+                <label>Teléfono Celular (para Notificaciones SMS/WA) *</label>
+                <input type="text" class="form-control" id="pac-telefono" required placeholder="55-1234-5678" />
+              </div>
+              <div class="form-group">
+                <label>Contacto Responsable / Emergencia</label>
+                <input type="text" class="form-control" id="pac-emergencia" placeholder="Nombre y teléfono del familiar" />
+              </div>
+              <div class="form-group full-width">
+                <label>Domicilio Completo *</label>
+                <input type="text" class="form-control" id="pac-direccion" required placeholder="Calle, Número, Colonia, Alcaldía/Municipio, C.P." />
+              </div>
+              <div class="form-group">
+                <label>Padecimientos Crónicos</label>
+                <input type="text" class="form-control" id="pac-padecimientos" value="Ninguno" />
+              </div>
+              <div class="form-group">
+                <label>Alergias Conocidas</label>
+                <input type="text" class="form-control" id="pac-alergias" value="Ninguna conocida" />
+              </div>
+            </div>
+            <div style="margin-top:1.15rem;">
+              <button type="submit" class="btn btn-primary">Registrar Paciente y Generar Cartilla</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Padrón de Pacientes Registrados y Categoría de Cartilla</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Folio Expediente</th>
+                  <th>Nombre Completo</th>
+                  <th>CURP / RFC</th>
+                  <th>Parentesco</th>
+                  <th>Edad</th>
+                  <th>Categoría Automática de Cartilla</th>
+                  <th>Peso / Talla</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-pacientes-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 2.2: AGENDAR Y REASIGNAR CITAS -->
+      <div id="rec-citas" class="subview">
+        <div class="grid-2">
+          <!-- Formulario Cita Medicina General o Especialidad -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Agendar Cita Médica (CU-02 / CU-03)</h3>
+              <span class="badge badge-green">RN-03 · RN-04 · RN-05</span>
+            </div>
+            <form id="form-nueva-cita" onsubmit="agendarCita(event)">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Tipo de Cita *</label>
+                  <select class="form-control" id="cita-tipo" onchange="cambioTipoCita()">
+                    <option value="GENERAL">Consulta de Medicina General (09:00 a 16:00 L-V · Sin referencia)</option>
+                    <option value="ESPECIALIDAD">Consulta de Especialidad (09:00-14:00 / 15:00-20:00 · Requiere Solicitud de Referencia)</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width" id="grupo-referencia-esp" style="display:none; background:#fef3c7; padding:0.75rem; border-radius:8px;">
+                  <label style="color:#92400e;">Solicitud de Referencia del Médico General (Obligatoria por RN-05) *</label>
+                  <select class="form-control" id="cita-referencia" onchange="seleccionarReferenciaEspecialidad()"></select>
+                </div>
+
+                <div class="form-group">
+                  <label>Paciente *</label>
+                  <select class="form-control" id="cita-paciente" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label>Médico Asignado *</label>
+                  <select class="form-control" id="cita-medico" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label>Fecha de Cita (Lunes a Viernes) *</label>
+                  <input type="date" class="form-control" id="cita-fecha" value="2026-11-23" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Hora de Inicio *</label>
+                  <input type="time" class="form-control" id="cita-hora" value="10:30" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Duración (15 a 30 minutos) *</label>
+                  <select class="form-control" id="cita-duracion">
+                    <option value="15">15 minutos</option>
+                    <option value="20" selected>20 minutos</option>
+                    <option value="30">30 minutos</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width">
+                  <label>Motivo de la Consulta *</label>
+                  <input type="text" class="form-control" id="cita-motivo" required placeholder="Describa síntomas o motivo de atención" />
+                </div>
+              </div>
+              <div style="margin-top:1.1rem;">
+                <button type="submit" class="btn btn-primary">Programar Cita y Enviar SMS al Paciente</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Reasignación de Cita por Ausencia de Médico -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Reasignación por Ausencia de Médico (CU-04)</h3>
+              <span class="badge badge-amber">RN-10 · Notificación Bot SMS</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+              En caso de falta de un médico, reasigne la cita a otro doctor disponible del área. El sistema enviará automáticamente un SMS/WhatsApp al paciente con un link de autogestión por si desea reprogramar la fecha.
+            </p>
+            <form onsubmit="reasignarCitaMedico(event)">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Seleccionar Cita Activa a Reasignar *</label>
+                  <select class="form-control" id="reasig-cita" required></select>
+                </div>
+                <div class="form-group full-width">
+                  <label>Nuevo Médico Disponible en el Área *</label>
+                  <select class="form-control" id="reasig-medico" required></select>
+                </div>
+              </div>
+              <div style="margin-top:1rem;">
+                <button type="submit" class="btn btn-secondary">Ejecutar Reasignación y Enviar Link SMS</button>
+              </div>
+            </form>
+
+            <div style="margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1rem;">
+              <h4 style="font-size:0.92rem; color:var(--primary-dark); margin-bottom:0.5rem;">Solicitudes de Referencia a Especialidad Pendientes</h4>
+              <div id="lista-referencias-recepcion" style="font-size:0.83rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Control General de Citas Programadas y Atendidas</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Folio Cita</th>
+                  <th>Tipo</th>
+                  <th>Paciente</th>
+                  <th>Médico</th>
+                  <th>Fecha y Horario</th>
+                  <th>Duración</th>
+                  <th>Motivo</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-citas-recepcion"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 2.3: ADMISIÓN A URGENCIAS (SIN CITA) -->
+      <div id="rec-urgencias" class="subview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Registro de Admisión a Urgencias (CU-05 · Sin Cita Previa)</h3>
+              <span class="badge badge-red">Máx. 200 pac/turno · Ratio ideal 1:5</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+              Cuando un paciente llega a Urgencias, pasa primero por Recepción/Administración donde se registran sus padecimientos, responsable y motivo de urgencia antes de pasar directamente con el Médico de Urgencias.
+            </p>
+            <form onsubmit="registrarAdmisionUrgencias(event)">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Paciente que Ingresa a Urgencias *</label>
+                  <select class="form-control" id="urg-paciente" required></select>
+                </div>
+                <div class="form-group full-width">
+                  <label>Padecimientos Crónicos / Antecedentes Reportados *</label>
+                  <input type="text" class="form-control" id="urg-padecimientos" required placeholder="Ej. Hipertensión, Diabetes, Alergias o Ninguno" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Motivo / Causa por la cual llega a Urgencias *</label>
+                  <input type="text" class="form-control" id="urg-motivo" required placeholder="Ej. Dolor torácico agudo, traumatismo, fiebre alta" />
+                </div>
+                <div class="form-group">
+                  <label>Nombre del Familiar / Responsable *</label>
+                  <input type="text" class="form-control" id="urg-responsable" required placeholder="Nombre completo del responsable" />
+                </div>
+                <div class="form-group">
+                  <label>Teléfono del Responsable *</label>
+                  <input type="text" class="form-control" id="urg-tel-responsable" required placeholder="55-0000-0000" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Clasificación de Triaje Inicial</label>
+                  <select class="form-control" id="urg-triaje">
+                    <option value="VERDE">Verde — Revisión rápida / Sin atención focalizada</option>
+                    <option value="NARANJA" selected>Naranja — En observación / Riesgo de recaída</option>
+                    <option value="ROJO">Rojo — Crítico / Cuidados intensivos</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top:1.1rem;">
+                <button type="submit" class="btn btn-danger">Registrar Ingreso a Urgencias y Canalizar a Médico</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Bitácora de Admisiones a Urgencias del Turno</h3>
+              <span class="badge badge-blue" id="badge-ocupacion-urgencias">0 / 200 pacientes</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folio</th>
+                    <th>Paciente</th>
+                    <th>Motivo Urgencia</th>
+                    <th>Responsable</th>
+                    <th>Triaje</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-urgencias-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 2.4: FACTURACIÓN Y PAGOS AL EGRESO -->
+      <div id="rec-facturacion" class="subview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Emisión de Cuenta y Factura Digital al Egreso (CU-06)</h3>
+              <span class="badge badge-green">RN-11 · RN-12 · Pago al Egreso</span>
+            </div>
+            <form onsubmit="emitirFactura(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Paciente que Egresa *</label>
+                  <select class="form-control" id="fac-paciente" onchange="autocompletarDatosFiscales()" required></select>
+                </div>
+                <div class="form-group">
+                  <label>RFC para Facturación *</label>
+                  <input type="text" class="form-control" id="fac-rfc" required />
+                </div>
+                <div class="form-group">
+                  <label>Folio Constancia de Situación Fiscal *</label>
+                  <input type="text" class="form-control" id="fac-csf" value="CSF-SAT-2026-VIGENTE" required />
+                </div>
+                <div class="form-group">
+                  <label>Método de Pago *</label>
+                  <select class="form-control" id="fac-metodo">
+                    <option value="TARJETA_CREDITO">Tarjeta de Crédito / Débito</option>
+                    <option value="TRANSFERENCIA_SPEI">Transferencia Electrónica SPEI</option>
+                    <option value="EFECTIVO">Efectivo en Caja (MXN)</option>
+                  </select>
+                </div>
+
+                <div class="form-group full-width" style="border-top:1px solid var(--border); padding-top:0.8rem;">
+                  <label>Seleccionar Servicios Médicos a Cobrar (Desglose Oficial)</label>
+                  <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.35rem; font-size:0.86rem;">
+                    <label><input type="checkbox" id="chk-fac-gen" checked /> Consulta de Medicina General — <strong>$500.00 MXN</strong></label>
+                    <label><input type="checkbox" id="chk-fac-urg" /> Estancia en Urgencias — <strong>$1,000.00 MXN</strong></label>
+                    <label><input type="checkbox" id="chk-fac-esp" /> Consulta de Especialidad / Interconsulta — <strong>$1,500.00 MXN</strong></label>
+                    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                      <label><input type="checkbox" id="chk-fac-hosp" /> Días de Hospitalización ($200/día + Honorarios $1,800 cada 3 días):</label>
+                      <input type="number" id="num-dias-hosp" class="form-control" value="5" min="1" max="60" style="width:80px; padding:0.25rem 0.5rem;" />
+                      <span>días</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:1.1rem;">
+                <button type="submit" class="btn btn-primary">Liquidar Cuenta y Generar Factura CFDI</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Historial de Facturas Emitidas en Recepción</h3>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folio Factura</th>
+                    <th>Paciente / Razón Social</th>
+                    <th>RFC</th>
+                    <th>Subtotal</th>
+                    <th>Total (c/IVA)</th>
+                    <th>Comprobante</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-facturas-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISTA 3: MÓDULO DE MÉDICO GENERAL (ACT-03)                         -->
+    <!-- ================================================================== -->
+    <section id="view-medico" class="view-section">
+      <div class="card" style="background: #ecfdf5; border-color: #6ee7b7;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="color:#065f46; font-size:1.35rem;">Consultorio de Medicina General (ACT-03)</h2>
+            <p style="font-size:0.88rem; color:#047857;">
+              RN-07 (Privacidad): El Médico General visualiza y atiende exclusivamente a sus propios pacientes asignados en el turno (09:00 a 16:00 hrs).
+            </p>
+          </div>
+          <div class="role-selector-wrap">
+            <label style="font-size:0.85rem; font-weight:700; color:#065f46;">Médico en Turno:</label>
+            <select id="selector-medico-activo" class="form-control" onchange="cargarDatosMedicoActivo()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" onclick="cambiarSubtab('medico', 'med-agenda', this)">
+          1. Agenda del Día y Atención de Consulta (CU-07 / CU-08)
+        </button>
+        <button class="subtab-btn" onclick="cambiarSubtab('medico', 'med-receta', this)">
+          2. Emitir Receta Médica NOM-024-SSA3-2012 (CU-09)
+        </button>
+        <button class="subtab-btn" onclick="cambiarSubtab('medico', 'med-expedientes', this)">
+          3. Mis Consultas, Expedientes y Vacunación
+        </button>
+      </div>
+
+      <!-- SUBVISTA 3.1: AGENDA DEL DÍA Y REGISTRO DE CONSULTA -->
+      <div id="med-agenda" class="subview active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Mis Citas Asignadas del Día</h3>
+              <span class="badge badge-green">Horario General: 09:00 a 16:00</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folio</th>
+                    <th>Fecha / Hora</th>
+                    <th>Paciente</th>
+                    <th>Motivo</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-citas-medico"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Nota de Consulta Médica, Cartilla y Referencia (CU-07 / CU-08)</h3>
+              <span class="badge badge-blue">Actualiza Cartilla</span>
+            </div>
+            <form id="form-atender-consulta" onsubmit="registrarConsultaMedica(event)">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Cita a Atender (de mis pacientes asignados) *</label>
+                  <select class="form-control" id="cons-cita" onchange="prellenarSignosCita()" required></select>
+                </div>
+                <div class="form-group">
+                  <label>Peso Actual (kg) *</label>
+                  <input type="number" step="0.1" class="form-control" id="cons-peso" value="70.0" required />
+                </div>
+                <div class="form-group">
+                  <label>Talla Actual (cm) *</label>
+                  <input type="number" step="0.1" class="form-control" id="cons-talla" value="168.0" required />
+                </div>
+                <div class="form-group">
+                  <label>Presión Arterial (mmHg) *</label>
+                  <input type="text" class="form-control" id="cons-ta" value="120/80" required />
+                </div>
+                <div class="form-group">
+                  <label>Temperatura (°C) *</label>
+                  <input type="number" step="0.1" class="form-control" id="cons-temp" value="36.6" required />
+                </div>
+                <div class="form-group full-width">
+                  <label>Síntomas Subjetivos / Padecimiento Actual *</label>
+                  <input type="text" class="form-control" id="cons-sintomas" required placeholder="Describa sintomatología referida por el paciente" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Exploración Física *</label>
+                  <input type="text" class="form-control" id="cons-exploracion" required value="Paciente consciente, hidratado, cardiopulmonar sin compromiso." />
+                </div>
+                <div class="form-group full-width">
+                  <label>Diagnóstico Clínico (CIE-10) *</label>
+                  <input type="text" class="form-control" id="cons-diagnostico" required placeholder="Ej. Faringoamigdalitis aguda (J02.9)" />
+                </div>
+                <div class="form-group full-width">
+                  <label>Plan de Tratamiento e Indicaciones *</label>
+                  <input type="text" class="form-control" id="cons-plan" required placeholder="Indicaciones terapéuticas y medidas generales" />
+                </div>
+
+                <!-- Referencia a Especialidad -->
+                <div class="form-group full-width" style="background:#eff6ff; padding:0.85rem; border-radius:8px; border:1px solid #bfdbfe;">
+                  <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; color:var(--primary-dark);">
+                    <input type="checkbox" id="cons-req-esp" onchange="toggleReferenciaEspecialidad()" />
+                    <strong>¿Referir paciente a Consulta de Especialidad? (CU-08 · Genera orden para Recepción)</strong>
+                  </label>
+                  <div id="bloque-referencia-form" style="display:none; margin-top:0.75rem;" class="form-grid">
+                    <div class="form-group">
+                      <label>Especialidad Destino (22 disponibles) *</label>
+                      <select class="form-control" id="cons-esp-destino"></select>
+                    </div>
+                    <div class="form-group">
+                      <label>Prioridad Clínica</label>
+                      <select class="form-control" id="cons-esp-prioridad">
+                        <option value="NORMAL">Normal</option>
+                        <option value="ALTA">Alta / Preferente</option>
+                        <option value="URGENTE">Urgente</option>
+                      </select>
+                    </div>
+                    <div class="form-group full-width">
+                      <label>Motivo de Envío a Especialidad</label>
+                      <input type="text" class="form-control" id="cons-esp-motivo" placeholder="Justificación médica para el especialista" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:1.1rem;">
+                <button type="submit" class="btn btn-secondary">Guardar Consulta en Expediente y Actualizar Cartilla</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 3.2: EXPEDICIÓN DE RECETA MÉDICA NOM-024-SSA3-2012 -->
+      <div id="med-receta" class="subview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Expedir Receta Médica — Norma NOM-024-SSA3-2012 (CU-09)</h3>
+              <span class="badge badge-amber">RN-08 · RN-09 (Vigencia 72 hrs)</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:1rem;">
+              <strong>Regla RN-08:</strong> El Médico General puede recetar medicamentos de distribución libre y antibióticos generales. Si intenta prescribir un medicamento <strong>Controlado</strong> (psicotrópicos, morfina, oncológicos, inmunosupresores), el sistema bloqueará la operación porque son exclusivos de Médicos Especialistas.
+            </p>
+            <form onsubmit="emitirRecetaMedica(event)">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Consulta Médica Atendida *</label>
+                  <select class="form-control" id="rec-consulta" required></select>
+                </div>
+                <div class="form-group">
+                  <label>Fecha de Expedición *</label>
+                  <input type="date" class="form-control" id="rec-fecha-exp" value="2026-11-20" required />
+                </div>
+                <div class="form-group">
+                  <label>Fecha Efectiva de Surtimiento en Farmacia *</label>
+                  <input type="date" class="form-control" id="rec-fecha-surt" value="2026-11-20" required />
+                </div>
+                <div class="form-group full-width">
+                  <label>Medicamento del Inventario de Farmacia *</label>
+                  <select class="form-control" id="rec-medicamento" required></select>
+                </div>
+                <div class="form-group">
+                  <label>Dosis / Posología Indicada *</label>
+                  <input type="text" class="form-control" id="rec-dosis" value="1 tableta / dosis vía oral" required />
+                </div>
+                <div class="form-group">
+                  <label>Frecuencia de Administración *</label>
+                  <input type="text" class="form-control" id="rec-frecuencia" value="Cada 8 horas" required />
+                </div>
+                <div class="form-group">
+                  <label>Duración Total del Tratamiento *</label>
+                  <input type="text" class="form-control" id="rec-duracion" value="7 días" required />
+                </div>
+                <div class="form-group">
+                  <label>Instrucciones Adicionales</label>
+                  <input type="text" class="form-control" id="rec-instrucciones" value="Tomar después de los alimentos con abundante agua." />
+                </div>
+              </div>
+              <div style="margin-top:1.1rem;">
+                <button type="submit" class="btn btn-primary">Firmar y Expedir Receta NOM-024-SSA3-2012</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recetas Emitidas (Clic para Imprimir Formato NOM-024)</h3>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folio Receta</th>
+                    <th>Paciente</th>
+                    <th>Médico / Cédula</th>
+                    <th>Surtimiento</th>
+                    <th>Vence (72h)</th>
+                    <th>Formato Oficial</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-recetas-medico"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 3.3: EXPEDIENTES Y VACUNACIÓN -->
+      <div id="med-expedientes" class="subview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Registrar Vacuna en Cartilla Médica del Paciente</h3>
+            </div>
+            <form onsubmit="registrarVacunaMedico(event)">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Paciente *</label>
+                  <select class="form-control" id="vac-paciente" required></select>
+                </div>
+                <div class="form-group">
+                  <label>Biológico / Nombre de la Vacuna *</label>
+                  <input type="text" class="form-control" id="vac-nombre" required placeholder="Ej. Influenza Estacional / Hepatitis B / Neumococo" />
+                </div>
+                <div class="form-group">
+                  <label>Dosis *</label>
+                  <input type="text" class="form-control" id="vac-dosis" required value="Dosis Única / Refuerzo" />
+                </div>
+                <div class="form-group">
+                  <label>Lote Farmacéutico</label>
+                  <input type="text" class="form-control" id="vac-lote" value="LOTE-BIO-2026" />
+                </div>
+                <div class="form-group">
+                  <label>Observaciones</label>
+                  <input type="text" class="form-control" id="vac-obs" value="Sin reacción local" />
+                </div>
+              </div>
+              <div style="margin-top:1rem;">
+                <button type="submit" class="btn btn-secondary">Anexar Vacuna a la Cartilla Médica</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Expedientes Clínicos de Mis Pacientes Atendidos (RN-07)</h3>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folio Consulta</th>
+                    <th>Paciente</th>
+                    <th>Signos (TA / Peso / Talla)</th>
+                    <th>Diagnóstico</th>
+                    <th>Tratamiento</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-consultas-medico"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISTA 4: PORTAL DEL PACIENTE (ACT-01)                              -->
+    <!-- ================================================================== -->
+    <section id="view-paciente" class="view-section">
+      <div class="card" style="background: #f5f3ff; border-color: #c4b5fd;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="color:#5b21b6; font-size:1.35rem;">Portal del Paciente — Cartilla Médica e Historial de Citas (ACT-01)</h2>
+            <p style="font-size:0.88rem; color:#6d28d9;">
+              RN-07: El Paciente puede consultar su Cartilla Médica actualizada, sus vacunas, sus recetas y su historial de citas (sin acceso al expediente clínico interno).
+            </p>
+          </div>
+          <div class="role-selector-wrap">
+            <label style="font-size:0.85rem; font-weight:700; color:#5b21b6;">Paciente Activo:</label>
+            <select id="selector-paciente-activo" class="form-control" onchange="cargarCartillaPacienteActivo()"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARTILLA MÉDICA DIGITAL -->
+      <div class="cartilla-box" style="margin-bottom:1.5rem;">
+        <div class="cartilla-header">
+          <div class="cartilla-profile">
+            <div class="avatar-circle" id="cart-avatar">CG</div>
+            <div>
+              <span class="badge badge-amber" id="cart-categoria-badge">Cargando categoría...</span>
+              <h3 style="font-size:1.35rem; margin-top:0.25rem;" id="cart-nombre">—</h3>
+              <span style="font-size:0.84rem; color:#e2e8f0;" id="cart-identificadores">—</span>
+            </div>
+          </div>
+          <div class="cartilla-folio-box">
+            <div style="font-size:0.8rem; color:#cbd5e1;">Folio de Expediente / Cartilla</div>
+            <div style="font-size:1.25rem; font-weight:800;" id="cart-folio">—</div>
+            <div style="font-size:0.82rem; color:#bae6fd;" id="cart-parentesco">—</div>
+          </div>
+        </div>
+
+        <div style="padding:1.35rem;">
+          <div class="grid-3" style="margin-bottom:1rem;">
+            <div style="background:#f8fafc; padding:0.9rem; border-radius:10px; border:1px solid var(--border);">
+              <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">DATOS SOMATOMÉTRICOS</div>
+              <div style="margin-top:0.4rem; font-size:0.92rem;" id="cart-somatometria">—</div>
+            </div>
+            <div style="background:#f8fafc; padding:0.9rem; border-radius:10px; border:1px solid var(--border);">
+              <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">PADECIMIENTOS Y ALERGIAS</div>
+              <div style="margin-top:0.4rem; font-size:0.92rem;" id="cart-padecimientos">—</div>
+            </div>
+            <div style="background:#f8fafc; padding:0.9rem; border-radius:10px; border:1px solid var(--border);">
+              <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">DOMICILIO Y CONTACTO</div>
+              <div style="margin-top:0.4rem; font-size:0.92rem;" id="cart-contacto">—</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <h4 style="color:var(--primary-dark); margin-bottom:0.6rem;">Esquema de Vacunación en Cartilla</h4>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Vacuna / Biológico</th>
+                      <th>Dosis</th>
+                      <th>Fecha</th>
+                      <th>Lote</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cart-tabla-vacunas"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="color:var(--primary-dark); margin-bottom:0.6rem;">Historial de Citas del Paciente (CU-10)</h4>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Tipo</th>
+                      <th>Médico</th>
+                      <th>Fecha / Hora</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cart-tabla-citas"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICACIONES SMS / WHATSAPP Y BOT DE REPROGRAMACIÓN -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Bandeja de Notificaciones SMS / WhatsApp del Paciente</h3>
+            <span class="badge badge-blue">RN-10</span>
+          </div>
+          <div id="cart-lista-sms" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Autogestión de Cita vía Link Bot SMS (En caso de Reasignación)</h3>
+            <span class="badge badge-purple">Bot de Reprogramación</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0.9rem;">
+            Si su médico faltó y se le reasignó otro doctor, o si desea cambiar la fecha desde el link enviado por SMS, seleccione su cita y elija el nuevo horario disponible (Lunes a Viernes de 09:00 a 16:00).
+          </p>
+          <form onsubmit="reprogramarCitaDesdeBotPaciente(event)">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>Seleccionar Mi Cita Activa *</label>
+                <select class="form-control" id="bot-cita" required></select>
+              </div>
+              <div class="form-group">
+                <label>Nueva Fecha (Lunes a Viernes) *</label>
+                <input type="date" class="form-control" id="bot-fecha" value="2026-11-24" required />
+              </div>
+              <div class="form-group">
+                <label>Nueva Hora (09:00 a 15:30) *</label>
+                <input type="time" class="form-control" id="bot-hora" value="11:30" required />
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="submit" class="btn btn-primary">Confirmar Cambio de Fecha vía Bot SMS</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PARA VISUALIZAR E IMPRIMIR RECETA NOM-024-SSA3-2012 Y FACTURA -->
+  <div id="modal-documento" class="modal-overlay">
+    <div class="modal-content">
+      <div class="no-print" style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <button class="btn btn-outline" onclick="cerrarModal()">Cerrar Vista</button>
+      </div>
+      <div id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

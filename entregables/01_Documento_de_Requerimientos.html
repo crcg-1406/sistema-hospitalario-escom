@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>01_Documento_de_Requerimientos — Complejo Hospitalario ESCOM</title>
+  <style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  background: #0f4c81;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.toolbar button {
+  background: #fff;
+  color: #0f4c81;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.doc-page {
+  max-width: 1050px;
+  margin: 2rem auto;
+  background: #ffffff;
+  padding: 2.75rem 3.25rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+h1 {
+  color: #0a355c;
+  font-size: 1.85rem;
+  border-bottom: 3px solid #0f4c81;
+  padding-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+h2 {
+  color: #0f4c81;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+}
+h3 {
+  color: #0369a1;
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+h4, h5 {
+  color: #1e3a8a;
+  margin-top: 1.2rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #e6f0fa;
+  color: #0a355c;
+  font-weight: 700;
+}
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.mermaid {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+blockquote {
+  border-left: 4px solid #0f4c81;
+  background: #eff6ff;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin: 2rem 0;
+}
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none !important; }
+  .doc-page {
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0.5cm;
+    max-width: 100%;
+  }
+}
+</style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Complejo Hospitalario Privado ESCOM</strong> · Equipo 1 (Admisión y Consulta General) — <code>01_Documento_de_Requerimientos</code></div>
+    <button onclick="window.print()">Imprimir / Guardar como PDF</button>
+  </div>
+  <div class="doc-page">
+    <h1>DOCUMENTO DE REQUERIMIENTOS DEL SISTEMA</h1>
+<h2>SISTEMA DE GESTIÓN HOSPITALARIA — MÓDULO DE ADMISIÓN Y CONSULTA GENERAL</h2>
+<hr/>
+<h3>PORTADA</h3>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Campo</th><th>Detalle Institucional</th></tr></thead><tbody>
+<tr><td><strong>Unidad de Aprendizaje</strong></td><td>Análisis y Diseño de Sistemas (ADS)</td></tr>
+<tr><td><strong>Proyecto Final</strong></td><td>Sistema Integral de Gestión Hospitalaria — Complejo Hospitalario Privado ESCOM</td></tr>
+<tr><td><strong>Módulo Asignado</strong></td><td><strong>Equipo 1: Admisión y Consulta General</strong></td></tr>
+<tr><td><strong>Actores Asignados al Módulo</strong></td><td><code>ACT-01</code> Paciente · <code>ACT-02</code> Recepcionista · <code>ACT-03</code> Médico General</td></tr>
+<tr><td><strong>Versión del Documento</strong></td><td><code>DOC-REQ-V1.0</code></td></tr>
+<tr><td><strong>Fecha de Entrega</strong></td><td>07 al 11 de Diciembre (Horario de Clase)</td></tr>
+<tr><td><strong>Normativa Aplicada</strong></td><td>NOM-024-SSA3-2012 (Sistemas de Registro Electrónico para la Salud y Receta Médica) y NOM-004-SSA3-2012 (Expediente Clínico)</td></tr>
+</tbody></table>
+<hr/>
+<h3>ÍNDICE GENERAL</h3>
+<ol>
+<li><strong>Portada, Índice y Tablas de Contenido</strong></li>
+<li><strong>Capítulo 1: Introducción</strong></li>
+</ol>
+<ul>
+<li>1.1 Introducción (<code>SEC-1.1</code>)</li>
+<li>1.2 Problemática (<code>SEC-1.2</code>)</li>
+<li>1.3 Propuesta de Solución (<code>SEC-1.3</code>)</li>
+<li>1.4 Estado del Arte (<code>SEC-1.4</code>)</li>
+<li>1.5 Alcance (<code>SEC-1.5</code>)</li>
+</ul>
+<ol>
+<li><strong>Capítulo 2: Descripción General del Proyecto</strong></li>
+</ol>
+<ul>
+<li>2.1 Descripción del Sistema (<code>SEC-2.1</code>)</li>
+<li>2.2 Objetivo General y Objetivos Específicos (<code>SEC-2.2</code>)</li>
+<li>2.3 Metodología de Desarrollo (<code>SEC-2.3</code>)</li>
+<li>2.4 Terminología del Negocio (<code>SEC-2.4</code>)</li>
+</ul>
+<ol>
+<li><strong>Capítulo 3: Análisis de Requerimientos</strong></li>
+</ol>
+<ul>
+<li>3.1 Técnicas para la Toma de Requerimientos (<code>SEC-3.1</code>)</li>
+<li>3.2 Actores Involucrados (<code>SEC-3.2</code>)</li>
+<li>3.3 Requerimientos Funcionales (<code>SEC-3.3</code>)</li>
+<li>3.4 Requerimientos No Funcionales (<code>SEC-3.4</code>)</li>
+<li>3.5 Requerimientos Técnicos (<code>SEC-3.5</code>)</li>
+<li>3.6 Reglas de Negocio (<code>SEC-3.6</code>)</li>
+<li>3.7 Tabla de Mensajes (<code>SEC-3.7</code>)</li>
+<li>3.8 Tabla de Errores (<code>SEC-3.8</code>)</li>
+</ul>
+<ol>
+<li><strong>Capítulo 4: Modelado de Casos de Uso</strong></li>
+</ol>
+<ul>
+<li>4.1 Diagramas de Casos de Uso por Actor (<code>SEC-4.1</code>)</li>
+<li>4.2 Especificación Detallada de Casos de Uso (<code>CU-01</code> a <code>CU-10</code>) (<code>SEC-4.2</code>)</li>
+</ul>
+<ol>
+<li><strong>Capítulo 5: Modelado UML y Base de Datos</strong></li>
+</ol>
+<ul>
+<li>5.1 Diagramas de Secuencia (<code>DS-01</code> a <code>DS-10</code>) (<code>SEC-5.1</code>)</li>
+<li>5.2 Diagramas de Actividades (<code>DA-01</code> a <code>DA-10</code>) (<code>SEC-5.2</code>)</li>
+<li>5.3 Diagrama de Clases del Sistema (<code>DC-01</code>) (<code>SEC-5.3</code>)</li>
+<li>5.4 Diagrama de Base de Datos Normalizado en 3FN (<code>DBD-01</code>) (<code>SEC-5.4</code>)</li>
+</ul>
+<ol>
+<li><strong>Anexos</strong></li>
+</ol>
+<ul>
+<li>Anexo A: Glosario Técnico (<code>ANX-A</code>)</li>
+<li>Anexo B: Referencias Bibliográficas y Normativas (<code>ANX-B</code>)</li>
+</ul>
+<hr/>
+<h3>TABLAS DE CONTENIDO (DIAGRAMAS, IMÁGENES / MOCKUPS Y TABLAS)</h3>
+<h4>A. Índice de Diagramas</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Diagrama</th><th>Título del Diagrama</th><th>Capítulo / Sección</th></tr></thead><tbody>
+<tr><td><code>DCU-01</code></td><td>Diagrama de Casos de Uso del Actor Recepcionista (<code>ACT-02</code>)</td><td>Cap. 4.1</td></tr>
+<tr><td><code>DCU-02</code></td><td>Diagrama de Casos de Uso del Actor Médico General (<code>ACT-03</code>)</td><td>Cap. 4.1</td></tr>
+<tr><td><code>DCU-03</code></td><td>Diagrama de Casos de Uso del Actor Paciente (<code>ACT-01</code>)</td><td>Cap. 4.1</td></tr>
+<tr><td><code>DS-01</code></td><td>Diagrama de Secuencia — <code>CU-01</code> Registrar Paciente y Asignar Cartilla</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-02</code></td><td>Diagrama de Secuencia — <code>CU-02</code> Agendar Cita de Medicina General</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-03</code></td><td>Diagrama de Secuencia — <code>CU-03</code> Agendar Cita de Especialidad con Referencia</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-04</code></td><td>Diagrama de Secuencia — <code>CU-04</code> Reasignar Cita por Ausencia Médica y Notificar SMS</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-05</code></td><td>Diagrama de Secuencia — <code>CU-05</code> Registrar Admisión Inicial a Urgencias</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-06</code></td><td>Diagrama de Secuencia — <code>CU-06</code> Liquidar Cuenta y Emitir Factura al Egreso</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-07</code></td><td>Diagrama de Secuencia — <code>CU-07</code> Atender Consulta General y Actualizar Cartilla</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-08</code></td><td>Diagrama de Secuencia — <code>CU-08</code> Generar Solicitud de Referencia a Especialidad</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-09</code></td><td>Diagrama de Secuencia — <code>CU-09</code> Expedir Receta Médica NOM-024-SSA3-2012</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DS-10</code></td><td>Diagrama de Secuencia — <code>CU-10</code> Consultar Cartilla, Historial y Reprogramar por Bot SMS</td><td>Cap. 5.1</td></tr>
+<tr><td><code>DA-01</code> a <code>DA-10</code></td><td>Diagramas de Actividades por cada Caso de Uso (<code>CU-01</code> a <code>CU-10</code>)</td><td>Cap. 5.2</td></tr>
+<tr><td><code>DC-01</code></td><td>Diagrama de Clases del Módulo de Admisión y Consulta General</td><td>Cap. 5.3</td></tr>
+<tr><td><code>DBD-01</code></td><td>Diagrama Entidad-Relación de Base de Datos Normalizado (3FN)</td><td>Cap. 5.4</td></tr>
+</tbody></table>
+<h4>B. Índice de Imágenes y Mockups</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Mockup</th><th>Título del Mockup / Interfaz Visual</th><th>Caso de Uso Asociado</th></tr></thead><tbody>
+<tr><td><code>MOCK-00</code></td><td>Mockup de la Página Principal Institucional del Complejo Hospitalario</td><td>Vista Principal</td></tr>
+<tr><td><code>MOCK-01</code></td><td>Mockup de Alta de Paciente, CURP/RFC y Código de Parentesco (1 a 5)</td><td><code>CU-01</code></td></tr>
+<tr><td><code>MOCK-02</code></td><td>Mockup de Agenda de Cita de Medicina General (09:00-16:00 L-V)</td><td><code>CU-02</code></td></tr>
+<tr><td><code>MOCK-03</code></td><td>Mockup de Programación de Cita de Especialidad Vinculada a Referencia</td><td><code>CU-03</code></td></tr>
+<tr><td><code>MOCK-04</code></td><td>Mockup de Reasignación de Médico Ausente y Despacho de Link Bot SMS</td><td><code>CU-04</code></td></tr>
+<tr><td><code>MOCK-05</code></td><td>Mockup de Registro de Admisión a Urgencias sin Cita en Recepción</td><td><code>CU-05</code></td></tr>
+<tr><td><code>MOCK-06</code></td><td>Mockup de Caja, Desglose de Honorarios/Estancia y Factura CFDI al Egreso</td><td><code>CU-06</code></td></tr>
+<tr><td><code>MOCK-07</code></td><td>Mockup de Consultorio de Medicina General y Nota Clínica del Expediente</td><td><code>CU-07</code></td></tr>
+<tr><td><code>MOCK-08</code></td><td>Mockup de Orden de Referencia a Especialidad (Catálogo de 22 Especialidades)</td><td><code>CU-08</code></td></tr>
+<tr><td><code>MOCK-09</code></td><td>Mockup de Receta Médica Oficial conforme a la Norma NOM-024-SSA3-2012</td><td><code>CU-09</code></td></tr>
+<tr><td><code>MOCK-10</code></td><td>Mockup de Cartilla Médica Digital del Paciente y Autogestión vía Bot SMS</td><td><code>CU-10</code></td></tr>
+</tbody></table>
+<h4>C. Índice de Tablas</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Tabla</th><th>Título de la Tabla</th><th>Capítulo / Sección</th></tr></thead><tbody>
+<tr><td><code>TAB-01</code></td><td>Etapas y Entregables de la Metodología de Desarrollo</td><td>Cap. 2.3</td></tr>
+<tr><td><code>TAB-02</code></td><td>Terminología del Negocio Hospitalario (<code>TRM-01</code> a <code>TRM-24</code>)</td><td>Cap. 2.4</td></tr>
+<tr><td><code>TAB-03</code></td><td>Actores Involucrados en el Ecosistema Hospitalario (<code>ACT-01</code> a <code>ACT-16</code>)</td><td>Cap. 3.2</td></tr>
+<tr><td><code>TAB-04</code></td><td>Requerimientos Funcionales del Módulo (<code>RF-01</code> a <code>RF-16</code>)</td><td>Cap. 3.3</td></tr>
+<tr><td><code>TAB-05</code></td><td>Requerimientos No Funcionales (<code>RNF-01</code> a <code>RNF-08</code>)</td><td>Cap. 3.4</td></tr>
+<tr><td><code>TAB-06</code></td><td>Requerimientos Técnicos (<code>RT-01</code> a <code>RT-07</code>)</td><td>Cap. 3.5</td></tr>
+<tr><td><code>TAB-07</code></td><td>Fichas de Reglas de Negocio (<code>RN-01</code> a <code>RN-12</code>)</td><td>Cap. 3.6</td></tr>
+<tr><td><code>TAB-08</code></td><td>Catálogo de Mensajes del Sistema (<code>MSG-01</code> a <code>MSG-12</code>)</td><td>Cap. 3.7</td></tr>
+<tr><td><code>TAB-09</code></td><td>Catálogo de Errores del Sistema (<code>ERR-01</code> a <code>ERR-10</code>)</td><td>Cap. 3.8</td></tr>
+</tbody></table>
+<hr/>
+<h2>CAPÍTULO 1: INTRODUCCIÓN</h2>
+<h3>1.1 Introducción (<code>SEC-1.1</code>)</h3>
+<p>La gestión hospitalaria moderna en un complejo médico privado exige la integración precisa entre la recepción administrativa de pacientes, el control de agendas clínicas, la atención de consulta médica general, la prescripción normativa de fármacos y la derivación oportuna hacia especialidades médicas o servicios de urgencias. El área de <strong>Admisión y Consulta General</strong> constituye la puerta de entrada principal del paciente al hospital: allí se formaliza su registro único mediante CURP y RFC con homoclave, se estructura su grupo familiar a través de códigos de parentesco (<code>1</code> a <code>5</code>), se clasifica automáticamente su Cartilla Médica conforme a su etapa de vida y se coordina el flujo de citas y cobros al egreso.</p>
+<p>El presente Documento de Requerimientos especifica de manera integral el análisis, diseño y modelado UML del <strong>Módulo de Admisión y Consulta General (Equipo 1)</strong> para el <em>Complejo Hospitalario Privado ESCOM</em>, asegurando trazabilidad total mediante identificadores únicos para cada actor, requerimiento, regla de negocio, mensaje, error, caso de uso, diagrama y prueba.</p>
+<h3>1.2 Problemática (<code>SEC-1.2</code>)</h3>
+<p>Actualmente, los complejos hospitalarios que carecen de un sistema automatizado en el área de admisión y consulta general enfrentan las siguientes problemáticas críticas:</p>
+<ol>
+<li><strong><code>PROB-01</code> Duplicidad e inconsistencia en la identificación de pacientes y dependientes:</strong> El registro manual sin validación de CURP, RFC con homoclave y código de parentesco (<code>1: Titular</code>, <code>2: Cónyuge</code>, <code>3: Hijos</code>, <code>4: Padres</code>, <code>5: Hermanos</code>) provoca expedientes fragmentados y errores al identificar beneficiarios.</li>
+<li><strong><code>PROB-02</code> Desactualización de la Cartilla Médica por grupo etario:</strong> La transición del paciente entre etapas clínicas (infantes menores de 12 años, adolescentes de 12 a 17, adultos jóvenes de 18 a 39, adultos de mediana edad de 40 a 64 y adultos mayores de 65 o más) no se refleja automáticamente, afectando el seguimiento de vacunas, somatometría (peso y talla) y padecimientos crónicos.</li>
+<li><strong><code>PROB-03</code> Solapamiento de citas e incumplimiento de reglas de derivación a especialidad:</strong> La programación sin control de horarios permite citas empalmadas, agendamiento fuera de la jornada de medicina general (09:00 a 16:00 hrs L-V) o la asignación indebida de consultas de especialidad en recepción sin contar con la solicitud previa de referencia de un Médico General.</li>
+<li><strong><code>PROB-04</code> Incumplimiento normativo en recetas médicas y prescripción no autorizada:</strong> La emisión de recetas sin apego a la norma <strong>NOM-024-SSA3-2012</strong> omite datos obligatorios (cédula, institución de egreso, fecha de expedición vs. fecha de surtimiento, vigencia de 72 horas) o permite que médicos generales prescriban medicamentos controlados (psicotrópicos, opioides, oncológicos) reservados exclusivamente para médicos especialistas.</li>
+<li><strong><code>PROB-05</code> Vulneración de la privacidad del expediente clínico y descontrol en reasignaciones y facturación:</strong> La falta de control de acceso por rol expone notas médicas confidenciales a actores no autorizados, dificulta la notificación por SMS/WhatsApp ante la inasistencia de un médico y retrasa el cálculo de honorarios y facturación al egreso del paciente.</li>
+</ol>
+<h3>1.3 Propuesta de Solución (<code>SEC-1.3</code>)</h3>
+<p>Se propone el desarrollo e implementación de una <strong>Aplicación Web de Gestión Hospitalaria enfocada en Admisión y Consulta General</strong>, construida sobre una arquitectura cliente-servidor ligera y eficaz (<strong>Node.js + API REST + Base de Datos Relacional SQLite en 3FN + Interfaz Web Responsiva HTML5/CSS3/JS</strong>). La solución comprende:</p>
+<ul>
+<li><strong>Página Principal Institucional del Complejo Hospitalario:</strong> Portal informativo con indicadores en tiempo real, horarios oficiales, catálogo de 22 especialidades médicas, tarifas vigentes, reglas de clasificación automática de cartilla y acceso directo a los portales de los tres actores del módulo.</li>
+<li><strong>Módulo para Recepcionista (<code>ACT-02</code>):</strong> Alta de pacientes con validación de CURP/RFC y código de parentesco (1 al 5), programación de citas de medicina general (15 a 30 min, sin solapamientos, L-V 09:00-16:00), agendamiento de citas de especialidad vinculadas obligatoriamente a una orden de referencia del Médico General, admisión rápida a urgencias sin cita (controlando el límite de 200 pacientes por turno), reasignación de citas por falta de médico con envío de notificación SMS/Bot y emisión de facturas CFDI al egreso.</li>
+<li><strong>Módulo para Médico General (<code>ACT-03</code>):</strong> Consulta de agenda diaria con filtro estricto de privacidad (solo visualiza el expediente de sus propios pacientes asignados), captura de signos vitales, peso, talla, exploración física, diagnóstico y plan terapéutico, actualización automática de la Cartilla Médica, generación de solicitudes de referencia hacia cualquiera de las 22 especialidades y expedición de recetas electrónicas bajo la norma <strong>NOM-024-SSA3-2012</strong> con bloqueo de medicamentos controlados y cálculo automático de vigencia de 72 horas naturales.</li>
+<li><strong>Módulo para Paciente (<code>ACT-01</code>):</strong> Visualización de su Cartilla Médica Digital con actualización automática de categoría por edad, esquema de vacunación, historial de citas (con restricción de lectura sobre las notas clínicas internas del expediente) y bandeja de notificaciones SMS/WhatsApp con enlace (Bot) de autogestión para reprogramar citas reasignadas.</li>
+</ul>
+<h3>1.4 Estado del Arte (<code>SEC-1.4</code>)</h3>
+<p>Los Sistemas de Información Hospitalaria (<em>HIS, Hospital Information Systems</em>) y los Sistemas de Registro Electrónico para la Salud (<em>SRES</em>) han evolucionado hacia plataformas web modulares regidas por estándares de interoperabilidad y normativas sanitarias nacionales:</p>
+<ul>
+<li><strong>Norma Oficial Mexicana NOM-024-SSA3-2012:</strong> Establece los objetivos funcionales y funcionalidades que deberán observar los productos de Sistemas de Registro Electrónico para la Salud, incluyendo la estructura obligatoria de la receta médica electrónica, autenticación del profesional de la salud, firma electrónica y confidencialidad por rol.</li>
+<li><strong> Plataformas HIS comerciales y de código abierto (OpenMRS, GNU Health, Medesk):</strong> Demuestran que la separación clara entre el flujo administrativo de recepción (admisión, agenda, caja/facturación) y el acto clínico en consultorio (nota médica, somatometría, receta y referencia) reduce tiempos de espera en más de un 40% y elimina errores de transcripción farmacéutica.</li>
+</ul>
+<h3>1.5 Alcance (<code>SEC-1.5</code>)</h3>
+<p>El alcance del sistema desarrollado por el <strong>Equipo 1</strong> abarca de manera completa y funcional la <strong>Página Principal del Complejo Hospitalario</strong> y el <strong>Módulo de Admisión y Consulta General</strong>, cubriendo todas las operaciones de sus tres actores asignados:</p>
+<ul>
+<li><strong>Incluido en el alcance (<code>ALC-IN</code>):</strong></li>
+</ul>
+<ol>
+<li>Registro y actualización de pacientes con CURP, RFC con homoclave y código numérico de parentesco (<code>1</code> a <code>5</code>).</li>
+<li>Cartilla Médica Digital con clasificación automática en 5 etapas de vida por edad (<code>&lt;12</code>, <code>12-17</code>, <code>18-39</code>, <code>40-64</code>, <code>&gt;=65</code>), registro de vacunas, peso, talla y padecimientos.</li>
+<li>Agendamiento de citas de Medicina General (L-V 09:00 a 16:00 hrs, 15 a 30 min, validación anti-solapamiento).</li>
+<li>Emisión de Solicitudes de Referencia por el Médico General hacia un catálogo de 22 Especialidades Médicas y agendamiento de la cita de especialidad correspondiente por Recepción.</li>
+<li>Reasignación de citas por ausencia médica con notificación vía SMS/WhatsApp y enlace interactivo (Bot) para reprogramación por el paciente.</li>
+<li>Registro administrativo de Admisión Inicial a Urgencias en Recepción (sin cita previa, validando límite de 200 pacientes por turno).</li>
+<li>Atención de Consulta de Medicina General, llenado de expediente clínico con privacidad por médico asignado y expedición de Receta Médica bajo la norma <strong>NOM-024-SSA3-2012</strong> (restringida a medicamentos de distribución libre/general y vigencia de 72 horas).</li>
+<li>Gestión de cargos, pagos y facturación digital al egreso del paciente en Recepción ($500 consulta general, $1,000 urgencias, $1,200-$2,000 especialidad, $200/día hospitalización + ciclo de 3 días de honorarios médicos, y medicamentos con margen del 15%-20%).</li>
+</ol>
+<ul>
+<li><strong>Excluido del alcance del módulo (<code>ALC-OUT</code>):</strong></li>
+</ul>
+<ol>
+<li>Protocolos por fallecimiento de pacientes (explícitamente fuera del sistema por instrucción del cliente).</li>
+<li>Integración con compañías aseguradoras externas (explícitamente fuera del sistema).</li>
+<li>Estudios de imagenología externa (tomografías y resonancias magnéticas).</li>
+<li>Operación interna de quirófanos, anestesiología, procesamiento interno de muestras de laboratorio y administración académica de residentes, los cuales corresponden a los módulos de los Equipos 2 al 6.</li>
+</ol>
+<hr/>
+<h2>CAPÍTULO 2: DESCRIPCIÓN GENERAL DEL PROYECTO</h2>
+<h3>2.1 Descripción del Sistema (<code>SEC-2.1</code>)</h3>
+<p>El sistema del <em>Complejo Hospitalario Privado ESCOM — Módulo de Admisión y Consulta General</em> es una aplicación web transaccional que articula el ciclo completo de atención ambulatoria y admisión hospitalaria. Cuando un paciente acude al complejo por primera vez, el <strong>Recepcionista (<code>ACT-02</code>)</strong> captura su información demográfica, CURP, RFC con homoclave y parentesco respecto al titular, generando automáticamente su expediente y su <strong>Cartilla Médica Digital</strong>, cuya categoría evoluciona dinámicamente conforme a la edad del paciente.</p>
+<p>Para recibir atención médica, el Recepcionista programa citas de Medicina General dentro del turno único de 09:00 a 16:00 horas (Lunes a Viernes) o registra admisiones directas a Urgencias sin cita previa. Durante la consulta, el <strong>Médico General (<code>ACT-03</code>)</strong> revisa su agenda del día, accede únicamente al historial clínico de sus pacientes asignados, registra signos vitales y somatometría (actualizando automáticamente la cartilla), emite recetas médicas apegadas a la norma <strong>NOM-024-SSA3-2012</strong> (con bloqueo automático de fármacos controlados y vigencia de 72 horas) y, cuando el cuadro clínico lo amerita, genera una solicitud de referencia hacia alguna de las 22 especialidades del hospital para que Recepción programe la cita especializada. Finalmente, el <strong>Paciente (<code>ACT-01</code>)</strong> puede consultar su cartilla médica, vacunas, historial de citas y notificaciones SMS, mientras que al egreso se liquida la cuenta en Recepción emitiendo la factura fiscal correspondiente.</p>
+<h3>2.2 Objetivo General y Objetivos Específicos (<code>SEC-2.2</code>)</h3>
+<ul>
+<li><strong><code>OBJ-G01</code> Objetivo General:</strong></li>
+</ul>
+<p>Desarrollar e implementar el Sistema Web de Gestión Hospitalaria para el área de <strong>Admisión y Consulta General</strong>, automatizando el registro de pacientes y su Cartilla Médica dinámica, la programación y reasignación de citas médicas, la atención clínica de consulta general, la emisión normativa de recetas bajo la <strong>NOM-024-SSA3-2012</strong>, la referencia hacia especialidades médicas y la facturación al egreso.</p>
+<ul>
+<li><strong>Objetivos Específicos:</strong></li>
+<li><strong><code>OBJ-E01</code>:</strong> Implementar el padrón de pacientes identificado por CURP, RFC con homoclave y código numérico de parentesco (<code>1</code> a <code>5</code>), con clasificación y actualización automática de la Cartilla Médica en cinco grupos etarios (<code>&lt;12</code>, <code>12-17</code>, <code>18-39</code>, <code>40-64</code> y <code>&gt;=65</code> años).</li>
+<li><strong><code>OBJ-E02</code>:</strong> Controlar la agenda de citas de Medicina General (09:00 a 16:00 hrs L-V, duración de 15 a 30 minutos sin traslapes) y de Especialidad (09:00-14:00 y 15:00-20:00 hrs L-V condicionadas a una referencia previa del Médico General).</li>
+<li><strong><code>OBJ-E03</code>:</strong> Automatizar el protocolo de reasignación de citas ante la ausencia de un médico, enviando notificaciones SMS/WhatsApp al paciente con un enlace (Bot) de autogestión para confirmar o reprogramar su fecha de atención.</li>
+<li><strong><code>OBJ-E04</code>:</strong> Garantizar la privacidad del expediente clínico de modo que el Médico General solo consulte el historial de sus propios pacientes asignados y el Paciente visualice únicamente su Cartilla Médica e historial de citas.</li>
+<li><strong><code>OBJ-E05</code>:</strong> Diseñar el generador de Recetas Médicas conforme a la norma <strong>NOM-024-SSA3-2012</strong>, validando que el Médico General solo prescriba medicamentos de distribución libre/general y calculando la ventana de surtimiento de 72 horas naturales.</li>
+<li><strong><code>OBJ-E06</code>:</strong> Integrar el módulo administrativo de recepción para admisión rápida a urgencias (sin cita) y facturación detallada al egreso con tarifas diferenciadas de consulta, estancia, ciclos de 3 días de honorarios médicos y medicamentos.</li>
+</ul>
+<h3>2.3 Metodología de Desarrollo (<code>SEC-2.3</code>)</h3>
+<p>Para el desarrollo del proyecto se adoptó una <strong>Metodología Iterativa e Incremental basada en el Proceso Unificado Ágil (AUP)</strong> dividida en cinco etapas estructuradas (<code>TAB-01</code>):</p>
+<h4><code>TAB-01</code>: Etapas y Realización de Elementos de la Metodología</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Etapa</th><th>Nombre de la Etapa</th><th>Descripción de Actividades Realizadas</th><th>Elementos y Artefactos Generados</th></tr></thead><tbody>
+<tr><td><code>MET-01</code></td><td><strong>1. Levantamiento y Análisis de Requerimientos</strong></td><td>Análisis de la entrevista con el usuario/cliente (Profesor), extracción de reglas de negocio hospitalarias, identificación de los 16 actores globales y delimitación de los 3 actores del Equipo 1 (<code>ACT-01</code>, <code>ACT-02</code>, <code>ACT-03</code>).</td><td>Capítulos 1, 2 y 3: Matrices <code>ACT</code>, <code>RF</code>, <code>RNF</code>, <code>RT</code>, Fichas <code>RN-01</code> a <code>RN-12</code>, Tablas <code>MSG</code> y <code>ERR</code>.</td></tr>
+<tr><td><code>MET-02</code></td><td><strong>2. Modelado Funcional y de Casos de Uso</strong></td><td>Diseño de los diagramas de casos de uso por actor y especificación detallada de los 10 casos de uso del módulo con precondiciones, postcondiciones, criterios de aceptación, trayectorias y mockups.</td><td>Capítulo 4: Diagramas <code>DCU-01</code> a <code>DCU-03</code>, Fichas <code>CU-01</code> a <code>CU-10</code> y Mockups <code>MOCK-00</code> a <code>MOCK-10</code>.</td></tr>
+<tr><td><code>MET-03</code></td><td><strong>3. Diseño Arquitectónico, UML y Base de Datos</strong></td><td>Modelado del comportamiento dinámico (secuencia y actividades por caso de uso), estructura estática de clases y diseño relacional normalizado en Tercera Forma Normal (3FN).</td><td>Capítulo 5: Diagramas <code>DS-01</code>..<code>DS-10</code>, <code>DA-01</code>..<code>DA-10</code>, <code>DC-01</code>, <code>DBD-01</code> y script <code>schema.sql</code>.</td></tr>
+<tr><td><code>MET-04</code></td><td><strong>4. Construcción e Implementación del Sistema</strong></td><td>Codificación del backend REST en Node.js con persistencia nativa en SQLite (<code>node:sqlite</code>) y construcción de la interfaz web para Página Principal, Recepcionista, Médico General y Paciente.</td><td>Sistema Final funcional en <code>sistema-hospitalario/</code> (<code>server.js</code>, <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>).</td></tr>
+<tr><td><code>MET-05</code></td><td><strong>5. Verificación, Pruebas y Documentación de Entrega</strong></td><td>Ejecución de casos de prueba alineados con los criterios de aceptación de cada caso de uso, elaboración del manual de usuario/instalación y guion del video de 20 minutos.</td><td><code>02_Documento_de_Pruebas</code>, <code>03_Manual_de_Usuario_e_Instalacion</code>, <code>04_Presentacion_y_Guion_Video_20min</code>.</td></tr>
+</tbody></table>
+<h3>2.4 Terminología del Negocio (<code>SEC-2.4</code>)</h3>
+<h4><code>TAB-02</code>: Terminología del Negocio Hospitalario (Palabra => Significado dentro del negocio)</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID</th><th>Palabra / Término</th><th>Significado dentro del Negocio Hospitalario</th></tr></thead><tbody>
+<tr><td><code>TRM-01</code></td><td><strong>Derechohabiente Titular (Código 1)</strong></td><td>Paciente principal registrado con su CURP y RFC con homoclave que contrata o encabeza el expediente familiar dentro del complejo hospitalario privado.</td></tr>
+<tr><td><code>TRM-02</code></td><td><strong>Beneficiario / Dependiente (Códigos 2 al 5)</strong></td><td>Familiar vinculado a la CURP del titular mediante un código numérico de parentesco: <code>2</code> (Esposa/Cónyuge), <code>3</code> (Hijos), <code>4</code> (Padres) o <code>5</code> (Hermanos).</td></tr>
+<tr><td><code>TRM-03</code></td><td><strong>Cartilla Médica Digital</strong></td><td>Documento electrónico evolutivo del paciente que concentra su foto, peso, talla, edad, dirección, parentesco, vacunas aplicadas, padecimientos crónicos e historial de citas.</td></tr>
+<tr><td><code>TRM-04</code></td><td><strong>Transición Automática de Cartilla</strong></td><td>Regla del sistema que reclasifica automáticamente el tipo de cartilla del paciente al cumplir 12 años (Adolescente), 18 años (Adulto Joven), 40 años (Adulto de Mediana Edad) y 65 años (Adulto Mayor).</td></tr>
+<tr><td><code>TRM-05</code></td><td><strong>Consulta de Medicina General</strong></td><td>Atención médica primaria programada con cita previa de Lunes a Viernes de 09:00 a 16:00 hrs, con duración de 15 a 30 minutos y costo fijo de $500.00 MXN.</td></tr>
+<tr><td><code>TRM-06</code></td><td><strong>Solicitud de Referencia a Especialidad</strong></td><td>Orden clínica emitida obligatoriamente por un Médico General durante una consulta para autorizar que Recepción agende una cita de primera vez con alguna de las 22 especialidades del hospital.</td></tr>
+<tr><td><code>TRM-07</code></td><td><strong>Consulta de Especialidad</strong></td><td>Atención médica de segundo/tercer nivel impartida en dos turnos (09:00-14:00 y 15:00-20:00 L-V) con honorarios de $1,200.00 a $2,000.00 MXN.</td></tr>
+<tr><td><code>TRM-08</code></td><td><strong>Admisión a Urgencias</strong></td><td>Registro administrativo inmediato en Recepción (sin cita previa) donde se capturan padecimientos, responsable, teléfono y motivo de urgencia para canalizar al paciente con el Médico de Urgencias.</td></tr>
+<tr><td><code>TRM-09</code></td><td><strong>Triaje Hospitalario</strong></td><td>Clasificación de prioridad clínica por colores: <strong>Verde</strong> (revisión de rutina / próximo a salida), <strong>Naranja</strong> (en observación con riesgo de recaída) y <strong>Rojo</strong> (crítico / cuidados intensivos).</td></tr>
+<tr><td><code>TRM-10</code></td><td><strong>Interconsulta en Urgencias</strong></td><td>Colaboración clínica solicitada por el Médico de Urgencias a un Médico Especialista; cuando existe interconsulta, ambos médicos comparten acceso al expediente y ambos deben autorizar el alta.</td></tr>
+<tr><td><code>TRM-11</code></td><td><strong>Expediente Clínico</strong></td><td>Conjunto confidencial de notas médicas, signos vitales, diagnósticos y tratamientos al que solo tienen acceso los médicos tratantes del paciente (y jamás el paciente de forma directa ni estudiantes en modo escritura).</td></tr>
+<tr><td><code>TRM-12</code></td><td><strong>Receta Médica NOM-024-SSA3-2012</strong></td><td>Prescripción digital normativa que incluye datos del médico (cédula, institución de egreso, firma), del complejo, del paciente (peso, talla, edad, diagnóstico) y del medicamento, con vigencia controlada.</td></tr>
+<tr><td><code>TRM-13</code></td><td><strong>Fecha de Expedición vs. Fecha de Surtimiento</strong></td><td>La fecha de expedición es el día en que el médico emite la receta; la fecha de surtimiento es el día a partir del cual la receta puede hacerse efectiva en la farmacia hospitalaria.</td></tr>
+<tr><td><code>TRM-14</code></td><td><strong>Vigencia de 72 Horas Naturales</strong></td><td>Plazo máximo de 3 días (incluyendo sábado y domingo) a partir de la fecha de surtimiento para canjear en farmacia una receta expedida por un Médico General.</td></tr>
+<tr><td><code>TRM-15</code></td><td><strong>Medicamento de Distribución Libre / General</strong></td><td>Fármacos (incluyendo analgésicos, antihipertensivos y antibióticos generales) que pueden ser recetados por un Médico General sin requerir autorización del Director.</td></tr>
+<tr><td><code>TRM-16</code></td><td><strong>Medicamento Controlado</strong></td><td>Fármacos restringidos (psicotrópicos, morfina, sedantes, oncológicos, inmunosupresores) cuya prescripción es exclusiva de Médicos Especialistas con autorización del Director y distribución L-V de 09:00 a 14:00 hrs.</td></tr>
+<tr><td><code>TRM-17</code></td><td><strong>Bot SMS / Link de Reprogramación</strong></td><td>Enlace único enviado por mensaje SMS/WhatsApp al paciente cuando su médico falta y su cita es reasignada, permitiéndole aceptar al nuevo médico o reprogramar la fecha de atención.</td></tr>
+<tr><td><code>TRM-18</code></td><td><strong>Folio de Paciente Hospitalizado</strong></td><td>Identificador compuesto por tres valores: Número de Expediente + Número de Cama + Código del Servicio o Especialidad de ingreso.</td></tr>
+<tr><td><code>TRM-19</code></td><td><strong>Ciclo de Honorarios de 3 Días</strong></td><td>Regla contable mediante la cual, por cada 3 días de estancia hospitalaria o en urgencias, se carga un ciclo de honorarios del médico tratante ($1,200-$2,000 especialista o $1,000 urgencias), adicional a los $200/día de cama.</td></tr>
+<tr><td><code>TRM-20</code></td><td><strong>Margen Farmacéutico Hospitalario</strong></td><td>Incremento del 15% al 20% (18% estándar en el sistema) aplicado sobre el costo base de los medicamentos para financiar la operación del complejo privado.</td></tr>
+<tr><td><code>TRM-21</code></td><td><strong>Liquidación y Facturación al Egreso</strong></td><td>Proceso administrativo en Recepción mediante el cual el paciente paga el total acumulado de su atención al finalizar su consulta o al ser dado de alta, emitiéndose su factura CFDI con RFC y Constancia Fiscal.</td></tr>
+<tr><td><code>TRM-22</code></td><td><strong>Estudiante de Medicina (R1 a R4)</strong></td><td>Interno o residente en formación académica supervisado por un Médico Docente; posee permisos exclusivos de lectura (consulta visual) y solo los niveles R3 y R4 pueden ingresar a quirófano.</td></tr>
+<tr><td><code>TRM-23</code></td><td><strong>Capacidad de Turno en Urgencias</strong></td><td>Límite operativo de hasta 200 pacientes por turno en el área de urgencias, buscando mantener una proporción ideal de 1 médico y 1 enfermero por cada 5 pacientes.</td></tr>
+<tr><td><code>TRM-24</code></td><td><strong>Posología</strong></td><td>Dosis, gramaje, frecuencia y duración exacta con la que debe administrarse un medicamento al paciente según su edad, peso y talla.</td></tr>
+</tbody></table>
+<hr/>
+<h2>CAPÍTULO 3: ANÁLISIS DE REQUERIMIENTOS</h2>
+<h3>3.1 Técnica(s) para la Toma de Requerimientos (<code>SEC-3.1</code>)</h3>
+<p>Para la obtención precisa de los requerimientos del sistema se emplearon tres técnicas complementarias de ingeniería de requerimientos:</p>
+<ol>
+<li><strong><code>TEC-01</code> Entrevista Grupal Estructurada con el Cliente (Stakeholder Principal / Profesor):</strong> Sesión de preguntas y respuestas documentada en la transcripción oficial (<code>Entrevista Requerimientos.md</code>), donde se definieron los 16 actores del hospital, los horarios por turno, la estructura de la cartilla médica, las reglas de derivación a especialidades, las tarifas por servicio y la división del sistema en 6 módulos de trabajo.</li>
+<li><strong><code>TEC-02</code> Análisis Documental y Normativo (<code>NOM-024-SSA3-2012</code> y <code>NOM-004-SSA3-2012</code>):</strong> Revisión de los lineamientos oficiales de la Secretaría de Salud para garantizar que los campos de la receta médica electrónica y la privacidad del expediente clínico cumplan con la regulación sanitaria vigente en México.</li>
+<li><strong><code>TEC-03</code> Prototipado Rápido (Mockups de Interfaz por Caso de Uso):</strong> Diseño de vistas preliminares para validar con los integrantes del Equipo 1 el flujo de interacción entre Recepcionista, Médico General y Paciente antes de su codificación.</li>
+</ol>
+<h3>3.2 Actores Involucrados (<code>SEC-3.2</code>)</h3>
+<p>El ecosistema completo del Complejo Hospitalario contempla <strong>16 actores</strong> divididos en 4 áreas operativas (<code>TAB-03</code>). Por sorteo y asignación oficial, al <strong>Equipo 1 (Módulo de Admisión y Consulta General)</strong> le corresponden exclusivamente los actores <strong><code>ACT-01</code> Paciente</strong>, <strong><code>ACT-02</code> Recepcionista</strong> y <strong><code>ACT-03</code> Médico General</strong>.</p>
+<h4><code>TAB-03</code>: Tabla de Actores Involucrados en el Sistema Hospitalario</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Actor</th><th>Rol / Nombre del Actor</th><th>Área Hospitalaria</th><th>Asignado a Equipo 1</th><th>Descripción y Permisos dentro del Sistema</th></tr></thead><tbody>
+<tr><td><strong><code>ACT-01</code></strong></td><td><strong>Paciente</strong></td><td>Atención Médica</td><td><strong>SÍ (Actor Asignado)</strong></td><td>Recibe los servicios médicos, consulta su información personal, su Cartilla Médica Digital, sus vacunas, sus recetas, su historial de citas (sin acceso a las notas del expediente clínico) y recibe notificaciones SMS/WhatsApp para confirmar o reprogramar citas.</td></tr>
+<tr><td><strong><code>ACT-02</code></strong></td><td><strong>Recepcionista</strong></td><td>Atención Médica / Administración</td><td><strong>SÍ (Actor Asignado)</strong></td><td>Gestiona el alta y actualización de pacientes (CURP/RFC y parentesco 1-5), agenda citas de medicina general, programa citas de especialidad con referencia previa, registra admisiones iniciales a urgencias, reasigna citas por falta de médico y ejecuta el cobro y facturación al egreso.</td></tr>
+<tr><td><strong><code>ACT-03</code></strong></td><td><strong>Médico General</strong></td><td>Atención Médica</td><td><strong>SÍ (Actor Asignado)</strong></td><td>Revisa sus citas del día (09:00-16:00 L-V), consulta exclusivamente el expediente clínico de sus propios pacientes asignados, registra signos vitales, peso, talla, diagnóstico y tratamiento, actualiza la Cartilla Médica, expide recetas bajo la NOM-024-SSA3-2012 (solo medicamentos libres/generales) y refiere pacientes a especialidad.</td></tr>
+<tr><td><code>ACT-04</code></td><td>Médico Especialista</td><td>Atención Médica</td><td>No (Módulo Esp.)</td><td>Atiende consultas de especialidad (09:00-14:00 y 15:00-20:00), ordena estudios, receta medicamentos controlados, solicita quirófano y autoriza altas en piso o interconsulta de urgencias.</td></tr>
+<tr><td><code>ACT-05</code></td><td>Médico de Urgencias</td><td>Atención Médica</td><td>No (Módulo Urg.)</td><td>Atiende pacientes ingresados a urgencias en turnos rotativos (07-14, 14-22, 22-07), visualiza el historial clínico de todos los pacientes de urgencias, solicita interconsultas y otorga altas de urgencias.</td></tr>
+<tr><td><code>ACT-06</code></td><td>Enfermero</td><td>Servicios Hospitalarios</td><td>No (Módulo Hosp/Urg)</td><td>Proporciona cuidados, registra signos vitales en el expediente clínico, visualiza tratamientos prescritos y registra la administración de medicamentos.</td></tr>
+<tr><td><code>ACT-07</code></td><td>Personal de Laboratorio</td><td>Servicios Hospitalarios</td><td>No (Módulo Lab/Farm)</td><td>Recibe y gestiona muestras, programa tomas de muestra, realiza estudios clínicos (con prioridad urgente para cuidados intensivos), anexa resultados al expediente y notifica anomalías.</td></tr>
+<tr><td><code>ACT-08</code></td><td>Farmacéutico</td><td>Servicios Hospitalarios</td><td>No (Módulo Lab/Farm)</td><td>Controla el inventario general de medicamentos e insumos, da de alta fármacos, monitorea alertas de stock (<25 unidades o caducidad <2 meses) y surte recetas vigentes (72 hrs).</td></tr>
+<tr><td><code>ACT-09</code></td><td>Personal de Quirófano</td><td>Servicios Hospitalarios</td><td>No (Módulo Hosp/Quir)</td><td>Gestiona la preparación y disponibilidad de los 4 quirófanos del complejo y participa en las intervenciones quirúrgicas programadas o de emergencia.</td></tr>
+<tr><td><code>ACT-10</code></td><td>Cirujano</td><td>Servicios Hospitalarios</td><td>No (Módulo Hosp/Quir)</td><td>Médico especialista encargado de ejecutar la intervención quirúrgica y registrar el procedimiento detallado (qué se hizo, cómo y cuándo).</td></tr>
+<tr><td><code>ACT-11</code></td><td>Anestesiólogo</td><td>Servicios Hospitalarios</td><td>No (Módulo Hosp/Quir)</td><td>Médico especialista que valora los parámetros fisiológicos del paciente para determinar y administrar la anestesia durante la cirugía.</td></tr>
+<tr><td><code>ACT-12</code></td><td>Administrador del Sistema (Director)</td><td>Administración</td><td>No (Módulo Admin)</td><td>Gestiona cuentas de usuario, roles, permisos, catálogos, configuración general, reportes globales y autoriza la dispensación de medicamentos controlados.</td></tr>
+<tr><td><code>ACT-13</code></td><td>Personal Administrativo de Facturación</td><td>Administración</td><td>No (Módulo Admin)</td><td>Gestiona la contabilidad financiera del complejo privado, precios de medicamentos (margen 15%-20%), pago quincenal a enfermeros y liquidación de honorarios médicos.</td></tr>
+<tr><td><code>ACT-14</code></td><td>Estudiante de Medicina (R1, R2, R3, R4)</td><td>Formación Académica</td><td>No (Módulo Acad.)</td><td>Realiza prácticas clínicas supervisadas con permisos exclusivos de visualización (no registra pacientes ni da consulta); solo R3 y R4 pueden ingresar a quirófano.</td></tr>
+<tr><td><code>ACT-15</code></td><td>Médico Docente</td><td>Formación Académica</td><td>No (Módulo Acad.)</td><td>Médico (general, especialista o de urgencias) encargado de supervisar, asignar actividades clínicas y evaluar a los estudiantes de medicina.</td></tr>
+<tr><td><code>ACT-16</code></td><td>Coordinador Académico</td><td>Formación Académica</td><td>No (Módulo Acad.)</td><td>Administra grupos de estudiantes, materias, semestres, categorías (R1-R4), rotaciones hospitalarias y actividades académicas.</td></tr>
+</tbody></table>
+<h3>3.3 Requerimientos Funcionales (<code>SEC-3.3</code>)</h3>
+<h4><code>TAB-04</code>: Tabla de Requerimientos Funcionales del Módulo de Admisión y Consulta General</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID</th><th>Nombre del Requerimiento Funcional</th><th>Descripción Detallada</th></tr></thead><tbody>
+<tr><td><code>RF-01</code></td><td><strong>Presentación de Página Principal Institucional</strong></td><td>El sistema debe mostrar una Página Principal enfocada en el área de Admisión y Consulta General con indicadores en tiempo real, horarios de consulta, tarifas oficiales, catálogo de 22 especialidades, tabla de clasificación de cartillas por edad y accesos a los portales de Recepcionista, Médico General y Paciente.</td></tr>
+<tr><td><code>RF-02</code></td><td><strong>Registro de Pacientes con CURP, RFC y Parentesco</strong></td><td>El sistema debe permitir al Recepcionista registrar pacientes capturando nombre, CURP, RFC con homoclave, fecha de nacimiento, sexo, tipo de sangre, peso, talla, dirección, teléfono, padecimientos, alergias y código numérico de parentesco (<code>1</code> Titular, <code>2</code> Cónyuge, <code>3</code> Hijos, <code>4</code> Padres, <code>5</code> Hermanos), generando un folio único de expediente.</td></tr>
+<tr><td><code>RF-03</code></td><td><strong>Clasificación y Actualización Automática de Cartilla Médica por Edad</strong></td><td>El sistema debe calcular automáticamente la edad del paciente a partir de su fecha de nacimiento y asignarle o actualizarle su categoría de Cartilla Médica: Menores de edad/Infantes (<code>&lt;12</code> años), Adolescentes (<code>12-17</code> años), Adultos jóvenes (<code>18-39</code> años), Adultos de mediana edad (<code>40-64</code> años) o Adultos mayores (<code>&gt;=65</code> años).</td></tr>
+<tr><td><code>RF-04</code></td><td><strong>Gestión de Vacunas y Datos Somatométricos en Cartilla</strong></td><td>El sistema debe permitir registrar y actualizar en la Cartilla Médica del paciente las vacunas aplicadas (nombre, dosis, fecha, lote), así como actualizar automáticamente el peso, la talla y el historial de citas cada vez que concluye una consulta.</td></tr>
+<tr><td><code>RF-05</code></td><td><strong>Programación de Citas de Medicina General</strong></td><td>El sistema debe permitir al Recepcionista agendar citas de Medicina General validando que la fecha corresponda a días hábiles (Lunes a Viernes), dentro del horario de 09:00 a 16:00 horas y con una duración de entre 15 y 30 minutos.</td></tr>
+<tr><td><code>RF-06</code></td><td><strong>Validación Anti-Solapamiento de Horarios de Cita</strong></td><td>El sistema debe verificar antes de guardar cualquier cita que no exista traslape de horario para el mismo médico ni para el mismo paciente en la fecha seleccionada.</td></tr>
+<tr><td><code>RF-07</code></td><td><strong>Programación de Citas de Especialidad con Referencia Previa</strong></td><td>El sistema debe permitir al Recepcionista agendar citas de primera vez para Especialidad Médica (en horario matutino de 09:00 a 14:00 o vespertino de 15:00 a 20:00 L-V) únicamente cuando exista una Solicitud de Referencia previa emitida por un Médico General.</td></tr>
+<tr><td><code>RF-08</code></td><td><strong>Reasignación de Citas por Ausencia Médica</strong></td><td>El sistema debe permitir al Recepcionista reasignar las citas de un médico ausente a otro médico disponible del área, actualizando el estado de la cita a <code>REPROGRAMADA</code>.</td></tr>
+<tr><td><code>RF-09</code></td><td><strong>Notificación SMS/WhatsApp y Bot de Reprogramación</strong></td><td>El sistema debe generar y enviar notificaciones por SMS/WhatsApp al paciente cuando se agende o reasigne su cita, incluyendo un enlace interactivo (Bot) para que el paciente pueda reprogramar la fecha y hora en caso de no aceptar la reasignación.</td></tr>
+<tr><td><code>RF-10</code></td><td><strong>Registro de Admisión Inicial a Urgencias en Recepción</strong></td><td>El sistema debe permitir al Recepcionista registrar el ingreso inmediato de pacientes a Urgencias sin cita previa, capturando padecimientos reportados, motivo de urgencia, nombre y teléfono del familiar responsable y triaje inicial, validando el límite de 200 pacientes por turno.</td></tr>
+<tr><td><code>RF-11</code></td><td><strong>Consulta de Agenda Diaria y Privacidad del Expediente por Médico General</strong></td><td>El sistema debe mostrar al Médico General su agenda de citas del día y permitirle consultar el expediente clínico exclusivamente de sus propios pacientes asignados.</td></tr>
+<tr><td><code>RF-12</code></td><td><strong>Registro de Consulta Médica General y Nota Clínica</strong></td><td>El sistema debe permitir al Médico General registrar la atención de una cita capturando signos vitales (presión arterial, temperatura, frecuencia cardíaca), peso, talla, síntomas subjetivos, exploración física, diagnóstico clínico y plan de tratamiento, cambiando el estado de la cita a <code>ATENDIDA</code>.</td></tr>
+<tr><td><code>RF-13</code></td><td><strong>Emisión de Solicitud de Referencia a Especialidad</strong></td><td>El sistema debe permitir al Médico General generar durante la consulta una orden de referencia hacia cualquiera de las 22 especialidades médicas registradas en el catálogo, especificando prioridad y resumen clínico para Recepción.</td></tr>
+<tr><td><code>RF-14</code></td><td><strong>Expedición de Receta Médica bajo Norma NOM-024-SSA3-2012</strong></td><td>El sistema debe permitir al Médico General emitir recetas médicas electrónicas con todos los campos exigidos por la NOM-024-SSA3-2012 (datos del médico, cédula, universidad de egreso, firma digital, domicilio del complejo, datos somatométricos del paciente, diagnóstico, medicamento genérico, forma farmacéutica, posología, duración, fecha de expedición, fecha de surtimiento y leyenda de vigencia de 72 horas naturales).</td></tr>
+<tr><td><code>RF-15</code></td><td><strong>Restricción de Prescripción de Medicamentos Controlados</strong></td><td>El sistema debe impedir que un Médico General prescriba medicamentos clasificados como controlados (psicotrópicos, opioides/morfina, sedantes, oncológicos, inmunosupresores), permitiendo su selección únicamente a Médicos Especialistas.</td></tr>
+<tr><td><code>RF-16</code></td><td><strong>Cálculo de Cargos, Cobro y Facturación Digital al Egreso</strong></td><td>El sistema debe permitir al Recepcionista calcular la cuenta del paciente al egreso (Consulta General $500, Urgencias $1,000, Especialidad $1,200-$2,000, Hospitalización $200/día + honorarios por cada ciclo de 3 días, y medicamentos con margen del 15%-20%) y emitir la factura CFDI con RFC y Constancia de Situación Fiscal.</td></tr>
+</tbody></table>
+<h3>3.4 Requerimientos No Funcionales (<code>SEC-3.4</code>)</h3>
+<h4><code>TAB-05</code>: Tabla de Requerimientos No Funcionales</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID</th><th>Nombre del Requerimiento No Funcional</th><th>Descripción Detallada</th></tr></thead><tbody>
+<tr><td><code>RNF-01</code></td><td><strong>Control de Acceso y Privacidad Clínica por Rol</strong></td><td>El sistema debe garantizar que el Paciente solo visualice su Cartilla Médica e historial de citas (nunca las notas del expediente clínico) y que el Médico General solo acceda a los expedientes de sus pacientes asignados.</td></tr>
+<tr><td><code>RNF-02</code></td><td><strong>Cumplimiento Normativo Sanitario (NOM-024-SSA3-2012)</strong></td><td>El formato visual e impreso de la receta médica debe cumplir al 100% con los campos obligatorios y la leyenda de vigencia de 72 horas establecidos en la Norma Oficial Mexicana NOM-024-SSA3-2012.</td></tr>
+<tr><td><code>RNF-03</code></td><td><strong>Usabilidad e Interfaz Intuitiva</strong></td><td>La interfaz web debe permitir que cualquier usuario (Recepcionista, Médico General o Paciente) complete cualquier flujo de admisión o consulta en un máximo de 3 clics y sin requerir capacitación técnica avanzada.</td></tr>
+<tr><td><code>RNF-04</code></td><td><strong>Tiempo de Respuesta Transaccional</strong></td><td>Las consultas de catálogos, validación de traslape de citas, generación de cartilla médica y emisión de recetas o facturas deben responder en un tiempo inferior a 500 milisegundos.</td></tr>
+<tr><td><code>RNF-05</code></td><td><strong>Integridad Referencial y Normalización de Datos</strong></td><td>Toda la información persistida debe almacenarse sin redundancia bajo Tercera Forma Normal (3FN) con llaves foráneas activas (<code>PRAGMA foreign_keys = ON</code>) y restricciones de dominio (<code>CHECK</code>).</td></tr>
+<tr><td><code>RNF-06</code></td><td><strong>Capacidad Operativa por Turno</strong></td><td>El sistema debe soportar sin degradación el registro de al menos 200 admisiones por turno en urgencias y un catálogo activo de mínimo 20 especialidades médicas (22 preconfiguradas).</td></tr>
+<tr><td><code>RNF-07</code></td><td><strong>Imprimibilidad de Documentos Digitales</strong></td><td>Las recetas médicas NOM-024-SSA3-2012 y las facturas digitales generadas en Recepción deben contar con hojas de estilo de impresión (<code>@media print</code>) listas para exportarse a PDF o imprimirse directamente desde el navegador.</td></tr>
+<tr><td><code>RNF-08</code></td><td><strong>Portabilidad y Ejecución Autónoma</strong></td><td>El sistema debe ejecutarse de forma autónoma en cualquier equipo con Node.js estándar sin depender de servidores de bases de datos externos ni configuraciones complejas.</td></tr>
+</tbody></table>
+<h3>3.5 Requerimientos Técnicos (<code>SEC-3.5</code>)</h3>
+<h4><code>TAB-06</code>: Tabla de Requerimientos Técnicos</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID</th><th>Nombre del Requerimiento Técnico</th><th>Descripción Detallada</th></tr></thead><tbody>
+<tr><td><code>RT-01</code></td><td><strong>Entorno de Ejecución Backend</strong></td><td>Node.js v22.5+ / v26+ utilizando los módulos nativos <code>node:http</code> (compatible con arquitectura Express REST) y <code>node:sqlite</code> (<code>DatabaseSync</code>).</td></tr>
+<tr><td><code>RT-02</code></td><td><strong>Motor de Base de Datos Relacional</strong></td><td>SQLite 3 embebido (<code>database/hospital.db</code>), inicializado automáticamente mediante el esquema DDL normalizado en 3FN (<code>database/schema.sql</code>).</td></tr>
+<tr><td><code>RT-03</code></td><td><strong>Tecnologías de Frontend Web</strong></td><td>HTML5 semántico, CSS3 moderno con variables de diseño responsivo e impresión (<code>@media print</code>) y JavaScript ES2023 (<code>Fetch API</code> asíncrona).</td></tr>
+<tr><td><code>RT-04</code></td><td><strong>Arquitectura de Comunicación</strong></td><td>API RESTful sobre HTTP en el puerto <code>3000</code> con intercambio de cargas útiles en formato <code>JSON</code> codificado en <code>UTF-8</code>.</td></tr>
+<tr><td><code>RT-05</code></td><td><strong>Compatibilidad de Navegadores</strong></td><td>Soporte completo en navegadores modernos basados en Chromium (Google Chrome, Microsoft Edge), Safari y Mozilla Firefox en resoluciones de escritorio y tableta.</td></tr>
+<tr><td><code>RT-06</code></td><td><strong>Requisitos de Hardware del Servidor/Equipo</strong></td><td>Procesador de 64 bits (x64 o ARM64 / Apple Silicon), mínimo 2 GB de memoria RAM disponible y 100 MB de almacenamiento libre en disco.</td></tr>
+<tr><td><code>RT-07</code></td><td><strong>Formatos de Documentación y Modelado</strong></td><td>Diagramación estándar mediante sintaxis UML 2.5 renderizable en Mermaid y entregables documentales en formatos Markdown (<code>.md</code>), HTML imprimible a PDF (<code>.html</code>) y Microsoft Word OpenXML (<code>.docx</code>).</td></tr>
+</tbody></table>
+<h3>3.6 Reglas de Negocio (<code>SEC-3.6</code>)</h3>
+<p>A continuación se especifican las <strong>12 fichas de Reglas de Negocio (<code>RN-01</code> a <code>RN-12</code>)</strong> que gobiernan el módulo de Admisión y Consulta General. Cada ficha incluye su identificador, nombre, descripción, condición, acción, <strong>3 ejemplos positivos y 3 ejemplos negativos</strong>.</p>
+<hr/>
+<h4><code>RN-01</code>: Identificación Única del Paciente y Código de Parentesco</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-01</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Identificación por CURP/RFC y Codificación Numérica de Parentesco</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Todo paciente debe registrarse con su CURP (18 caracteres) y RFC con homoclave (13 caracteres), asignándole un código numérico de parentesco respecto al derechohabiente titular: <code>1</code> (Titular), <code>2</code> (Esposa o Cónyuge), <code>3</code> (Hijos), <code>4</code> (Padres) o <code>5</code> (Hermanos).</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el Recepcionista solicita dar de alta un nuevo paciente en el sistema <code>Y</code> proporciona CURP única, RFC con homoclave y un código de parentesco válido en el rango <code>[1..5]</code>.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema genera el folio de expediente compuesto (<code>EXP-&lt;CURP6&gt;-&lt;CODIGO&gt;</code>), vincula al paciente con la CURP del titular y almacena su registro; <code>SINO</code> rechaza el alta con los errores <code>ERR-01</code> o <code>ERR-02</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> Alta de Carlos García con CURP <code>GARC810514HDFRRL09</code>, RFC <code>GARC810514AB1</code> y código <code>1</code> (Titular) &rarr; Se crea el folio <code>EXP-GARC81-1</code>.<br/>2. <strong>Positivo 2:</strong> Alta de Laura Méndez con CURP <code>MEPL920822MDFNNA04</code>, RFC <code>MEPL920822XY9</code> y código <code>2</code> (Esposa/Cónyuge del titular Carlos) &rarr; Se crea el folio <code>EXP-MEPL92-2</code>.<br/>3. <strong>Positivo 3:</strong> Alta de Mateo García con CURP <code>GAML180310HDFRRL02</code>, RFC familiar <code>GARC810514AB1</code> y código <code>3</code> (Hijo) &rarr; Se crea el folio <code>EXP-GAML18-3</code>.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Intento de alta sin capturar la CURP o con una CURP de solo 5 caracteres (<code>GARC8</code>) &rarr; Rechazado por <code>ERR-01</code>.<br/>2. <strong>Negativo 2:</strong> Intento de alta con una CURP que ya existe previamente en la base de datos (<code>GARC810514HDFRRL09</code>) &rarr; Rechazado por <code>ERR-01</code> (duplicidad).<br/>3. <strong>Negativo 3:</strong> Intento de asignar un código de parentesco <code>8</code> (Primo) o <code>0</code> fuera del catálogo oficial <code>[1..5]</code> &rarr; Rechazado por <code>ERR-02</code>.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-02</code>: Clasificación y Actualización Automática de Cartilla Médica por Edad</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-02</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Transición Automática de Categoría de Cartilla Médica según Grupo Etario</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El sistema debe asignar y actualizar automáticamente la categoría de la Cartilla Médica del paciente con base en su edad cumplida: <code>&lt;12</code> años (Menores de edad / Infantes), <code>12 a 17</code> años (Adolescentes), <code>18 a 39</code> años (Adultos jóvenes), <code>40 a 64</code> años (Adultos de mediana edad) y <code>&gt;=65</code> años (Adultos mayores).</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> se registra un paciente <code>O</code> se consulta/actualiza su Cartilla Médica <code>Y</code> se calcula su edad exacta a partir de su fecha de nacimiento.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema asigna automáticamente la categoría correspondiente al rango de edad sin intervención manual y actualiza la insignia de su Cartilla Médica Digital.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> Paciente Mateo García nacido en 2018 (8 años de edad) &rarr; El sistema le asigna automáticamente la cartilla <strong>Menores de Edad / Infantes (<code>CART-INF</code>)</strong>.<br/>2. <strong>Positivo 2:</strong> Paciente Valeria García nacida en 2011 (15 años de edad) &rarr; El sistema actualiza automáticamente su cartilla a <strong>Adolescentes (<code>CART-ADO</code>)</strong>.<br/>3. <strong>Positivo 3:</strong> Paciente Jorge García nacido en 1956 (70 años de edad) &rarr; El sistema actualiza automáticamente su cartilla a <strong>Adultos Mayores (<code>CART-ADU-MAY</code>)</strong>.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Pretender mantener con cartilla de "Infante" a un paciente que ya cumplió 14 años &rarr; El sistema impide la inconsistencia y lo migra automáticamente a "Adolescentes".<br/>2. <strong>Negativo 2:</strong> Intentar asignar manualmente cartilla de "Adulto Mayor" a un paciente de 34 años &rarr; El sistema calcula 34 años y fuerza la categoría correcta "Adultos Jóvenes".<br/>3. <strong>Negativo 3:</strong> Registrar un paciente sin fecha de nacimiento impidiendo el cálculo automático de etapa de vida &rarr; Rechazado por <code>ERR-01</code>.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-03</code>: Horario y Duración de Consulta de Medicina General</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-03</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Ventana Horaria y Duración Permitida en Consulta de Medicina General</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Las consultas de Medicina General cuentan con un solo turno de atención de Lunes a Viernes de <strong>09:00 a 16:00 horas</strong>, y cada cita debe tener una duración de entre <strong>15 y 30 minutos</strong>.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el Recepcionista solicita agendar una cita de tipo <code>GENERAL</code> en una fecha $F$, hora de inicio $H_i$ y duración $D$.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema verifica que $F$ sea de Lunes a Viernes, que $H_i \ge \text{09:00}$, que $H_f = H_i + D \le \text{16:00}$ y que $15 \le D \le 30$; si cumple, registra la cita; <code>SINO</code> rechaza la operación con el error <code>ERR-03</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> Agendar cita general un viernes a las <code>09:30</code> con duración de <code>20 minutos</code> (termina <code>09:50</code>) &rarr; Cita aceptada dentro del horario.<br/>2. <strong>Positivo 2:</strong> Agendar cita general un lunes a las <code>12:00</code> con duración de <code>30 minutos</code> (termina <code>12:30</code>) &rarr; Cita aceptada.<br/>3. <strong>Positivo 3:</strong> Agendar cita general un miércoles a las <code>15:45</code> con duración de <code>15 minutos</code> (termina <code>16:00</code>) &rarr; Cita aceptada exactamente al cierre del turno.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Intentar agendar una cita de Medicina General a las <code>18:30</code> hrs &rarr; Rechazada por <code>ERR-03</code> (fuera del turno 09:00 a 16:00).<br/>2. <strong>Negativo 2:</strong> Intentar agendar una cita de Medicina General en día sábado o domingo &rarr; Rechazada por <code>ERR-03</code> (solo Lunes a Viernes).<br/>3. <strong>Negativo 3:</strong> Intentar agendar una cita con duración de <code>5 minutos</code> o de <code>90 minutos</code> &rarr; Rechazada por <code>ERR-03</code> (rango permitido: 15 a 30 min).</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-04</code>: Prohibición de Solapamiento de Citas Médicas</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-04</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>No Solapamiento de Horarios por Médico y por Paciente</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Ningún médico puede tener dos citas que se empalmen total o parcialmente en la misma fecha y hora, ni un mismo paciente puede tener dos citas simultáneas.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> se solicita programar una cita en la fecha $F$ con intervalo $[H_{ini}, H_{fin})$ para el médico $M$ y el paciente $P$.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema comprueba que no exista ninguna cita activa en la fecha $F$ para $M$ o $P$ cuyo intervalo $[C_{ini}, C_{fin})$ cumpla $H_{ini} < C_{fin} \land H_{fin} > C_{ini}$; si existe intersección, rechaza el registro con <code>ERR-04</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> El Dr. Alejandro tiene cita de <code>10:00 a 10:20</code> y se agenda una nueva cita para él el mismo día de <code>10:20 a 10:40</code> &rarr; Aceptada (son contiguas, no se solapan).<br/>2. <strong>Positivo 2:</strong> El Dr. Alejandro tiene cita de <code>10:00 a 10:20</code> y se agenda otra cita a las <code>10:00</code> del mismo día pero con la Dra. Sofía Castellanos (y distinto paciente) &rarr; Aceptada.<br/>3. <strong>Positivo 3:</strong> Se agenda cita a las <code>10:00</code> con el Dr. Alejandro para el día siguiente (<code>2026-11-24</code>) &rarr; Aceptada.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> El Dr. Alejandro ya tiene la cita <code>CIT-2026-0002</code> el <code>2026-11-20</code> de <code>10:00 a 10:20</code> y se intenta agendar otra con él a las <code>10:05</code> del mismo día &rarr; Rechazada por <code>ERR-04</code>.<br/>2. <strong>Negativo 2:</strong> Se intenta agendar al mismo Dr. Alejandro exactamente a las <code>10:00</code> en la misma fecha &rarr; Rechazada por <code>ERR-04</code>.<br/>3. <strong>Negativo 3:</strong> La paciente Laura Méndez ya tiene cita de <code>10:00 a 10:20</code> con el Dr. Alejandro y se intenta agendarle otra cita a las <code>10:10</code> del mismo día con la Dra. Sofía &rarr; Rechazada por <code>ERR-04</code>.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-05</code>: Solicitud de Referencia Obligatoria para Cita de Especialidad</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-05</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Derivación Previa del Médico General para Acceso a Especialidad</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Para que Recepción pueda agendar una cita de primera vez con un Médico Especialista (en turno matutino de 09:00 a 14:00 o vespertino de 15:00 a 20:00 L-V), el paciente debe contar obligatoriamente con una Solicitud de Referencia emitida previamente por un Médico General.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el Recepcionista selecciona agendar una cita de tipo <code>ESPECIALIDAD</code> para un paciente $P$.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema exige vincular el identificador de una Solicitud de Referencia activa (<code>PENDIENTE_CITA</code>) emitida por un Médico General para el paciente $P$ y valida el horario de especialidad (<code>09:00-14:00</code> o <code>15:00-20:00</code>); <code>SINO</code> bloquea el agendamiento con el error <code>ERR-05</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> El Dr. Alejandro (Médico General) emite en consulta la referencia <code>REF-2026-0001</code> a Cardiología para Carlos García; Recepción selecciona <code>REF-2026-0001</code> y agenda cita con el Cardiólogo a las <code>11:00</code> hrs &rarr; Cita de especialidad agendada exitosamente.<br/>2. <strong>Positivo 2:</strong> La Dra. Sofía emite referencia a Pediatría para Mateo García; Recepción agenda cita en el segundo turno de especialidad a las <code>16:00</code> hrs &rarr; Cita aceptada.<br/>3. <strong>Positivo 3:</strong> El Médico Especialista agenda directamente en su propio módulo una cita subsecuente de seguimiento para su paciente ya referido &rarr; Permitido.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Un paciente llega a Recepción pidiendo cita directa con el Cardiólogo sin haber pasado por Medicina General (sin folio de referencia) &rarr; Rechazado por <code>ERR-05</code>.<br/>2. <strong>Negativo 2:</strong> Recepción intenta usar una referencia que pertenece al paciente Carlos García para agendarle cita de especialidad a otro paciente distinto &rarr; Rechazado por <code>ERR-05</code>.<br/>3. <strong>Negativo 3:</strong> Recepción cuenta con referencia válida pero intenta agendar la consulta de especialidad a las <code>14:30</code> hrs (en la hora de receso entre el turno matutino 09:00-14:00 y el vespertino 15:00-20:00) &rarr; Rechazado por <code>ERR-03</code>.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-06</code>: Catálogo Mínimo de 20 Especialidades Médicas</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-06</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Disponibilidad Mínima de 20 Especialidades para Referencia Hospitalaria</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El complejo hospitalario debe mantener activo un catálogo de al menos <strong>20 especialidades médicas</strong> hacia las cuales el Médico General pueda referir pacientes, con tarifas de consulta ubicadas entre $1,200.00 y $2,000.00 MXN.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el sistema inicializa o actualiza el catálogo <code>cat_especialidades</code> <code>O</code> el Médico General despliega las opciones de referencia.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema garantiza la existencia de al menos 20 especialidades activas (22 precargadas: Cardiología, Pediatría, Ginecología, Traumatología, Neurología, Dermatología, Oftalmología, Otorrinolaringología, Psiquiatría, Oncología, Nefrología, Urología, Gastroenterología, Endocrinología, Neumología, Reumatología, Geriatría, Medicina Interna, Cirugía General, Anestesiología, Angiología e Infectología) con costo validado en <code>[1200..2000]</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> El Médico General despliega el catálogo de referencias y selecciona <code>ESP-01 Cardiología</code> ($1,800 MXN) entre las 22 especialidades activas &rarr; Operación válida.<br/>2. <strong>Positivo 2:</strong> El Médico General selecciona <code>ESP-17 Geriatría</code> ($1,400 MXN) para referir a un paciente Adulto Mayor &rarr; Operación válida.<br/>3. <strong>Positivo 3:</strong> El Médico General selecciona <code>ESP-02 Pediatría</code> ($1,300 MXN) para referir a un paciente Infante &rarr; Operación válida.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Intentar registrar una especialidad con tarifa de consulta de <code>$500.00 MXN</code> (inferior al mínimo de $1,200 para especialidad) &rarr; Rechazado por restricción <code>CHECK</code> de base de datos.<br/>2. <strong>Negativo 2:</strong> Intentar registrar una especialidad con tarifa de <code>$5,000.00 MXN</code> (superior al tope de $2,000) &rarr; Rechazado por restricción de dominio.<br/>3. <strong>Negativo 3:</strong> Intentar referir un paciente a una especialidad inexistente o desactivada en el catálogo &rarr; Rechazado por llave foránea.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-07</code>: Privacidad del Expediente Clínico por Rol y por Médico Asignado</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-07</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Restricción de Acceso al Expediente Clínico para Pacientes y Médicos Generales</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El <strong>Paciente (<code>ACT-01</code>)</strong> únicamente puede consultar su Cartilla Médica y su historial de citas, pero <strong>no puede ver su expediente clínico de notas médicas</strong>. A su vez, el <strong>Médico General (<code>ACT-03</code>)</strong> solo puede visualizar y modificar el expediente clínico de <strong>sus propios pacientes asignados</strong> (a diferencia del Médico de Urgencias, quien puede ver a todos los de urgencias).</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> un actor solicita consultar la información clínica de un paciente $P$.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> si el actor es <code>PACIENTE</code>, el sistema devuelve la Cartilla Médica, vacunas e historial de citas ocultando el objeto <code>expediente_clinico</code> (<code>null</code>); si el actor es <code>MEDICO_GENERAL</code>, el sistema filtra las citas y notas clínicas donde <code>id_medico == id_medico_autenticado</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> El paciente Carlos García entra al Portal del Paciente y consulta su Cartilla Médica, sus vacunas y las fechas de sus citas pasadas &rarr; Acceso concedido (sin exponer notas clínicas del expediente).<br/>2. <strong>Positivo 2:</strong> El Dr. Alejandro Ramírez (<code>id_medico = 1</code>) consulta el expediente clínico de Carlos García y Laura Méndez, quienes tienen cita asignada con él &rarr; Acceso concedido.<br/>3. <strong>Positivo 3:</strong> La Dra. Sofía Castellanos (<code>id_medico = 2</code>) consulta el expediente de Mateo García, quien está asignado a su agenda &rarr; Acceso concedido.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> El paciente Carlos García solicita desde el portal de paciente visualizar las notas de exploración física y subjetivas del expediente clínico interno &rarr; Bloqueado por <code>RN-07</code> (<code>expediente_clinico: null</code>).<br/>2. <strong>Negativo 2:</strong> El Dr. Alejandro Ramírez (<code>id_medico = 1</code>) intenta atender o modificar en su agenda una cita asignada exclusivamente a la Dra. Sofía Castellanos (<code>id_medico = 2</code>) &rarr; No aparece en su agenda filtrada por <code>RN-07</code>.<br/>3. <strong>Negativo 3:</strong> Un estudiante de medicina (<code>R1-R4</code>) intenta registrar un diagnóstico o dar de alta un paciente &rarr; Bloqueado (solo tiene permiso de visualización bajo supervisión docente).</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-08</code>: Restricción de Prescripción de Medicamentos Controlados</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-08</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Prohibición de Recetar Medicamentos Controlados en Medicina General</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Existen medicamentos de distribución libre/general (incluyendo antibióticos convencionales) y medicamentos <strong>controlados</strong> (psicotrópicos, opioides tipo morfina, sedantes psiquiátricos, oncológicos e inmunosupresores). <strong>El Médico General tiene estrictamente prohibido recetar medicamentos controlados</strong>; estos solo pueden ser recetados por Médicos Especialistas con autorización del Director.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> un médico con rol <code>GENERAL</code> intenta expedir una receta que incluye al menos un medicamento con atributo <code>es_controlado == 1</code>.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema aborta la emisión de la receta y devuelve el error de seguridad sanitaria <code>ERR-06</code> (<code>HTTP 403</code>).</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> El Médico General receta <code>Paracetamol 500 mg</code> (<code>es_controlado = 0</code>) y <code>Losartán 50 mg</code> (<code>es_controlado = 0</code>) &rarr; Receta autorizada y emitida.<br/>2. <strong>Positivo 2:</strong> El Médico General receta <code>Amoxicilina con Ácido Clavulánico 500/125 mg</code> (antibiótico trabajado como general según indicación del cliente, <code>es_controlado = 0</code>) &rarr; Receta autorizada y emitida.<br/>3. <strong>Positivo 3:</strong> Un Médico Especialista en Oncología o Psiquiatría prescribe un fármaco controlado con autorización del Director para distribución L-V de 09:00 a 14:00 &rarr; Autorizado en el módulo de Especialidades.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> El Médico General intenta recetar <code>Sulfato de Morfina 10 mg/mL</code> (<code>FAR-C01</code>, psicotrópico/opioide controlado) &rarr; Bloqueado con error <code>ERR-06</code>.<br/>2. <strong>Negativo 2:</strong> El Médico General intenta recetar <code>Clonazepam 2 mg</code> (<code>FAR-C02</code>, sedante psiquiátrico controlado) &rarr; Bloqueado con error <code>ERR-06</code>.<br/>3. <strong>Negativo 3:</strong> El Médico General intenta recetar <code>Cisplatino 50 mg</code> (<code>FAR-C04</code>, oncológico controlado) o <code>Tacrolimus</code> (<code>FAR-C03</code>, inmunosupresor) &rarr; Bloqueado con error <code>ERR-06</code>.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-09</code>: Estructura Normativa NOM-024-SSA3-2012 y Vigencia de 72 Horas en Recetas</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-09</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Cumplimiento de la Norma NOM-024-SSA3-2012 y Ventana de Surtimiento de 72 Horas</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Toda receta médica debe contener los datos normativos de la <strong>NOM-024-SSA3-2012</strong> (nombre, cédula, firma e institución de egreso del médico; nombre, domicilio y teléfono del complejo; nombre, edad, sexo, peso, talla y diagnóstico del paciente; sustancia activa, forma farmacéutica, posología, presentación, frecuencia y duración del fármaco), además de <strong>fecha de expedición</strong>, <strong>fecha de surtimiento</strong> y una <strong>leyenda obligatoria de vigencia de 72 horas naturales</strong> (contemplando sábado y domingo para medicina general) a partir de la fecha de surtimiento.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el Médico General genera una receta asociada a una consulta médica atendida indicando la fecha de expedición $F_{exp}$ y la fecha de surtimiento $F_{surt}$.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema calcula automáticamente la fecha límite de canje $F_{venc} = F_{surt} + \text{72 horas naturales}$, estampa la firma digital, inserta la leyenda normativa de las 72 horas e integra los datos somatométricos del paciente y profesionales del médico.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> Receta emitida el viernes <code>2026-11-20</code> con fecha de surtimiento <code>2026-11-20</code> &rarr; El sistema calcula vencimiento de 72 horas naturales al lunes <code>2026-11-23</code> (contemplando sábado y domingo por ser medicina general) e imprime la leyenda NOM-024.<br/>2. <strong>Positivo 2:</strong> Receta post-fechada emitida hoy con fecha efectiva de surtimiento <code>2026-11-30</code> &rarr; El sistema establece que podrá canjearse a partir del <code>2026-11-30</code> y hasta el <code>2026-12-03</code> (72 hrs).<br/>3. <strong>Positivo 3:</strong> Receta para paciente geriátrico (70 años) o pediátrico (8 años) &rarr; El sistema incluye obligatoriamente su peso (<code>71 kg</code> / <code>27.5 kg</code>) y talla (<code>168 cm</code> / <code>128 cm</code>) tomados en la consulta.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Intentar canjear en farmacia el día <code>2026-11-20</code> una receta cuya fecha efectiva de surtimiento es el <code>2026-11-30</code> &rarr; No puede surtirse antes de su fecha de surtimiento.<br/>2. <strong>Negativo 2:</strong> Intentar canjear una receta general 5 días (120 horas) después de su fecha de surtimiento &rarr; Receta vencida (superó las 72 horas).<br/>3. <strong>Negativo 3:</strong> Intentar emitir una receta sin haber registrado previamente la consulta médica (sin diagnóstico, peso ni talla) o sin incluir medicamentos &rarr; Rechazado por <code>ERR-06</code>.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-10</code>: Reasignación por Ausencia Médica y Notificación SMS / Bot de Reprogramación</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-10</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Protocolo de Reasignación de Médico Ausente y Autogestión del Paciente por SMS</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Si un médico falta, Recepción debe reasignar sus citas programadas a otro médico disponible del área y el sistema debe notificar inmediatamente al paciente vía <strong>SMS / WhatsApp</strong>. La notificación debe incluir un enlace interactivo (como un Bot) o teléfono para que, si el paciente no desea atenderse con el médico reasignado, pueda cambiar la cita a otra fecha.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el Recepcionista ejecuta la reasignación de una cita activa $C$ del médico ausente $M_1$ hacia el médico disponible $M_2$ ($M_1 \ne M_2$).</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema actualiza el médico de la cita a $M_2$, cambia el estado a <code>REPROGRAMADA</code> y envía un mensaje SMS/WhatsApp al teléfono del paciente con el enlace <code>?reprogramar=TOKEN</code> habilitado en el Bot de Reprogramación.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> El Dr. Alejandro falta; Recepción reasigna la cita <code>CIT-2026-0002</code> de Laura Méndez a la Dra. Sofía Castellanos &rarr; El sistema actualiza la cita y envía SMS al <code>55-3011-2234</code> con el link <code>http://localhost:3000/?reprogramar=TOK-0002</code>.<br/>2. <strong>Positivo 2:</strong> La paciente Laura Méndez recibe el SMS, decide que prefiere otro día, abre el Bot de Reprogramación y cambia su cita para el martes <code>2026-11-24</code> a las <code>11:30</code> &rarr; El sistema actualiza la cita y confirma por SMS.<br/>3. <strong>Positivo 3:</strong> El paciente acepta al nuevo médico asignado sin modificar la fecha &rarr; Conserva su horario original con el médico suplente.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Recepción intenta reasignar la cita seleccionando exactamente al mismo médico ausente ($M_1 == M_2$) &rarr; Rechazado por <code>ERR-04</code>.<br/>2. <strong>Negativo 2:</strong> El paciente intenta reprogramar su cita desde el Bot SMS hacia un día domingo &rarr; Rechazado por <code>ERR-03</code> (solo Lunes a Viernes).<br/>3. <strong>Negativo 3:</strong> Intentar reasignar una cita cuyo estado ya es <code>ATENDIDA</code> &rarr; Operación no permitida.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-11</code>: Tarifas Oficiales, Ciclos de Honorarios cada 3 Días y Margen Farmacéutico</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-11</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Esquema Tarifario por Evento, Estancia, Ciclos de 3 Días y Margen de Medicamentos</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Al ser un complejo hospitalario privado, los servicios se cuantifican bajo las siguientes tarifas oficiales: Consulta de Medicina General (o revisión rápida sin estancia): <strong>$500.00 MXN</strong>; Estancia en Urgencias: <strong>$1,000.00 MXN</strong>; Consulta de Especialidad: <strong>$1,200.00 a $2,000.00 MXN</strong>; Hospitalización en cama: <strong>$200.00 MXN por día</strong>; Honorarios médicos de seguimiento hospitalario: <strong>1 salario del médico ($1,200-$2,000 especialista o $1,000 urgencias) por cada ciclo de 3 días</strong>; Medicamentos: <strong>Costo base + 15% a 20% de margen</strong>.</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el paciente concluye su consulta o es dado de alta y se genera el desglose de su cuenta en Recepción.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema calcula los importes netos aplicando las tarifas oficiales, contabilizando los ciclos de 3 días en caso de hospitalización y sumando el margen farmacéutico en medicamentos.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> Paciente acude a Consulta de Medicina General y adquiere Losartán (costo base $110 + 18% = $129.80) y Paracetamol (costo base $40 + 18% = $47.20) &rarr; Subtotal neto: <code>$500.00 + $129.80 + $47.20 = $677.00 MXN</code> (+ IVA).<br/>2. <strong>Positivo 2:</strong> Paciente permanece <strong>5 días hospitalizado</strong> con un especialista cuyos honorarios son de $2,000 &rarr; Se cobran 5 días de cama (<code>5 x $200 = $1,000</code>) + 1 ciclo completado de 3 días de honorarios (<code>$2,000</code>) = <strong>$3,000.00 MXN</strong> más insumos.<br/>3. <strong>Positivo 3:</strong> Paciente permanece <strong>6 días hospitalizado</strong> con especialista de $2,000 &rarr; Se cobran 6 días de cama (<code>6 x $200 = $1,200</code>) + 2 ciclos de 3 días (<code>2 x $2,000 = $4,000</code>) = <strong>$5,200.00 MXN</strong> (o $5,000 con 5 días de cama).</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Cobrar $1,000 de estancia de urgencias a un paciente que solo tuvo una revisión rápida de rutina y salió inmediatamente &rarr; Incorrecto; si solo fue revisión rápida sin estancia se cobra como consulta general ($500.00).<br/>2. <strong>Negativo 2:</strong> Vender medicamentos en la factura al costo base de proveedor sin aplicar el margen del 15% al 20% del hospital &rarr; Incumple la regla financiera del complejo privado.<br/>3. <strong>Negativo 3:</strong> Omitir el cargo de honorarios médicos por ciclo de 3 días en un paciente hospitalizado por 6 días &rarr; Cálculo contable inválido.</td></tr>
+</tbody></table>
+<hr/>
+<h4><code>RN-12</code>: Pago Posterior al Servicio (Al Egreso) y Requisitos de Facturación CFDI</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Atributo</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>ID</strong></td><td><code>RN-12</code></td></tr>
+<tr><td><strong>Nombre</strong></td><td>Liquidación al Egreso Hospitalario y Emisión de Factura con Datos Fiscales</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El complejo hospitalario <strong>no exige pago anticipado</strong>; la cuenta se cierra, se liquida y se factura en Recepción <strong>al momento en que el paciente egresa</strong> (tras finalizar su consulta o contar con alta médica). La factura digital debe incluir el RFC del receptor, referencia de Constancia de Situación Fiscal, fecha de cada servicio, cantidad, costo neto unitario, honorarios, estancia e importe total en pesos mexicanos (MXN).</td></tr>
+<tr><td><strong>Condición</strong></td><td><code>SI</code> el paciente acude a Recepción al finalizar su atención médica para liquidar su cuenta y proporciona/confirma su RFC y Constancia de Situación Fiscal.</td></tr>
+<tr><td><strong>Acción</strong></td><td><code>ENTONCES</code> el sistema genera el folio de factura (<code>FAC-2026-XXXX</code>), desglosa cada concepto con su fecha, cantidad e importe neto, calcula el IVA (16%) y registra el pago con estado <code>PAGADA</code>.</td></tr>
+<tr><td><strong>Ejemplos Positivos (3)</strong></td><td>1. <strong>Positivo 1:</strong> Carlos García termina su consulta general, pasa a Recepción, confirma su RFC <code>GARC810514AB1</code> y su Constancia Fiscal <code>CSF-SAT-2026-99812</code> y paga con tarjeta &rarr; Se emite la factura <code>FAC-2026-0001</code> desglosada.<br/>2. <strong>Positivo 2:</strong> Paciente dado de alta de urgencias sin interconsulta (autorizado por el Médico de Urgencias) pasa a Recepción y liquida su estancia de $1,000 MXN + IVA &rarr; Factura emitida al egreso.<br/>3. <strong>Positivo 3:</strong> Padre dependiente (Código 4) egresa de consulta y solicita su factura con su propio RFC <code>GARJ560120KL8</code> &rarr; Factura emitida correctamente.</td></tr>
+<tr><td><strong>Ejemplos Negativos (3)</strong></td><td>1. <strong>Negativo 1:</strong> Exigir pago anticipado en Recepción como requisito para permitir que un paciente ingrese a Urgencias o a consulta &rarr; Prohibido por <code>RN-12</code> (el pago es hasta el egreso).<br/>2. <strong>Negativo 2:</strong> Intentar emitir una factura en Recepción sin incluir ningún concepto de servicio o con importe total en <code>$0.00</code> &rarr; Rechazado por <code>ERR-08</code>.<br/>3. <strong>Negativo 3:</strong> Intentar facturar el egreso de un paciente de urgencias con interconsulta cuando solo uno de los dos médicos (urgencias o especialista) ha firmado el alta &rarr; No procede el cierre de cuenta hasta que ambos médicos autoricen el alta.</td></tr>
+</tbody></table>
+<hr/>
+<h3>3.7 Tabla de Mensajes (<code>SEC-3.7</code>)</h3>
+<h4><code>TAB-08</code>: Catálogo de Mensajes de Confirmación e Información del Sistema</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Mensaje</th><th>Mensaje Mostrado por el Sistema</th></tr></thead><tbody>
+<tr><td><code>MSG-01</code></td><td><code>&quot;Paciente registrado exitosamente con folio [FOLIO]. Cartilla asignada automáticamente: [CATEGORIA_CARTILLA] ([EDAD] años).&quot;</code></td></tr>
+<tr><td><code>MSG-02</code></td><td><code>&quot;Vacuna registrada exitosamente en la Cartilla Médica del paciente.&quot;</code></td></tr>
+<tr><td><code>MSG-03</code></td><td><code>&quot;Cita [FOLIO_CITA] agendada exitosamente. Se envió notificación SMS/WhatsApp al teléfono [TELEFONO].&quot;</code></td></tr>
+<tr><td><code>MSG-04</code></td><td><code>&quot;Cita [FOLIO_CITA] reasignada a [NUEVO_MEDICO]. Notificación SMS/Bot enviada a [TELEFONO].&quot;</code></td></tr>
+<tr><td><code>MSG-05</code></td><td><code>&quot;[Confirmación Bot SMS] Tu cita [FOLIO_CITA] ha sido reprogramada exitosamente para el [FECHA] de [HORA_INI] a [HORA_FIN] hrs.&quot;</code></td></tr>
+<tr><td><code>MSG-06</code></td><td><code>&quot;Admisión a Urgencias registrada con folio [FOLIO_URG]. El paciente pasa directamente con el Médico de Urgencias.&quot;</code></td></tr>
+<tr><td><code>MSG-07</code></td><td><code>&quot;Consulta [FOLIO_CONSULTA] registrada y Cartilla Médica actualizada. Se generó la Solicitud de Referencia a Especialidad [FOLIO_REF] para Recepción.&quot;</code></td></tr>
+<tr><td><code>MSG-08</code></td><td><code>&quot;Receta Médica [FOLIO_RECETA] expedida conforme a la norma NOM-024-SSA3-2012. Vigente para surtimiento del [FECHA_SURT] al [FECHA_VENC_72H] (72 horas).&quot;</code></td></tr>
+<tr><td><code>MSG-09</code></td><td><code>&quot;Factura digital [FOLIO_FACTURA] emitida y pagada exitosamente por un total de $[TOTAL] MXN.&quot;</code></td></tr>
+<tr><td><code>MSG-10</code></td><td><code>&quot;Categorías de Cartilla Médica sincronizadas automáticamente conforme a la edad actual del padrón de pacientes.&quot;</code></td></tr>
+<tr><td><code>MSG-11</code></td><td><code>&quot;Vista de Paciente activa (RN-07): Se muestra la Cartilla Médica y el Historial de Citas (el expediente clínico es de acceso exclusivo para el personal médico).&quot;</code></td></tr>
+<tr><td><code>MSG-12</code></td><td><code>&quot;Documento digital listo para impresión o exportación a PDF.&quot;</code></td></tr>
+</tbody></table>
+<h3>3.8 Tabla de Errores (<code>SEC-3.8</code>)</h3>
+<h4><code>TAB-09</code>: Catálogo de Errores del Sistema</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Error</th><th>Nombre (<code>ID + Condición + Reacción del Sistema</code>)</th><th>Tipo</th><th>Mensaje Mostrado al Usuario</th><th>Consecuencia en el Sistema</th></tr></thead><tbody>
+<tr><td><code>ERR-01</code></td><td><code>ERR-01 + CURP/RFC/Datos obligatorios inválidos o duplicados + Rechazo de registro de paciente</code></td><td>Validación / Integridad</td><td><code>&quot;ERR-01: La CURP o el RFC ingresados son inválidos, están incompletos o ya existe un paciente registrado con esa CURP.&quot;</code></td><td>Se cancela la transacción <code>INSERT</code> en la tabla <code>pacientes</code> y se solicita corregir el campo.</td></tr>
+<tr><td><code>ERR-02</code></td><td><code>ERR-02 + Código de parentesco fuera del rango 1 a 5 + Bloqueo de clasificación familiar</code></td><td>Regla de Negocio (<code>RN-01</code>)</td><td><code>&quot;ERR-02: El código de parentesco debe estar entre 1 (Titular) y 5 (Hermanos).&quot;</code></td><td>No se genera el folio de expediente hasta seleccionar un código válido del catálogo <code>cat_parentesco</code>.</td></tr>
+<tr><td><code>ERR-03</code></td><td><code>ERR-03 + Fecha u hora fuera del turno laboral o duración fuera de 15-30 min + Rechazo de agendamiento</code></td><td>Regla de Negocio (<code>RN-03</code>)</td><td><code>&quot;ERR-03: Las consultas de Medicina General se agendan únicamente de Lunes a Viernes de 09:00 a 16:00 hrs con duración de 15 a 30 minutos (Especialidad: 09:00-14:00 y 15:00-20:00).&quot;</code></td><td>Se rechaza la creación o reprogramación de la cita y se conserva la agenda sin cambios.</td></tr>
+<tr><td><code>ERR-04</code></td><td><code>ERR-04 + Empalme de horario en agenda del médico o del paciente + Bloqueo anti-solapamiento</code></td><td>Conflicto de Agenda (<code>RN-04</code>)</td><td><code>&quot;ERR-04: Conflicto de horario detectado con otra cita activa en el mismo rango horario. Las citas no pueden solaparse.&quot;</code></td><td>Se devuelve código <code>HTTP 409 Conflict</code> y se impide el registro duplicado de horario.</td></tr>
+<tr><td><code>ERR-05</code></td><td><code>ERR-05 + Solicitud de cita de especialidad sin referencia previa del Médico General + Bloqueo de recepción</code></td><td>Regla de Negocio (<code>RN-05</code>)</td><td><code>&quot;ERR-05: No se puede agendar cita de Especialidad en Recepción sin una Solicitud de Referencia previa emitida por un Médico General.&quot;</code></td><td>Recepción queda impedida de guardar la cita de especialidad hasta asociar un folio <code>REF-2026-XXXX</code> válido.</td></tr>
+<tr><td><code>ERR-06</code></td><td><code>ERR-06 + Intento de prescribir medicamento controlado por un Médico General + Bloqueo normativo NOM-024</code></td><td>Permisos / Normativo (<code>RN-08</code>)</td><td><code>&quot;ERR-06 (RN-08): Permiso denegado. El medicamento seleccionado es CONTROLADO y solo puede ser prescrito por un Médico Especialista con autorización del Director.&quot;</code></td><td>Se devuelve código <code>HTTP 403 Forbidden</code>, no se genera la receta y se registra el bloqueo de seguridad sanitaria.</td></tr>
+<tr><td><code>ERR-07</code></td><td><code>ERR-07 + Intento de acceso a notas del expediente clínico por un Paciente o médico no asignado + Restricción de privacidad</code></td><td>Seguridad / Privacidad (<code>RN-07</code>)</td><td><code>&quot;ERR-07 (RN-07): Acceso restringido. El expediente clínico detallado solo puede ser consultado por el médico tratante asignado al paciente.&quot;</code></td><td>El campo <code>expediente_clinico</code> se retorna nulo (<code>null</code>) para el paciente y se filtran las consultas ajenas al médico.</td></tr>
+<tr><td><code>ERR-08</code></td><td><code>ERR-08 + Intento de emitir factura al egreso sin conceptos de cobro o sin RFC + Rechazo de facturación</code></td><td>Validación Fiscal (<code>RN-12</code>)</td><td><code>&quot;ERR-08: Debe incluir el RFC del receptor y al menos un concepto de servicio médico o farmacéutico para emitir la factura.&quot;</code></td><td>No se emite el comprobante fiscal CFDI hasta seleccionar los cargos del paciente.</td></tr>
+<tr><td><code>ERR-09</code></td><td><code>ERR-09 + Cupo máximo de 200 pacientes alcanzado en el turno de Urgencias + Bloqueo de admisión por saturación</code></td><td>Capacidad Operativa</td><td><code>&quot;ERR-09: Se alcanzó la capacidad máxima de 200 pacientes admitidos en el turno actual de Urgencias.&quot;</code></td><td>Se alerta a Recepción sobre la saturación del turno conforme al límite operativo del hospital.</td></tr>
+<tr><td><code>ERR-10</code></td><td><code>ERR-10 + Intento de canjear receta fuera de la ventana de 72 horas o antes de su fecha de surtimiento + Rechazo de dispensación</code></td><td>Regla de Negocio (<code>RN-09</code>)</td><td><code>&quot;ERR-10: La receta médica aún no alcanza su fecha efectiva de surtimiento o ha superado su vigencia máxima de 72 horas.&quot;</code></td><td>El estado de la receta pasa a <code>VENCIDA</code> o se bloquea su surtimiento anticipado.</td></tr>
+</tbody></table>
+<hr/>
+<h2>CAPÍTULO 4: MODELADO DE CASOS DE USO</h2>
+<h3>4.1 Diagramas de Caso de Uso por Actor (<code>SEC-4.1</code>)</h3>
+<h4><code>DCU-01</code>: Diagrama de Casos de Uso del Actor Recepcionista (<code>ACT-02</code>)</h4>
+<div class="mermaid">
+flowchart LR
+    ACT02([&quot;ACT-02 Recepcionista&quot;])
+    subgraph Modulo_Admision_Recepcion [&quot;Módulo de Admisión y Recepción Hospitalaria&quot;]
+        CU01([&quot;CU-01 Registrar Paciente y Asignar Cartilla Médica&quot;])
+        CU02([&quot;CU-02 Agendar Cita de Medicina General&quot;])
+        CU03([&quot;CU-03 Agendar Cita de Especialidad con Referencia&quot;])
+        CU04([&quot;CU-04 Reasignar Cita por Ausencia Médica y Notificar SMS&quot;])
+        CU05([&quot;CU-05 Registrar Admisión Inicial a Urgencias&quot;])
+        CU06([&quot;CU-06 Liquidar Cuenta y Emitir Factura al Egreso&quot;])
+    end
+    ACT02 --&gt; CU01
+    ACT02 --&gt; CU02
+    ACT02 --&gt; CU03
+    ACT02 --&gt; CU04
+    ACT02 --&gt; CU05
+    ACT02 --&gt; CU06
+</div>
+<h4><code>DCU-02</code>: Diagrama de Casos de Uso del Actor Médico General (<code>ACT-03</code>)</h4>
+<div class="mermaid">
+flowchart LR
+    ACT03([&quot;ACT-03 Médico General&quot;])
+    subgraph Modulo_Consulta_General [&quot;Módulo de Consulta Externa de Medicina General&quot;]
+        CU07([&quot;CU-07 Atender Consulta General y Actualizar Cartilla Médica&quot;])
+        CU08([&quot;CU-08 Generar Solicitud de Referencia a Especialidad&quot;])
+        CU09([&quot;CU-09 Expedir Receta Médica NOM-024-SSA3-2012&quot;])
+    end
+    ACT03 --&gt; CU07
+    ACT03 --&gt; CU08
+    ACT03 --&gt; CU09
+    CU07 -. &quot;&lt;&lt;extend&gt;&gt;&quot; .-&gt; CU08
+    CU07 -. &quot;&lt;&lt;include&gt;&gt;&quot; .-&gt; CU09
+</div>
+<h4><code>DCU-03</code>: Diagrama de Casos de Uso del Actor Paciente (<code>ACT-01</code>)</h4>
+<div class="mermaid">
+flowchart LR
+    ACT01([&quot;ACT-01 Paciente&quot;])
+    subgraph Portal_Paciente [&quot;Portal del Paciente — Cartilla y Autogestión&quot;]
+        CU10([&quot;CU-10 Consultar Cartilla Médica, Historial de Citas y Reprogramar por Bot SMS&quot;])
+    end
+    ACT01 --&gt; CU10
+</div>
+<hr/>
+<h3>4.2 Especificación de los Casos de Uso de los Actores Asignados (<code>SEC-4.2</code>)</h3>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-01</code>: Registrar Paciente y Asignar Cartilla Médica</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-01</code> — Registrar Paciente y Asignar Cartilla Médica</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-02</code> Recepcionista</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El Recepcionista da de alta a un nuevo paciente (titular o beneficiario familiar) capturando sus datos personales, CURP, RFC con homoclave y código numérico de parentesco (<code>1</code> a <code>5</code>). El sistema calcula automáticamente su edad y le asigna la categoría correspondiente de Cartilla Médica Digital (<code>&lt;12</code>, <code>12-17</code>, <code>18-39</code>, <code>40-64</code> o <code>&gt;=65</code> años).</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>Nombre completo, CURP (18 caracteres), RFC con homoclave (13 caracteres), Código de Parentesco (<code>1</code> Titular, <code>2</code> Cónyuge, <code>3</code> Hijos, <code>4</code> Padres, <code>5</code> Hermanos), CURP del titular (si aplica), Fecha de nacimiento, Sexo, Tipo de sangre, Peso (kg), Talla (cm), Teléfono celular, Contacto de emergencia, Dirección, Padecimientos crónicos y Alergias.</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio único de expediente (<code>EXP-&lt;CURP6&gt;-&lt;PARENTESCO&gt;</code>), Categoría automática de Cartilla Médica asignada, Edad calculada y mensaje de confirmación <code>MSG-01</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El Recepcionista ha ingresado al Panel de Recepción (<code>ACT-02</code>) y los catálogos <code>cat_parentesco</code> y <code>cat_categoria_cartilla</code> están activos en la base de datos.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>El paciente queda almacenado en la tabla <code>pacientes</code> con su Cartilla Médica Digital inicializada y disponible para agendar citas o ingresar a urgencias.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-01</code>: <code>ERR-01 + CURP/RFC/Datos obligatorios inválidos o duplicados + Rechazo de registro de paciente</code><br/><code>ERR-02</code>: <code>ERR-02 + Código de parentesco fuera del rango 1 a 5 + Bloqueo de clasificación familiar</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-01</code>, <code>RN-02</code><br/>Requerimientos: <code>RF-02</code>, <code>RF-03</code>, <code>RNF-04</code>, <code>RNF-05</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU01-01</code>:</strong> Si se ingresa una CURP válida no duplicada, RFC con homoclave y código de parentesco entre 1 y 5, el sistema debe generar el folio <code>EXP-XXXXXX-N</code> y mostrar el mensaje <code>MSG-01</code>.<br/>- <strong><code>CA-CU01-02</code>:</strong> El sistema debe clasificar automáticamente la Cartilla Médica según la edad: <code>&lt;12</code> Infantes, <code>12-17</code> Adolescentes, <code>18-39</code> Adultos jóvenes, <code>40-64</code> Adultos de mediana edad y <code>&gt;=65</code> Adultos mayores.<br/>- <strong><code>CA-CU01-03</code>:</strong> Si la CURP está duplicada o incompleta, el sistema debe rechazar el registro y mostrar <code>ERR-01</code>.</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-02</code> selecciona la pestaña <em>"1. Registro de Pacientes (CURP/Cartilla)"</em>.<br/>2. El Actor captura nombre completo, CURP, RFC con homoclave, código de parentesco (<code>1</code> a <code>5</code>), fecha de nacimiento, peso, talla, dirección y teléfono.<br/>3. El Actor presiona el botón <em>"Registrar Paciente y Generar Cartilla"</em>.<br/>4. El Sistema valida el formato y unicidad de la CURP, la presencia del RFC y que el código de parentesco pertenezca a <code>[1..5]</code> (<code>RN-01</code>).<br/>5. El Sistema calcula la edad exacta del paciente y determina automáticamente el identificador de categoría de Cartilla Médica (<code>RN-02</code>).<br/>6. El Sistema genera el folio <code>EXP-&lt;CURP6&gt;-&lt;COD&gt;</code>, inserta el registro en la tabla <code>pacientes</code> y despliega el mensaje <code>MSG-01</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 4a (CURP duplicada o inválida):</strong> En el paso 4, si la CURP ya existe en la base de datos o tiene menos de 10 caracteres, el Sistema aborta el guardado y muestra <code>ERR-01</code>.<br/>- <strong>Alternativa 4b (Parentesco inválido):</strong> Si el código de parentesco no está entre 1 y 5, el Sistema muestra <code>ERR-02</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-01</code> (<code>CU-01</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| COMPLEJO HOSPITALARIO ESCOM | Panel de Recepción (ACT-02)                         |
++-----------------------------------------------------------------------------------+
+| [1. Registro de Pacientes] [2. Agendar Citas] [3. Urgencias] [4. Facturación]     |
++-----------------------------------------------------------------------------------+
+| ALTA DE PACIENTE Y ASIGNACIÓN AUTOMÁTICA DE CARTILLA MÉDICA (RN-01 / RN-02)       |
+|                                                                                   |
+| Nombre Completo: [ Ana Sofía López Díaz          ]  CURP: [ LODA950412MDFRRL08 ]  |
+| RFC Homoclave:   [ LODA950412AB3                 ]  Parentesco: [ 1 - Titular v]  |
+| Fecha Nac.:      [ 1995-04-12 ] (Calcula Cartilla)  Sexo: [ Femenino (F)      v]  |
+| Tipo Sangre:     [ O+ v]   Peso (kg): [ 64.5 ]      Talla (cm): [ 165.0 ]         |
+| Teléfono SMS:    [ 55-1234-5678 ]                   Domicilio:  [ Av. Reforma  ]  |
+| Padecimientos:   [ Ninguno                       ]  Alergias:   [ Ninguna      ]  |
+|                                                                                   |
+| [ + Registrar Paciente y Generar Cartilla ]                                       |
++-----------------------------------------------------------------------------------+
+| [MSG-01] Paciente registrado con folio EXP-LODA95-1. Cartilla: Adultos Jóvenes.   |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-02</code>: Agendar Cita de Medicina General</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-02</code> — Agendar Cita de Medicina General</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-02</code> Recepcionista</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El Recepcionista agenda una cita de Consulta de Medicina General para un paciente registrado, asignando un Médico General dentro del horario de Lunes a Viernes de 09:00 a 16:00 horas, con duración de 15 a 30 minutos y sin solapamiento de horario. El sistema envía notificación SMS/WhatsApp al paciente.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>Tipo de cita (<code>GENERAL</code>), ID del Paciente, ID del Médico General, Fecha de la cita, Hora de inicio, Duración en minutos (<code>15</code>, <code>20</code> o <code>30</code>) y Motivo de la consulta.</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de cita (<code>CIT-2026-XXXX</code>), Hora de finalización calculada, Notificación SMS registrada con link de Bot y mensaje <code>MSG-03</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El paciente y el médico general existen y se encuentran activos en la base de datos.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>Se crea un registro en la tabla <code>citas</code> con estado <code>PROGRAMADA</code> y se inserta la notificación enviada al celular del paciente en <code>notificaciones_sms</code>.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-03</code>: <code>ERR-03 + Fecha u hora fuera del turno laboral o duración fuera de 15-30 min + Rechazo de agendamiento</code><br/><code>ERR-04</code>: <code>ERR-04 + Empalme de horario en agenda del médico o del paciente + Bloqueo anti-solapamiento</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-03</code>, <code>RN-04</code>, <code>RN-10</code><br/>Requerimientos: <code>RF-05</code>, <code>RF-06</code>, <code>RF-09</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU02-01</code>:</strong> El sistema debe permitir agendar citas generales únicamente de Lunes a Viernes entre las 09:00 y las 16:00 hrs con duración de 15 a 30 minutos.<br/>- <strong><code>CA-CU02-02</code>:</strong> Si el médico o el paciente ya tienen una cita que se empalma con el horario solicitado en la misma fecha, el sistema debe rechazar la cita con <code>ERR-04</code>.<br/>- <strong><code>CA-CU02-03</code>:</strong> Al agendar la cita exitosamente, el sistema debe registrar y despachar una notificación SMS/WhatsApp al teléfono del paciente (<code>MSG-03</code>).</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-02</code> abre la pestaña <em>"2. Agendar y Reasignar Citas"</em> y selecciona tipo <em>"Consulta de Medicina General"</em>.<br/>2. El Actor selecciona al paciente, al médico general, la fecha (Lunes a Viernes), hora de inicio, duración (15 a 30 min) y motivo de consulta.<br/>3. El Actor presiona <em>"Programar Cita y Enviar SMS al Paciente"</em>.<br/>4. El Sistema valida que la fecha sea de Lunes a Viernes, que el rango <code>[hora_inicio, hora_fin]</code> esté dentro de <code>09:00 a 16:00</code> y que la duración esté entre 15 y 30 minutos (<code>RN-03</code>).<br/>5. El Sistema verifica en la tabla <code>citas</code> que no exista solapamiento horario para ese médico ni para ese paciente en la fecha indicada (<code>RN-04</code>).<br/>6. El Sistema guarda la cita con folio <code>CIT-2026-XXXX</code>, genera la notificación SMS en <code>notificaciones_sms</code> y muestra <code>MSG-03</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 4a (Horario o día inválido):</strong> Si la fecha cae en fin de semana o el horario excede el turno <code>09:00-16:00</code>, el Sistema devuelve <code>ERR-03</code>.<br/>- <strong>Alternativa 5a (Cita solapada):</strong> Si existe intersección de horario con otra cita activa, el Sistema devuelve <code>ERR-04</code> (<code>HTTP 409</code>).</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-02</code> (<code>CU-02</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| AGENDAR CITA MÉDICA (CU-02)                                   [RN-03 | RN-04]     |
++-----------------------------------------------------------------------------------+
+| Tipo de Cita:  [ Consulta de Medicina General (09:00 a 16:00 L-V)              v] |
+| Paciente:      [ EXP-MEPL92-2 — Laura Méndez Pérez (34 años)                   v] |
+| Médico Gral.:  [ Dr. Alejandro Ramírez Mendoza (09:00-16:00)                   v] |
+| Fecha (L-V):   [ 2026-11-23 ]   Hora Inicio: [ 10:30 ]   Duración: [ 20 min    v] |
+| Motivo:        [ Revisión general y control faríngeo                            ] |
+|                                                                                   |
+| [ Programar Cita y Enviar SMS al Paciente ]                                       |
++-----------------------------------------------------------------------------------+
+| [MSG-03] Cita CIT-2026-0005 agendada. Notificación SMS enviada al 55-3011-2234.   |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-03</code>: Agendar Cita de Especialidad con Referencia</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-03</code> — Agendar Cita de Especialidad con Referencia</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-02</code> Recepcionista</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El Recepcionista agenda una cita de primera vez con un Médico Especialista seleccionando obligatoriamente una Solicitud de Referencia emitida previamente por un Médico General y asignando horario dentro de los dos turnos de especialidad (09:00 a 14:00 o 15:00 a 20:00 L-V).</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>Tipo de cita (<code>ESPECIALIDAD</code>), Folio/ID de Solicitud de Referencia (<code>id_referencia_origen</code>), ID del Paciente referido, ID del Médico Especialista, Fecha (L-V), Hora de inicio, Duración (15-30 min) y Motivo.</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de cita de especialidad (<code>CIT-2026-XXXX</code>), actualización del estado de la referencia a <code>CITA_AGENDADA</code>, notificación SMS y mensaje <code>MSG-03</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>Debe existir una Solicitud de Referencia en estado <code>PENDIENTE_CITA</code> emitida previamente por un Médico General en la tabla <code>referencias_especialidad</code>.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>La cita de especialidad queda programada sin solapamientos y la orden de referencia queda marcada como <code>CITA_AGENDADA</code>.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-05</code>: <code>ERR-05 + Solicitud de cita de especialidad sin referencia previa del Médico General + Bloqueo de recepción</code><br/><code>ERR-03</code>: <code>ERR-03 + Fecha u hora fuera del turno laboral o duración fuera de 15-30 min + Rechazo de agendamiento</code><br/><code>ERR-04</code>: <code>ERR-04 + Empalme de horario en agenda del médico o del paciente + Bloqueo anti-solapamiento</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-04</code>, <code>RN-05</code>, <code>RN-06</code><br/>Requerimientos: <code>RF-06</code>, <code>RF-07</code>, <code>RF-09</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU03-01</code>:</strong> Si el Recepcionista intenta agendar una cita de Especialidad sin asociar una Solicitud de Referencia previa del Médico General, el sistema debe bloquear la operación y mostrar <code>ERR-05</code>.<br/>- <strong><code>CA-CU03-02</code>:</strong> El horario de la cita de especialidad debe ubicarse dentro del turno matutino (<code>09:00-14:00</code>) o vespertino (<code>15:00-20:00</code>) de Lunes a Viernes.<br/>- <strong><code>CA-CU03-03</code>:</strong> Al confirmarse la cita, el estado de la referencia asociada debe actualizarse a <code>CITA_AGENDADA</code>.</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-02</code> selecciona tipo de cita <em>"Consulta de Especialidad"</em> en el formulario de agenda.<br/>2. El Sistema habilita el selector obligatorio <em>"Solicitud de Referencia del Médico General (RN-05)"</em>.<br/>3. El Actor selecciona la referencia pendiente (ej. <code>REF-2026-0001 · Carlos García -&gt; Cardiología</code>), elige al Médico Especialista, la fecha y hora dentro de <code>09:00-14:00</code> o <code>15:00-20:00</code>.<br/>4. El Actor presiona <em>"Programar Cita y Enviar SMS al Paciente"</em>.<br/>5. El Sistema valida la existencia y correspondencia de la referencia (<code>RN-05</code>), el horario de especialidad y la ausencia de traslapes (<code>RN-04</code>).<br/>6. El Sistema registra la cita, cambia la referencia a <code>CITA_AGENDADA</code>, envía el SMS al paciente y muestra <code>MSG-03</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 5a (Sin referencia previa):</strong> Si no se envía <code>id_referencia_origen</code> o la referencia no pertenece al paciente, el Sistema bloquea el registro con <code>ERR-05</code>.<br/>- <strong>Alternativa 5b (Fuera de turno de especialidad):</strong> Si se elige las <code>14:30</code> hrs o después de las <code>20:00</code> hrs, el Sistema devuelve <code>ERR-03</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-03</code> (<code>CU-03</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| AGENDAR CITA DE ESPECIALIDAD CON REFERENCIA PREVIA (CU-03)            [RN-05]     |
++-----------------------------------------------------------------------------------+
+| Tipo de Cita:  [ Consulta de Especialidad (Requiere Solicitud de Referencia)   v] |
+| +-------------------------------------------------------------------------------+ |
+| | Solicitud de Referencia del Médico General (Obligatoria por RN-05):           | |
+| | [ REF-2026-0001 · Carlos García Rodríguez -&gt; Cardiología (Dr. Alejandro)   v] | |
+| +-------------------------------------------------------------------------------+ |
+| Paciente:      [ EXP-GARC81-1 — Carlos García Rodríguez                        v] |
+| Especialista:  [ Dr. Roberto Villanueva Silva (Especialista en Cardiología)    v] |
+| Fecha (L-V):   [ 2026-11-24 ]   Hora Inicio: [ 11:00 ]   Duración: [ 30 min    v] |
+| Motivo:        [ Valoración cardiológica por referencia REF-2026-0001           ] |
+|                                                                                   |
+| [ Programar Cita y Enviar SMS al Paciente ]                                       |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-04</code>: Reasignar Cita por Ausencia Médica y Notificar SMS</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-04</code> — Reasignar Cita por Ausencia Médica y Notificar SMS</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-02</code> Recepcionista</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Ante la inasistencia o falta de un médico, el Recepcionista reasigna la cita del paciente a otro médico disponible del área. El sistema actualiza la cita y envía automáticamente un mensaje SMS/WhatsApp al paciente con un enlace (Bot) para que pueda cambiar la fecha si no desea atenderse con el médico reasignado.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID de la Cita activa (<code>id_cita</code>) e ID del Nuevo Médico disponible (<code>id_nuevo_medico</code>).</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Cita actualizada con el nuevo médico y estado <code>REPROGRAMADA</code>, mensaje SMS con enlace de autogestión <code>http://localhost:3000/?reprogramar=TOKEN</code> y mensaje <code>MSG-04</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>Existe una cita en estado <code>PROGRAMADA</code> o <code>REPROGRAMADA</code> y al menos otro médico activo en el área.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>La cita queda vinculada al médico suplente y el paciente recibe en su bandeja SMS el enlace del Bot para confirmar o reprogramar.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-04</code>: <code>ERR-04 + Empalme de horario en agenda del médico o del paciente + Bloqueo anti-solapamiento</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-10</code><br/>Requerimientos: <code>RF-08</code>, <code>RF-09</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU04-01</code>:</strong> El sistema debe exigir que el nuevo médico seleccionado sea distinto al médico ausente titular de la cita.<br/>- <strong><code>CA-CU04-02</code>:</strong> Al confirmar la reasignación, el sistema debe generar automáticamente una notificación SMS/WhatsApp que incluya el nombre del nuevo médico y el enlace único del Bot de reprogramación (<code>MSG-04</code>).</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-02</code> ubica la tarjeta <em>"Reasignación por Ausencia de Médico (CU-04)"</em>.<br/>2. El Actor selecciona la cita activa del médico ausente y elige del listado al nuevo médico disponible.<br/>3. El Actor presiona <em>"Ejecutar Reasignación y Enviar Link SMS"</em>.<br/>4. El Sistema verifica que el médico destino sea diferente al médico original y actualiza <code>id_medico</code> y el estado a <code>REPROGRAMADA</code> (<code>RN-10</code>).<br/>5. El Sistema genera y envía el mensaje SMS con el link del Bot de autogestión y despliega <code>MSG-04</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 4a (Mismo médico seleccionado):</strong> Si el Recepcionista selecciona al mismo médico que ya tenía la cita, el Sistema rechaza la operación con <code>ERR-04</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-04</code> (<code>CU-04</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| REASIGNACIÓN POR AUSENCIA DE MÉDICO (CU-04)                    [RN-10 · Bot SMS]  |
++-----------------------------------------------------------------------------------+
+| Cita Activa a Reasignar:                                                          |
+| [ CIT-2026-0002 · Laura Méndez (2026-11-20 10:00) — Dr. Alejandro Ramírez      v] |
+| Nuevo Médico Disponible en el Área:                                               |
+| [ Dra. Sofía Castellanos Vega (GENERAL)                                        v] |
+|                                                                                   |
+| [ Ejecutar Reasignación y Enviar Link SMS ]                                       |
++-----------------------------------------------------------------------------------+
+| SMS Enviado: &quot;[ALERTA SMS/BOT Hospital] Hola Laura Méndez, por ausencia médica    |
+| tu cita CIT-2026-0002 fue reasignada a Dra. Sofía Castellanos. Para cambiar de    |
+| fecha ingresa a: http://localhost:3000/?reprogramar=TOK-0002&quot;                     |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-05</code>: Registrar Admisión Inicial a Urgencias</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-05</code> — Registrar Admisión Inicial a Urgencias</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-02</code> Recepcionista</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Cuando un paciente arriba al hospital solicitando atención de Urgencias (sin cita previa), pasa por Recepción/Administración donde se registran sus padecimientos previos, el nombre y teléfono de un familiar responsable, el motivo por el cual llegó a urgencias y su triaje inicial para canalizarlo inmediatamente con el Médico de Urgencias.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID del Paciente, Padecimientos crónicos/antecedentes reportados, Motivo de ingreso a urgencias, Nombre del responsable, Teléfono del responsable y Triaje inicial (<code>VERDE</code>, <code>NARANJA</code> o <code>ROJO</code>).</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de admisión a urgencias (<code>URG-2026-XXXX</code>), contador de ocupación del turno actualizado (<code>N / 200</code>) y mensaje <code>MSG-06</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El turno actual de urgencias tiene menos de 200 pacientes admitidos.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>Se registra el ingreso en <code>admisiones_urgencias</code> con estado <code>EN_VALORACION</code> para atención inmediata por el Médico de Urgencias.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-09</code>: <code>ERR-09 + Cupo máximo de 200 pacientes alcanzado en el turno de Urgencias + Bloqueo de admisión por saturación</code><br/><code>ERR-01</code>: <code>ERR-01 + CURP/RFC/Datos obligatorios inválidos o duplicados + Rechazo de registro de paciente</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-11</code>, <code>RN-12</code><br/>Requerimientos: <code>RF-10</code>, <code>RNF-06</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU05-01</code>:</strong> El sistema debe permitir registrar el ingreso a urgencias sin requerir cita previa, exigiendo paciente, padecimientos, motivo de urgencia y nombre/teléfono del responsable.<br/>- <strong><code>CA-CU05-02</code>:</strong> El sistema debe verificar que no se supere el límite máximo de 200 pacientes admitidos por turno en urgencias (<code>ERR-09</code>).</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-02</code> abre la pestaña <em>"3. Admisión a Urgencias (Sin Cita)"</em>.<br/>2. El Actor selecciona al paciente, captura sus padecimientos reportados, motivo de llegada a urgencias, nombre y teléfono del responsable y clasificación de triaje.<br/>3. El Actor presiona <em>"Registrar Ingreso a Urgencias y Canalizar a Médico"</em>.<br/>4. El Sistema verifica que el número de admisiones del turno sea menor a 200.<br/>5. El Sistema genera el folio <code>URG-2026-XXXX</code>, guarda el registro y muestra <code>MSG-06</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 4a (Turno de urgencias saturado):</strong> Si ya existen 200 pacientes registrados en el turno, el Sistema muestra <code>ERR-09</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-05</code> (<code>CU-05</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| REGISTRO DE ADMISIÓN A URGENCIAS SIN CITA PREVIA (CU-05)     [Ocupación: 1 / 200] |
++-----------------------------------------------------------------------------------+
+| Paciente:               [ EXP-GARJ56-4 — Jorge García Hernández (70 años)      v] |
+| Padecimientos Crónicos: [ Diabetes Mellitus Tipo 2                              ] |
+| Motivo de Urgencia:     [ Descompensación glucémica aguda y mareo intenso       ] |
+| Nombre Responsable:     [ Carlos García Rodríguez (Hijo)                        ] |
+| Teléfono Responsable:   [ 55-3011-2233 ]                                          |
+| Triaje Inicial:         [ Naranja — En observación / Riesgo de recaída         v] |
+|                                                                                   |
+| [ ! Registrar Ingreso a Urgencias y Canalizar a Médico ]                          |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-06</code>: Liquidar Cuenta y Emitir Factura al Egreso</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-06</code> — Liquidar Cuenta y Emitir Factura al Egreso</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-02</code> Recepcionista</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Al egresar el paciente (tras finalizar su consulta o contar con alta médica), acude a Recepción donde se calcula el desglose de servicios recibidos (Consulta General $500, Urgencias $1,000, Especialidad $1,200-$2,000, Hospitalización $200/día + ciclos de 3 días de honorarios médicos, y medicamentos con margen del 15%-20%), se procesa el pago y se emite la Factura Digital CFDI con RFC y Constancia de Situación Fiscal.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID del Paciente, RFC de facturación, Referencia de Constancia de Situación Fiscal, Método de pago y lista de conceptos devengados (tipo de servicio, días de estancia, cantidad y costo unitario).</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de factura (<code>FAC-2026-XXXX</code>), desglose fiscal de conceptos (<code>factura_conceptos</code>), Subtotal, IVA (16%), Total en MXN, vista imprimible CFDI y mensaje <code>MSG-09</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El paciente ha concluido su atención médica (no se cobra por anticipado conforme a <code>RN-12</code>).</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>La factura y sus conceptos quedan almacenados en <code>facturas</code> y <code>factura_conceptos</code> con estado <code>PAGADA</code>.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-08</code>: <code>ERR-08 + Intento de emitir factura al egreso sin conceptos de cobro o sin RFC + Rechazo de facturación</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-11</code>, <code>RN-12</code><br/>Requerimientos: <code>RF-16</code>, <code>RNF-07</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU06-01</code>:</strong> El sistema debe aplicar las tarifas oficiales: $500 Medicina General, $1,000 Urgencias, $1,200-$2,000 Especialidad y $200/día de hospitalización más un ciclo de honorarios médicos por cada 3 días de estancia (<code>RN-11</code>).<br/>- <strong><code>CA-CU06-02</code>:</strong> La factura emitida debe incluir RFC, referencia de Constancia de Situación Fiscal, fecha de cada servicio, cantidad, costo neto unitario, subtotal, IVA y total (<code>RN-12</code>).<br/>- <strong><code>CA-CU06-03</code>:</strong> Si no se selecciona ningún concepto de cobro, el sistema debe mostrar <code>ERR-08</code>.</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-02</code> abre la pestaña <em>"4. Pagos y Facturación al Egreso"</em>.<br/>2. El Actor selecciona al paciente que egresa; el Sistema autocompleta su RFC con homoclave.<br/>3. El Actor verifica la Constancia de Situación Fiscal, selecciona el método de pago y marca los servicios devengados (consulta general, urgencias, especialidad o días de hospitalización).<br/>4. El Actor presiona <em>"Liquidar Cuenta y Generar Factura CFDI"</em>.<br/>5. El Sistema calcula automáticamente los ciclos de 3 días de honorarios médicos (si hubo hospitalización), suma los importes netos, calcula el IVA (16%) y el total (<code>RN-11</code>, <code>RN-12</code>).<br/>6. El Sistema guarda la factura en <code>facturas</code> y <code>factura_conceptos</code>, muestra <code>MSG-09</code> y habilita el comprobante CFDI para impresión/PDF.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 5a (Sin conceptos de cobro):</strong> Si la lista de conceptos está vacía, el Sistema rechaza la emisión y muestra <code>ERR-08</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-06</code> (<code>CU-06</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| EMISIÓN DE CUENTA Y FACTURA DIGITAL AL EGRESO (CU-06)         [RN-11 | RN-12]     |
++-----------------------------------------------------------------------------------+
+| Paciente que Egresa: [ EXP-GARC81-1 — Carlos García Rodríguez                  v] |
+| RFC Facturación:     [ GARC810514AB1 ]   Constancia Fiscal: [ CSF-SAT-2026-99812] |
+| Método de Pago:      [ Tarjeta de Crédito / Débito                             v] |
+|-----------------------------------------------------------------------------------|
+| Conceptos Devengados al Egreso:                                                   |
+| [x] Consulta de Medicina General .................................... $500.00 MXN |
+| [ ] Estancia en Urgencias ......................................... $1,000.00 MXN |
+| [x] Días de Hospitalización ($200/día + Honorarios cada 3 días): [ 5 ] días       |
+|     -&gt; 5 días cama ($1,000.00) + 1 ciclo de 3 días honorarios ($1,800.00)         |
+|                                                                                   |
+| [ Liquidar Cuenta y Generar Factura CFDI ]                                        |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-07</code>: Atender Consulta General y Actualizar Cartilla Médica</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-07</code> — Atender Consulta General y Actualizar Cartilla Médica</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-03</code> Médico General</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El Médico General revisa su agenda de citas del día (viendo únicamente a sus propios pacientes asignados por <code>RN-07</code>), atiende al paciente capturando signos vitales, peso, talla, síntomas subjetivos, exploración física, diagnóstico y plan de tratamiento. El sistema guarda la nota clínica en el expediente, marca la cita como <code>ATENDIDA</code> y actualiza automáticamente el peso, talla e historial en la Cartilla Médica del paciente.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID de la Cita asignada, Peso actual (kg), Talla actual (cm), Presión arterial (mmHg), Temperatura (°C), Frecuencia cardíaca (lpm), Síntomas subjetivos, Exploración física, Diagnóstico clínico (CIE-10) y Plan de tratamiento.</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de consulta (<code>CON-2026-XXXX</code>), actualización de estado de la cita a <code>ATENDIDA</code>, sincronización de peso y talla en <code>pacientes</code> (Cartilla Médica) y mensaje <code>MSG-07</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El Médico General ha seleccionado su perfil en turno y cuenta con al menos una cita en estado <code>PROGRAMADA</code> o <code>REPROGRAMADA</code>.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>La nota médica queda registrada en <code>consultas_medicas</code>, la Cartilla Médica del paciente refleja su nuevo peso y talla y la consulta queda lista para expedir receta o referencia.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-01</code>: <code>ERR-01 + CURP/RFC/Datos obligatorios inválidos o duplicados + Rechazo de registro de paciente</code><br/><code>ERR-07</code>: <code>ERR-07 + Intento de acceso a notas del expediente clínico por un Paciente o médico no asignado + Restricción de privacidad</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-02</code>, <code>RN-07</code><br/>Requerimientos: <code>RF-04</code>, <code>RF-11</code>, <code>RF-12</code>, <code>RNF-01</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU07-01</code>:</strong> El Médico General solo debe visualizar en su agenda y listado de expedientes a los pacientes que tiene asignados a su cargo (<code>RN-07</code>).<br/>- <strong><code>CA-CU07-02</code>:</strong> Al guardar la consulta con diagnóstico y signos vitales, el sistema debe cambiar el estado de la cita a <code>ATENDIDA</code> y actualizar el peso y la talla en la Cartilla Médica del paciente.</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-03</code> ingresa al <em>"Consultorio de Medicina General"</em> y selecciona su perfil de Médico en Turno.<br/>2. El Sistema filtra y muestra exclusivamente las citas asignadas a dicho médico (<code>RN-07</code>).<br/>3. El Actor hace clic en <em>"Atender"</em> sobre la cita programada.<br/>4. El Actor registra peso, talla, presión arterial, temperatura, síntomas, exploración física, diagnóstico clínico y plan de tratamiento.<br/>5. El Actor presiona <em>"Guardar Consulta en Expediente y Actualizar Cartilla"</em>.<br/>6. El Sistema inserta la nota en <code>consultas_medicas</code>, cambia la cita a <code>ATENDIDA</code>, actualiza peso y talla en la Cartilla Médica del paciente y muestra <code>MSG-07</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 5a (Campos clínicos incompletos):</strong> Si el médico omite el diagnóstico, síntomas o plan de tratamiento, el Sistema solicita completarlos con <code>ERR-01</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-07</code> (<code>CU-07</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| CONSULTORIO DE MEDICINA GENERAL (ACT-03) | Médico: [ Dr. Alejandro Ramírez     v] |
++-----------------------------------------------------------------------------------+
+| NOTA DE CONSULTA MÉDICA Y ACTUALIZACIÓN DE CARTILLA (CU-07)           [RN-07]     |
+| Cita a Atender: [ CIT-2026-0002 — Laura Méndez Pérez (2026-11-20 10:00)        v] |
+| Peso (kg): [ 62.0 ]  Talla (cm): [ 163.0 ]  TA (mmHg): [ 118/76 ]  Temp: [ 37.8 ] |
+| Síntomas:     [ Odinofagia intensa, fiebre de 37.8°C y malestar general         ] |
+| Exploración:  [ Orofaringe hiperémica con exudado amigdalino bilateral          ] |
+| Diagnóstico:  [ Faringoamigdalitis aguda bacteriana (CIE-10: J02.9)             ] |
+| Tratamiento:  [ Antibioticoterapia por 7 días, hidratación y antipirético       ] |
+|                                                                                   |
+| [ Guardar Consulta en Expediente y Actualizar Cartilla ]                          |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-08</code>: Generar Solicitud de Referencia a Especialidad</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-08</code> — Generar Solicitud de Referencia a Especialidad</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-03</code> Médico General</td></tr>
+<tr><td><strong>Descripción</strong></td><td>Durante la atención de una consulta general, si el Médico General determina que el paciente requiere valoración por un especialista, marca la opción de referencia y selecciona una de las 22 especialidades médicas del catálogo hospitalario, indicando prioridad y justificación clínica para que Recepción pueda agendarle la cita de especialidad.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID de la Consulta General, ID de la Especialidad Destino (catálogo de 22 especialidades), Prioridad (<code>NORMAL</code>, <code>ALTA</code>, <code>URGENTE</code>) y Motivo/Resumen clínico de referencia.</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de referencia (<code>REF-2026-XXXX</code>) con estado <code>PENDIENTE_CITA</code> visible inmediatamente en el panel de Recepción y mensaje <code>MSG-07</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El Médico General se encuentra registrando la consulta médica del paciente (<code>CU-07</code>).</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>Se crea un registro en <code>referencias_especialidad</code> que habilita a Recepción para ejecutar el caso de uso <code>CU-03</code>.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-05</code>: <code>ERR-05 + Solicitud de cita de especialidad sin referencia previa del Médico General + Bloqueo de recepción</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-05</code>, <code>RN-06</code><br/>Requerimientos: <code>RF-07</code>, <code>RF-13</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU08-01</code>:</strong> El selector de especialidades debe ofrecer al menos 20 especialidades médicas activas (22 configuradas en el sistema conforme a <code>RN-06</code>).<br/>- <strong><code>CA-CU08-02</code>:</strong> Al guardar la consulta con referencia activa, el sistema debe generar un folio <code>REF-2026-XXXX</code> en estado <code>PENDIENTE_CITA</code> disponible para Recepción (<code>RN-05</code>).</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. Durante el registro de la consulta (<code>CU-07</code>), el Actor <code>ACT-03</code> activa la casilla <em>"¿Referir paciente a Consulta de Especialidad? (CU-08)"</em>.<br/>2. El Sistema despliega el catálogo de las 22 Especialidades Médicas del hospital (<code>RN-06</code>).<br/>3. El Actor selecciona la especialidad destino (ej. <code>ESP-01 Cardiología</code>), la prioridad (<code>ALTA</code>) y escribe el motivo clínico de envío.<br/>4. El Actor guarda la consulta.<br/>5. El Sistema registra la consulta y genera automáticamente la orden <code>REF-2026-XXXX</code> en <code>referencias_especialidad</code> con estado <code>PENDIENTE_CITA</code>, mostrando <code>MSG-07</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 1a (No requiere especialidad):</strong> Si el padecimiento se resuelve en medicina general, el médico deja desmarcada la casilla y solo se guarda la consulta general.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-08</code> (<code>CU-08</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| ORDEN DE REFERENCIA A ESPECIALIDAD MÉDICA (CU-08)             [RN-05 | RN-06]     |
++-----------------------------------------------------------------------------------+
+| [x] ¿Referir paciente a Consulta de Especialidad? (Genera orden para Recepción)   |
+|                                                                                   |
+| Especialidad Destino (22 disponibles): [ ESP-01 — Cardiología ($1,800 MXN)     v] |
+| Prioridad Clínica:                     [ Alta / Preferente                     v] |
+| Motivo de Envío a Especialidad:        [ HAS persistente 145/92 mmHg           ]  |
++-----------------------------------------------------------------------------------+
+| [MSG-07] Se generó la Solicitud de Referencia REF-2026-0001 para Recepción.       |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-09</code>: Expedir Receta Médica NOM-024-SSA3-2012</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-09</code> — Expedir Receta Médica NOM-024-SSA3-2012</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-03</code> Médico General</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El Médico General expide una receta médica electrónica asociada a una consulta atendida, cumpliendo con todos los rubros obligatorios de la norma <strong>NOM-024-SSA3-2012</strong>. El sistema verifica que el médico general no prescriba ningún medicamento controlado (<code>RN-08</code>), registra la fecha de expedición y la fecha efectiva de surtimiento, calcula la vigencia de 72 horas naturales (<code>RN-09</code>) y genera el formato oficial imprimible con firma digital.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID de la Consulta atendida, Fecha de expedición, Fecha efectiva de surtimiento en farmacia y lista de medicamentos prescritos (ID del medicamento, dosis/posología, frecuencia, duración del tratamiento e instrucciones).</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Folio de receta (<code>REC-2026-XXXX</code>), Fecha de vencimiento a las 72 horas naturales calculada, Firma digital generada, Formato oficial NOM-024-SSA3-2012 imprimible y mensaje <code>MSG-08</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>Existe una consulta médica registrada en <code>consultas_medicas</code> con peso, talla y diagnóstico del paciente.</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>La receta y su detalle quedan almacenados en <code>recetas_medicas</code> y <code>receta_detalles</code> con estado <code>VIGENTE</code>.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-06</code>: <code>ERR-06 + Intento de prescribir medicamento controlado por un Médico General + Bloqueo normativo NOM-024</code><br/><code>ERR-10</code>: <code>ERR-10 + Intento de canjear receta fuera de la ventana de 72 horas o antes de su fecha de surtimiento + Rechazo de dispensación</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-08</code>, <code>RN-09</code><br/>Requerimientos: <code>RF-14</code>, <code>RF-15</code>, <code>RNF-02</code>, <code>RNF-07</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU09-01</code>:</strong> Si el Médico General selecciona un medicamento controlado (<code>es_controlado = 1</code>, ej. Morfina, Clonazepam, Cisplatino o Tacrolimus), el sistema debe bloquear la emisión de la receta y mostrar el error <code>ERR-06</code> (<code>RN-08</code>).<br/>- <strong><code>CA-CU09-02</code>:</strong> Si el Médico General selecciona medicamentos de distribución libre o antibióticos generales (<code>es_controlado = 0</code>), el sistema debe generar la receta calculando exactamente 72 horas naturales de vigencia a partir de la fecha de surtimiento (<code>RN-09</code>).<br/>- <strong><code>CA-CU09-03</code>:</strong> El formato visual/impreso de la receta debe mostrar todos los campos de la <strong>NOM-024-SSA3-2012</strong>: nombre, cédula, firma e institución de egreso del médico; domicilio y teléfono del complejo; nombre, edad, sexo, peso, talla y diagnóstico del paciente; nombre genérico, forma farmacéutica, posología, presentación, frecuencia, duración, fecha de expedición, fecha de surtimiento y la leyenda normativa de 72 horas.</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-03</code> selecciona la pestaña <em>"2. Emitir Receta Médica NOM-024-SSA3-2012 (CU-09)"</em>.<br/>2. El Actor elige la consulta médica atendida, define la fecha de expedición y la fecha efectiva de surtimiento.<br/>3. El Actor selecciona un medicamento de distribución general del catálogo de farmacia (ej. <code>FAR-003 Amoxicilina</code> o <code>FAR-001 Paracetamol</code>), indica dosis, frecuencia, duración e instrucciones.<br/>4. El Actor presiona <em>"Firmar y Expedir Receta NOM-024-SSA3-2012"</em>.<br/>5. El Sistema verifica que el medicamento seleccionado tenga <code>es_controlado == 0</code> para el rol <code>GENERAL</code> (<code>RN-08</code>).<br/>6. El Sistema calcula la fecha de vencimiento sumando 72 horas naturales a la fecha de surtimiento (<code>RN-09</code>), genera el sello de firma digital, inserta la receta con todos los datos somatométricos y profesionales requeridos por la NOM-024 y muestra <code>MSG-08</code>.<br/>7. El Actor hace clic en <em>"Ver Receta NOM-024"</em> para visualizar o imprimir el documento oficial.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 5a (Intento de recetar medicamento controlado):</strong> Si el Médico General selecciona un fármaco controlado (ej. <code>FAR-C01 Sulfato de Morfina</code>), el Sistema aborta la operación, devuelve código <code>HTTP 403</code> y despliega el error <code>ERR-06</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-09</code> (<code>CU-09</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| NORMA OFICIAL MEXICANA NOM-024-SSA3-2012              RECETA: REC-2026-0001       |
+| COMPLEJO HOSPITALARIO PRIVADO ESCOM                   Expedición:  2026-11-20     |
+| Av. Paseo de la Reforma 850, CDMX | Tel: 55-8000-2400 Surtimiento: 2026-11-20     |
+|                                                       Vence (72h): 2026-11-23     |
++-----------------------------------------------------------------------------------+
+| DATOS DEL MÉDICO PRESCRIPTOR             | DATOS DEL PACIENTE                     |
+| Dr. Alejandro Ramírez Mendoza            | Carlos García Rodríguez (EXP-GARC81-1) |
+| Cédula Profesional: 7845123              | Edad: 45 años | Sexo: M                |
+| Egresado de: UNAM                        | Peso: 78.5 kg | Talla: 174.0 cm        |
+| Tel. Contacto: 55-4123-8901              | Diagnóstico: HAS (CIE-10: I10)         |
++-----------------------------------------------------------------------------------+
+| Sustancia Activa  | Forma   | Gramaje | Presentación    | Dosis / Frec. | Duración|
+| 1. Losartán       | Tableta | 50 mg   | Caja c/30 tab   | 1 tab c/24h   | 30 días |
+| 2. Paracetamol    | Tableta | 500 mg  | Caja c/20 tab   | 1 tab c/8h    | 5 días  |
++-----------------------------------------------------------------------------------+
+| LEYENDA OBLIGATORIA: Esta receta de medicina general tiene una vigencia máxima de |
+| 72 horas naturales (contemplando sábado y domingo) a partir de su surtimiento.    |
+| Firma Digital: FIRMA-NOM024-MEDGEN01-7845123-SHA256                               |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h4>Ficha de Caso de Uso <code>CU-10</code>: Consultar Cartilla Médica, Historial de Citas y Reprogramar por Bot SMS</h4>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>Elemento</th><th>Especificación</th></tr></thead><tbody>
+<tr><td><strong>Identificador y Nombre</strong></td><td><code>CU-10</code> — Consultar Cartilla Médica, Historial de Citas y Reprogramar por Bot SMS</td></tr>
+<tr><td><strong>Actor</strong></td><td><code>ACT-01</code> Paciente</td></tr>
+<tr><td><strong>Descripción</strong></td><td>El Paciente ingresa al Portal del Paciente para consultar su Cartilla Médica Digital (visualizando su categoría automática por edad, código de parentesco, peso, talla, padecimientos y vacunas aplicadas), su historial de citas programadas y atendidas (sin tener acceso a las notas del expediente clínico interno conforme a <code>RN-07</code>) y su bandeja de notificaciones SMS/WhatsApp, desde donde puede reprogramar su cita mediante el Bot si su médico fue reasignado.</td></tr>
+<tr><td><strong>Datos de Entrada</strong></td><td>ID del Paciente autenticado/seleccionado; y, en caso de reprogramación por Bot SMS: ID de la cita activa, Nueva fecha (Lunes a Viernes) y Nueva hora (09:00 a 16:00).</td></tr>
+<tr><td><strong>Datos de Salida</strong></td><td>Vista de Cartilla Médica Digital con categoría etaria actualizada, tabla de vacunas, tabla de historial de citas (con <code>expediente_clinico = null</code>), lista de mensajes SMS y confirmación de reprogramación <code>MSG-05</code>.</td></tr>
+<tr><td><strong>Precondición</strong></td><td>El paciente se encuentra registrado en el padrón hospitalario (<code>CU-01</code>).</td></tr>
+<tr><td><strong>Postcondición</strong></td><td>El paciente visualiza su información permitida por <code>RN-07</code> y, si utilizó el Bot de reprogramación, su cita queda actualizada con la nueva fecha y hora.</td></tr>
+<tr><td><strong>Error Asociado (ID y Nombre)</strong></td><td><code>ERR-07</code>: <code>ERR-07 + Intento de acceso a notas del expediente clínico por un Paciente o médico no asignado + Restricción de privacidad</code><br/><code>ERR-03</code>: <code>ERR-03 + Fecha u hora fuera del turno laboral o duración fuera de 15-30 min + Rechazo de agendamiento</code></td></tr>
+<tr><td><strong>Reglas de Negocio y Requerimientos Asociados</strong></td><td>Reglas de Negocio: <code>RN-02</code>, <code>RN-03</code>, <code>RN-07</code>, <code>RN-10</code><br/>Requerimientos: <code>RF-03</code>, <code>RF-04</code>, <code>RF-09</code>, <code>RNF-01</code></td></tr>
+<tr><td><strong>Criterios de Aceptación</strong></td><td>- <strong><code>CA-CU10-01</code>:</strong> La Cartilla Médica Digital debe mostrar automáticamente la categoría acorde a la edad actual del paciente, sus vacunas, peso, talla, padecimientos y código de parentesco (<code>RN-02</code>).<br/>- <strong><code>CA-CU10-02</code>:</strong> El Paciente debe poder ver su historial de citas, pero la respuesta del sistema no debe exponer jamás las notas clínicas internas del expediente (<code>expediente_clinico: null</code> por <code>RN-07</code>).<br/>- <strong><code>CA-CU10-03</code>:</strong> El Paciente debe poder reprogramar una cita activa desde el módulo del Bot SMS seleccionando una nueva fecha hábil (Lunes a Viernes), recibiendo el mensaje de confirmación <code>MSG-05</code>.</td></tr>
+<tr><td><strong>Trayectoria Principal</strong></td><td>1. El Actor <code>ACT-01</code> ingresa al <em>"Portal Paciente (ACT-01)"</em>.<br/>2. El Sistema sincroniza la edad del paciente (<code>RN-02</code>), aplica el filtro de privacidad <code>rol=PACIENTE</code> (<code>RN-07</code>) y despliega la Cartilla Médica Digital, el esquema de vacunación, el historial de citas y la bandeja de notificaciones SMS.<br/>3. Si el Paciente recibió un SMS de reasignación médica y desea cambiar la fecha, selecciona su cita en la tarjeta <em>"Autogestión de Cita vía Link Bot SMS"</em>, elige la nueva fecha (Lunes a Viernes) y nueva hora.<br/>4. El Actor presiona <em>"Confirmar Cambio de Fecha vía Bot SMS"</em>.<br/>5. El Sistema valida que la nueva fecha sea día laboral (L-V), actualiza la cita a <code>REPROGRAMADA</code>, envía un SMS de confirmación y muestra <code>MSG-05</code>.</td></tr>
+<tr><td><strong>Trayectorias Alternativas</strong></td><td>- <strong>Alternativa 5a (Reprogramación en fin de semana):</strong> Si el paciente elige sábado o domingo en el Bot SMS, el Sistema rechaza el cambio y muestra <code>ERR-03</code>.</td></tr>
+</tbody></table>
+<h5>Mock Up <code>MOCK-10</code> (<code>CU-10</code>)</h5>
+<pre><code>+-----------------------------------------------------------------------------------+
+| PORTAL DEL PACIENTE — CARTILLA MÉDICA DIGITAL (ACT-01)                [RN-02/07]  |
++-----------------------------------------------------------------------------------+
+| [CG] Carlos García Rodríguez                 Folio: EXP-GARC81-1                  |
+|      Cartilla Automática: ADULTOS DE MEDIANA EDAD (45 años)                       |
+|      CURP: GARC810514HDFRRL09 | Parentesco Cód. 1: Titular                        |
+|-----------------------------------------------------------------------------------|
+| Peso: 78.5 kg | Talla: 174 cm | Sangre: O+ | Crónicos: Hipertensión controlada    |
+|-----------------------------------------------------------------------------------|
+| ESQUEMA DE VACUNACIÓN                  | HISTORIAL DE CITAS (Sin Notas Clínicas)  |
+| - Influenza Tetravalente (2026-10-15)  | - CIT-2026-0001 | GENERAL | ATENDIDA     |
+| - Toxoide Tetánico Td    (2025-04-10)  |                                          |
++-----------------------------------------------------------------------------------+
+| AUTOGESTIÓN VÍA LINK BOT SMS: Cita [ CIT-2026-0002 v] Nueva Fecha [ 2026-11-24 ]  |
+| Nueva Hora [ 11:30 ]  --&gt; [ Confirmar Cambio de Fecha vía Bot SMS ]               |
++-----------------------------------------------------------------------------------+</code></pre>
+<hr/>
+<h2>CAPÍTULO 5: MODELADO UML</h2>
+<h3>5.1 Diagramas de Secuencia (1 por cada Caso de Uso: <code>DS-01</code> a <code>DS-10</code>) (<code>SEC-5.1</code>)</h3>
+<h4><code>DS-01</code>: Diagrama de Secuencia — <code>CU-01</code> Registrar Paciente y Asignar Cartilla Médica</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT02 as ACT-02 Recepcionista
+    participant UI as Interfaz Recepción
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT02-&gt;&gt;UI: Captura CURP, RFC, Parentesco (1..5), Fecha Nac., Peso y Talla
+    UI-&gt;&gt;API: POST /api/pacientes
+    API-&gt;&gt;DB: SELECT id_paciente FROM pacientes WHERE curp = ?
+    alt CURP duplicada o inválida o Parentesco fuera de 1..5
+        DB--&gt;&gt;API: Registro existente / Dato inválido
+        API--&gt;&gt;UI: HTTP 400/409 (ERR-01 / ERR-02)
+        UI--&gt;&gt;ACT02: Muestra alerta ERR-01 / ERR-02
+    else Datos válidos (RN-01 y RN-02)
+        API-&gt;&gt;API: calcularEdad(fecha_nacimiento)
+        API-&gt;&gt;API: obtenerIdCategoriaCartilla(edad) [&lt;12, 12-17, 18-39, 40-64, &gt;=65]
+        API-&gt;&gt;DB: INSERT INTO pacientes (folio_expediente, curp, rfc, id_parentesco, id_categoria_cartilla...)
+        DB--&gt;&gt;API: Paciente y Cartilla creados
+        API--&gt;&gt;UI: HTTP 201 (MSG-01 + Datos de Cartilla)
+        UI--&gt;&gt;ACT02: Despliega MSG-01 y actualiza padrón
+    end
+</div>
+<h4><code>DS-02</code>: Diagrama de Secuencia — <code>CU-02</code> Agendar Cita de Medicina General</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT02 as ACT-02 Recepcionista
+    participant UI as Interfaz Recepción
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT02-&gt;&gt;UI: Selecciona Paciente, Médico General, Fecha (L-V), Hora (09:00-16:00) y Duración (15-30m)
+    UI-&gt;&gt;API: POST /api/citas (tipo_cita = &#x27;GENERAL&#x27;)
+    API-&gt;&gt;API: Validar L-V, horario 09:00-16:00 y duración 15-30 min (RN-03)
+    alt Fuera de horario o fin de semana
+        API--&gt;&gt;UI: HTTP 400 (ERR-03)
+        UI--&gt;&gt;ACT02: Muestra alerta ERR-03
+    else Horario válido
+        API-&gt;&gt;DB: SELECT * FROM citas WHERE fecha_cita = ? AND (id_medico = ? OR id_paciente = ?)
+        alt Existe traslape de horario (RN-04)
+            DB--&gt;&gt;API: Cita en conflicto
+            API--&gt;&gt;UI: HTTP 409 (ERR-04)
+            UI--&gt;&gt;ACT02: Muestra alerta ERR-04
+        else Sin solapamiento
+            API-&gt;&gt;DB: INSERT INTO citas (...)
+            API-&gt;&gt;DB: INSERT INTO notificaciones_sms (CITA_AGENDADA)
+            DB--&gt;&gt;API: Cita y SMS guardados
+            API--&gt;&gt;UI: HTTP 201 (MSG-03)
+            UI--&gt;&gt;ACT02: Confirma cita y envío de SMS
+        end
+    end
+</div>
+<h4><code>DS-03</code>: Diagrama de Secuencia — <code>CU-03</code> Agendar Cita de Especialidad con Referencia</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT02 as ACT-02 Recepcionista
+    participant UI as Interfaz Recepción
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT02-&gt;&gt;UI: Selecciona Tipo ESPECIALIDAD, Folio Referencia, Especialista y Horario (09-14 / 15-20)
+    UI-&gt;&gt;API: POST /api/citas (tipo_cita = &#x27;ESPECIALIDAD&#x27;, id_referencia_origen)
+    API-&gt;&gt;DB: SELECT * FROM referencias_especialidad WHERE id_referencia = ? AND id_paciente = ?
+    alt Sin Solicitud de Referencia previa del Médico General (RN-05)
+        DB--&gt;&gt;API: Referencia inexistente
+        API--&gt;&gt;UI: HTTP 400 (ERR-05)
+        UI--&gt;&gt;ACT02: Muestra bloqueo ERR-05
+    else Referencia válida
+        API-&gt;&gt;API: Validar turnos especialidad (09:00-14:00 o 15:00-20:00) y no solapamiento (RN-04)
+        API-&gt;&gt;DB: INSERT INTO citas (...)
+        API-&gt;&gt;DB: UPDATE referencias_especialidad SET estado = &#x27;CITA_AGENDADA&#x27;
+        API-&gt;&gt;DB: INSERT INTO notificaciones_sms (...)
+        DB--&gt;&gt;API: Confirmado
+        API--&gt;&gt;UI: HTTP 201 (MSG-03)
+        UI--&gt;&gt;ACT02: Muestra MSG-03
+    end
+</div>
+<h4><code>DS-04</code>: Diagrama de Secuencia — <code>CU-04</code> Reasignar Cita por Ausencia Médica y Notificar SMS</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT02 as ACT-02 Recepcionista
+    participant UI as Interfaz Recepción
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT02-&gt;&gt;UI: Selecciona cita del médico ausente y elige nuevo médico disponible
+    UI-&gt;&gt;API: POST /api/citas/reasignar (id_cita, id_nuevo_medico)
+    API-&gt;&gt;DB: SELECT * FROM citas WHERE id_cita = ?
+    alt Mismo médico seleccionado
+        API--&gt;&gt;UI: HTTP 400 (ERR-04)
+        UI--&gt;&gt;ACT02: Muestra error ERR-04
+    else Médico suplente válido (RN-10)
+        API-&gt;&gt;DB: UPDATE citas SET id_medico = ?, estado = &#x27;REPROGRAMADA&#x27;
+        API-&gt;&gt;DB: INSERT INTO notificaciones_sms (REASIGNACION_MEDICO, link_bot_reprogramacion)
+        DB--&gt;&gt;API: Actualizado
+        API--&gt;&gt;UI: HTTP 200 (MSG-04 + Link Bot SMS)
+        UI--&gt;&gt;ACT02: Muestra confirmación MSG-04
+    end
+</div>
+<h4><code>DS-05</code>: Diagrama de Secuencia — <code>CU-05</code> Registrar Admisión Inicial a Urgencias</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT02 as ACT-02 Recepcionista
+    participant UI as Interfaz Recepción
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT02-&gt;&gt;UI: Captura Paciente, Padecimientos, Motivo Urgencia, Responsable, Teléfono y Triaje
+    UI-&gt;&gt;API: POST /api/urgencias
+    API-&gt;&gt;DB: SELECT COUNT(*) FROM admisiones_urgencias
+    alt Turno alcanzó límite de 200 pacientes
+        API--&gt;&gt;UI: HTTP 400 (ERR-09)
+        UI--&gt;&gt;ACT02: Muestra alerta ERR-09
+    else Cupo disponible (&lt; 200)
+        API-&gt;&gt;DB: INSERT INTO admisiones_urgencias (folio_urgencia, id_paciente, motivo_urgencia...)
+        DB--&gt;&gt;API: Folio URG-2026-XXXX generado
+        API--&gt;&gt;UI: HTTP 201 (MSG-06)
+        UI--&gt;&gt;ACT02: Muestra MSG-06 y canaliza con Médico de Urgencias
+    end
+</div>
+<h4><code>DS-06</code>: Diagrama de Secuencia — <code>CU-06</code> Liquidar Cuenta y Emitir Factura al Egreso</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT02 as ACT-02 Recepcionista
+    participant UI as Interfaz Recepción
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT02-&gt;&gt;UI: Selecciona Paciente al egreso, verifica RFC/Constancia Fiscal y marca servicios devengados
+    UI-&gt;&gt;API: POST /api/facturas (id_paciente, rfc, constancia, conceptos)
+    alt Sin conceptos de cobro o sin RFC
+        API--&gt;&gt;UI: HTTP 400 (ERR-08)
+        UI--&gt;&gt;ACT02: Muestra error ERR-08
+    else Conceptos válidos (RN-11 y RN-12)
+        API-&gt;&gt;API: Calcular tarifas ($500 Gral, $1000 Urg, $200/día Cama + Ciclos 3 días Honorarios)
+        API-&gt;&gt;API: Calcular Subtotal, IVA (16%) y Total MXN
+        API-&gt;&gt;DB: INSERT INTO facturas (...)
+        API-&gt;&gt;DB: INSERT INTO factura_conceptos (...)
+        DB--&gt;&gt;API: Factura FAC-2026-XXXX creada
+        API--&gt;&gt;UI: HTTP 201 (MSG-09)
+        UI--&gt;&gt;ACT02: Muestra MSG-09 y comprobante CFDI imprimible
+    end
+</div>
+<h4><code>DS-07</code>: Diagrama de Secuencia — <code>CU-07</code> Atender Consulta General y Actualizar Cartilla</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT03 as ACT-03 Médico General
+    participant UI as Consultorio Médico General
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT03-&gt;&gt;UI: Selecciona su perfil de médico en turno
+    UI-&gt;&gt;API: GET /api/citas?id_medico=M (RN-07: Solo sus pacientes asignados)
+    API-&gt;&gt;DB: SELECT * FROM citas WHERE id_medico = ?
+    DB--&gt;&gt;UI: Lista filtrada de citas propias
+    ACT03-&gt;&gt;UI: Captura Peso, Talla, Signos Vitales, Exploración, Diagnóstico y Plan
+    UI-&gt;&gt;API: POST /api/consultas
+    API-&gt;&gt;DB: INSERT INTO consultas_medicas (...)
+    API-&gt;&gt;DB: UPDATE citas SET estado = &#x27;ATENDIDA&#x27; WHERE id_cita = ?
+    API-&gt;&gt;DB: UPDATE pacientes SET peso_kg = ?, talla_cm = ? WHERE id_paciente = ?
+    DB--&gt;&gt;API: Expediente y Cartilla actualizados
+    API--&gt;&gt;UI: HTTP 201 (MSG-07)
+    UI--&gt;&gt;ACT03: Confirma registro clínico y actualización de Cartilla
+</div>
+<h4><code>DS-08</code>: Diagrama de Secuencia — <code>CU-08</code> Generar Solicitud de Referencia a Especialidad</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT03 as ACT-03 Médico General
+    participant UI as Consultorio Médico General
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT03-&gt;&gt;UI: Marca casilla &quot;Referir a Especialidad&quot; y elige entre las 22 especialidades (RN-06)
+    ACT03-&gt;&gt;UI: Indica prioridad y motivo clínico de derivación
+    UI-&gt;&gt;API: POST /api/consultas (requiere_especialidad = true, id_especialidad_destino)
+    API-&gt;&gt;DB: INSERT INTO consultas_medicas (...)
+    API-&gt;&gt;DB: INSERT INTO referencias_especialidad (folio_referencia, estado = &#x27;PENDIENTE_CITA&#x27;...)
+    DB--&gt;&gt;API: Folio REF-2026-XXXX creado
+    API--&gt;&gt;UI: HTTP 201 (MSG-07 con folio_referencia)
+    UI--&gt;&gt;ACT03: Confirma envío de orden de referencia a Recepción (RN-05)
+</div>
+<h4><code>DS-09</code>: Diagrama de Secuencia — <code>CU-09</code> Expedir Receta Médica NOM-024-SSA3-2012</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT03 as ACT-03 Médico General
+    participant UI as Consultorio Médico General
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT03-&gt;&gt;UI: Selecciona Consulta atendida, Fechas (Expedición/Surtimiento) y Medicamento
+    UI-&gt;&gt;API: POST /api/recetas
+    API-&gt;&gt;DB: SELECT es_controlado FROM cat_medicamentos WHERE id_medicamento = ?
+    alt Medicamento es CONTROLADO y médico es GENERAL (RN-08)
+        DB--&gt;&gt;API: es_controlado = 1
+        API--&gt;&gt;UI: HTTP 403 (ERR-06: Exclusivo de Médico Especialista)
+        UI--&gt;&gt;ACT03: Bloquea prescripción y muestra ERR-06
+    else Medicamento de Distribución Libre / General (es_controlado = 0)
+        API-&gt;&gt;API: Calcular fecha_vencimiento_72h = fecha_surtimiento + 72 hrs naturales (RN-09)
+        API-&gt;&gt;API: Generar firma_digital y leyenda normativa NOM-024-SSA3-2012
+        API-&gt;&gt;DB: INSERT INTO recetas_medicas (...)
+        API-&gt;&gt;DB: INSERT INTO receta_detalles (...)
+        DB--&gt;&gt;API: Receta REC-2026-XXXX creada
+        API--&gt;&gt;UI: HTTP 201 (MSG-08)
+        UI--&gt;&gt;ACT03: Muestra MSG-08 y formato oficial NOM-024 imprimible
+    end
+</div>
+<h4><code>DS-10</code>: Diagrama de Secuencia — <code>CU-10</code> Consultar Cartilla, Historial y Reprogramar por Bot SMS</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor ACT01 as ACT-01 Paciente
+    participant UI as Portal del Paciente
+    participant API as Servidor Node.js (API)
+    participant DB as SQLite (3FN)
+
+    ACT01-&gt;&gt;UI: Ingresa al Portal del Paciente
+    UI-&gt;&gt;API: GET /api/pacientes/:id/cartilla?rol=PACIENTE
+    API-&gt;&gt;API: sincronizarCategoriasCartilla() por edad actual (RN-02)
+    API-&gt;&gt;DB: SELECT cartilla, vacunas, historial_citas, notificaciones_sms
+    API-&gt;&gt;API: Aplicar RN-07: expediente_clinico = null (ocultar notas médicas)
+    API--&gt;&gt;UI: JSON Cartilla + Historial Citas + SMS (sin expediente clínico)
+    UI--&gt;&gt;ACT01: Renderiza Cartilla Digital y Bandeja SMS
+    opt Reprogramar cita reasignada vía Bot SMS (RN-10)
+        ACT01-&gt;&gt;UI: Elige nueva fecha (L-V) y hora en el Bot de Reprogramación
+        UI-&gt;&gt;API: POST /api/citas/reprogramar-bot
+        API-&gt;&gt;DB: UPDATE citas SET fecha_cita = ?, hora_inicio = ?, estado = &#x27;REPROGRAMADA&#x27;
+        API-&gt;&gt;DB: INSERT INTO notificaciones_sms (REPROGRAMACION_PACIENTE)
+        API--&gt;&gt;UI: HTTP 200 (MSG-05)
+        UI--&gt;&gt;ACT01: Muestra confirmación MSG-05
+    end
+</div>
+<hr/>
+<h3>5.2 Diagramas de Actividades (1 por cada Caso de Uso: <code>DA-01</code> a <code>DA-10</code>) (<code>SEC-5.2</code>)</h3>
+<h4><code>DA-01</code>: Diagrama de Actividades — <code>CU-01</code> Registrar Paciente y Asignar Cartilla</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-01&quot;]) --&gt; B[&quot;Recepcionista captura CURP, RFC, Parentesco (1..5), Fecha Nac., Peso y Talla&quot;]
+    B --&gt; C{&quot;¿CURP única, RFC válido y Parentesco en 1..5? (RN-01)&quot;}
+    C -- &quot;No&quot; --&gt; D[&quot;Mostrar error ERR-01 o ERR-02&quot;]
+    D --&gt; Z([&quot;Fin&quot;])
+    C -- &quot;Sí&quot; --&gt; E[&quot;Calcular edad exacta a partir de Fecha de Nacimiento&quot;]
+    E --&gt; F[&quot;Clasificar automáticamente Categoría de Cartilla Médica (RN-02): &lt;12, 12-17, 18-39, 40-64, &gt;=65&quot;]
+    F --&gt; G[&quot;Generar Folio EXP-CURP6-COD y guardar en tabla pacientes&quot;]
+    G --&gt; H[&quot;Mostrar confirmación MSG-01&quot;]
+    H --&gt; Z
+</div>
+<h4><code>DA-02</code>: Diagrama de Actividades — <code>CU-02</code> Agendar Cita de Medicina General</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-02&quot;]) --&gt; B[&quot;Recepcionista selecciona Paciente, Médico General, Fecha, Hora y Duración&quot;]
+    B --&gt; C{&quot;¿Es Lunes-Viernes de 09:00 a 16:00 y duración 15-30 min? (RN-03)&quot;}
+    C -- &quot;No&quot; --&gt; D[&quot;Mostrar error ERR-03&quot;]
+    D --&gt; Z([&quot;Fin&quot;])
+    C -- &quot;Sí&quot; --&gt; E{&quot;¿Existe solapamiento con otra cita del médico o paciente? (RN-04)&quot;}
+    E -- &quot;Sí&quot; --&gt; F[&quot;Mostrar error de conflicto ERR-04&quot;]
+    F --&gt; Z
+    E -- &quot;No&quot; --&gt; G[&quot;Guardar cita con estado PROGRAMADA&quot;]
+    G --&gt; H[&quot;Enviar notificación SMS/WhatsApp al paciente y mostrar MSG-03&quot;]
+    H --&gt; Z
+</div>
+<h4><code>DA-03</code>: Diagrama de Actividades — <code>CU-03</code> Agendar Cita de Especialidad con Referencia</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-03&quot;]) --&gt; B[&quot;Recepcionista selecciona Tipo Cita = ESPECIALIDAD&quot;]
+    B --&gt; C{&quot;¿Cuenta con Solicitud de Referencia previa del Médico General? (RN-05)&quot;}
+    C -- &quot;No&quot; --&gt; D[&quot;Bloquear agendamiento y mostrar ERR-05&quot;]
+    D --&gt; Z([&quot;Fin&quot;])
+    C -- &quot;Sí&quot; --&gt; E{&quot;¿Horario dentro de 09:00-14:00 o 15:00-20:00 L-V y sin traslape?&quot;}
+    E -- &quot;No&quot; --&gt; F[&quot;Mostrar error ERR-03 o ERR-04&quot;]
+    F --&gt; Z
+    E -- &quot;Sí&quot; --&gt; G[&quot;Guardar cita de especialidad y cambiar referencia a CITA_AGENDADA&quot;]
+    G --&gt; H[&quot;Enviar SMS al paciente y mostrar MSG-03&quot;]
+    H --&gt; Z
+</div>
+<h4><code>DA-04</code>: Diagrama de Actividades — <code>CU-04</code> Reasignar Cita por Ausencia Médica</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-04&quot;]) --&gt; B[&quot;Recepcionista selecciona cita de médico ausente y elige médico suplente&quot;]
+    B --&gt; C{&quot;¿El nuevo médico es distinto al médico ausente?&quot;}
+    C -- &quot;No&quot; --&gt; D[&quot;Mostrar error ERR-04&quot;]
+    D --&gt; Z([&quot;Fin&quot;])
+    C -- &quot;Sí&quot; --&gt; E[&quot;Actualizar médico de la cita y cambiar estado a REPROGRAMADA&quot;]
+    E --&gt; F[&quot;Enviar SMS/WhatsApp al paciente con Link del Bot de Reprogramación (RN-10)&quot;]
+    F --&gt; G[&quot;Mostrar confirmación MSG-04&quot;]
+    G --&gt; Z
+</div>
+<h4><code>DA-05</code>: Diagrama de Actividades — <code>CU-05</code> Registrar Admisión Inicial a Urgencias</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-05&quot;]) --&gt; B[&quot;Paciente llega a Urgencias sin cita y pasa a Recepción&quot;]
+    B --&gt; C{&quot;¿Ocupación del turno actual de Urgencias &lt; 200 pacientes?&quot;}
+    C -- &quot;No (&gt;=200)&quot; --&gt; D[&quot;Mostrar alerta de saturación ERR-09&quot;]
+    D --&gt; Z([&quot;Fin&quot;])
+    C -- &quot;Sí&quot; --&gt; E[&quot;Capturar padecimientos, motivo de urgencia, nombre/teléfono de responsable y triaje&quot;]
+    E --&gt; F[&quot;Generar folio URG-2026-XXXX y canalizar al Médico de Urgencias&quot;]
+    F --&gt; G[&quot;Mostrar confirmación MSG-06&quot;]
+    G --&gt; Z
+</div>
+<h4><code>DA-06</code>: Diagrama de Actividades — <code>CU-06</code> Liquidar Cuenta y Emitir Factura al Egreso</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-06&quot;]) --&gt; B[&quot;Paciente egresa y acude a Recepción para cerrar cuenta (RN-12)&quot;]
+    B --&gt; C[&quot;Recepcionista selecciona paciente, verifica RFC, Constancia Fiscal y cargos&quot;]
+    C --&gt; D{&quot;¿Existen conceptos de cobro seleccionados?&quot;}
+    D -- &quot;No&quot; --&gt; E[&quot;Mostrar error ERR-08&quot;]
+    E --&gt; Z([&quot;Fin&quot;])
+    D -- &quot;Sí&quot; --&gt; F[&quot;Calcular tarifas ($500 Gral, $1000 Urg, $200/día Cama + Ciclos de 3 días Honorarios)&quot;]
+    F --&gt; G[&quot;Calcular Subtotal, IVA 16% y Total en MXN (RN-11)&quot;]
+    G --&gt; H[&quot;Registrar pago, emitir Factura CFDI imprimible y mostrar MSG-09&quot;]
+    H --&gt; Z
+</div>
+<h4><code>DA-07</code>: Diagrama de Actividades — <code>CU-07</code> Atender Consulta General y Actualizar Cartilla</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-07&quot;]) --&gt; B[&quot;Médico General abre su agenda filtrada por sus pacientes asignados (RN-07)&quot;]
+    B --&gt; C[&quot;Selecciona cita programada y captura signos vitales, peso y talla&quot;]
+    C --&gt; D[&quot;Captura síntomas, exploración física, diagnóstico y plan de tratamiento&quot;]
+    D --&gt; E{&quot;¿Datos clínicos completos?&quot;}
+    E -- &quot;No&quot; --&gt; F[&quot;Mostrar error ERR-01&quot;]
+    F --&gt; Z([&quot;Fin&quot;])
+    E -- &quot;Sí&quot; --&gt; G[&quot;Guardar nota en consultas_medicas y cambiar cita a ATENDIDA&quot;]
+    G --&gt; H[&quot;Actualizar automáticamente peso y talla en la Cartilla Médica del paciente&quot;]
+    H --&gt; I[&quot;Mostrar confirmación MSG-07&quot;]
+    I --&gt; Z
+</div>
+<h4><code>DA-08</code>: Diagrama de Actividades — <code>CU-08</code> Generar Solicitud de Referencia a Especialidad</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-08&quot;]) --&gt; B[&quot;Durante la consulta general, el Médico evalúa si requiere Especialidad&quot;]
+    B --&gt; C{&quot;¿Requiere derivación a Médico Especialista?&quot;}
+    C -- &quot;No&quot; --&gt; D[&quot;Concluir consulta general sin orden de referencia&quot;]
+    D --&gt; Z([&quot;Fin&quot;])
+    C -- &quot;Sí&quot; --&gt; E[&quot;Seleccionar 1 de las 22 Especialidades del catálogo (RN-06)&quot;]
+    E --&gt; F[&quot;Capturar prioridad clínica y resumen/motivo de referencia&quot;]
+    F --&gt; G[&quot;Generar orden REF-2026-XXXX con estado PENDIENTE_CITA para Recepción (RN-05)&quot;]
+    G --&gt; Z
+</div>
+<h4><code>DA-09</code>: Diagrama de Actividades — <code>CU-09</code> Expedir Receta Médica NOM-024-SSA3-2012</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-09&quot;]) --&gt; B[&quot;Médico General selecciona consulta atendida, fecha expedición y fecha surtimiento&quot;]
+    B --&gt; C[&quot;Selecciona medicamento del inventario, dosis, frecuencia y duración&quot;]
+    C --&gt; D{&quot;¿El medicamento seleccionado es CONTROLADO? (RN-08)&quot;}
+    D -- &quot;Sí (Controlado)&quot; --&gt; E[&quot;Bloquear prescripción y mostrar error ERR-06 (Exclusivo Especialista)&quot;]
+    E --&gt; Z([&quot;Fin&quot;])
+    D -- &quot;No (Distribución General)&quot; --&gt; F[&quot;Calcular vencimiento sumando 72 horas naturales a la fecha de surtimiento (RN-09)&quot;]
+    F --&gt; G[&quot;Integrar datos NOM-024 (Médico, Cédula, Egreso, Complejo, Paciente, Peso, Talla, Firma y Leyenda 72h)&quot;]
+    G --&gt; H[&quot;Guardar receta y generar formato oficial imprimible (MSG-08)&quot;]
+    H --&gt; Z
+</div>
+<h4><code>DA-10</code>: Diagrama de Actividades — <code>CU-10</code> Consultar Cartilla, Historial y Reprogramar por Bot SMS</h4>
+<div class="mermaid">
+flowchart TD
+    A([&quot;Inicio CU-10&quot;]) --&gt; B[&quot;Paciente ingresa al Portal del Paciente&quot;]
+    B --&gt; C[&quot;Sistema recalcula edad y actualiza categoría automática de Cartilla (RN-02)&quot;]
+    C --&gt; D[&quot;Sistema oculta notas del expediente clínico interno por privacidad (RN-07)&quot;]
+    D --&gt; E[&quot;Mostrar Cartilla Digital, Vacunas, Historial de Citas y Bandeja SMS&quot;]
+    E --&gt; F{&quot;¿Desea reprogramar cita reasignada usando el Bot SMS? (RN-10)&quot;}
+    F -- &quot;No&quot; --&gt; Z([&quot;Fin&quot;])
+    F -- &quot;Sí&quot; --&gt; G{&quot;¿Nueva fecha elegida es Lunes a Viernes?&quot;}
+    G -- &quot;No&quot; --&gt; H[&quot;Mostrar error ERR-03&quot;]
+    H --&gt; Z
+    G -- &quot;Sí&quot; --&gt; I[&quot;Actualizar fecha/hora de la cita y enviar SMS de confirmación (MSG-05)&quot;]
+    I --&gt; Z
+</div>
+<hr/>
+<h3>5.3 Diagrama de Clases del Sistema (<code>DC-01</code>) (<code>SEC-5.3</code>)</h3>
+<div class="mermaid">
+classDiagram
+    class Paciente {
+        +int id_paciente
+        +String folio_expediente
+        +String curp
+        +String rfc
+        +String nombre_completo
+        +String fecha_nacimiento
+        +String sexo
+        +String tipo_sangre
+        +float peso_kg
+        +float talla_cm
+        +String direccion
+        +String telefono
+        +int id_parentesco
+        +int id_categoria_cartilla
+        +calcularEdad() int
+        +sincronizarCategoriaCartilla() void
+        +consultarCartillaSinExpediente() Object
+    }
+
+    class CategoriaCartilla {
+        +int id_categoria
+        +String clave
+        +String nombre
+        +int edad_min
+        +int edad_max
+        +String descripcion
+    }
+
+    class Parentesco {
+        +int id_parentesco
+        +int codigo
+        +String descripcion
+    }
+
+    class VacunaCartilla {
+        +int id_vacuna
+        +int id_paciente
+        +String nombre_vacuna
+        +String dosis
+        +String fecha_aplicacion
+        +String lote
+    }
+
+    class Medico {
+        +int id_medico
+        +String codigo_medico
+        +String nombre_completo
+        +String tipo_medico
+        +int id_especialidad
+        +String cedula_profesional
+        +String institucion_egreso
+        +String horario_inicio
+        +String horario_fin
+        +float honorarios_base
+        +consultarAgendaPropia() List~Cita~
+    }
+
+    class Especialidad {
+        +int id_especialidad
+        +String codigo
+        +String nombre
+        +float costo_consulta
+        +String horario_matutino
+        +String horario_vespertino
+    }
+
+    class Cita {
+        +int id_cita
+        +String folio_cita
+        +int id_paciente
+        +int id_medico
+        +String tipo_cita
+        +int id_referencia_origen
+        +String fecha_cita
+        +String hora_inicio
+        +String hora_fin
+        +int duracion_min
+        +String estado
+        +String token_reprogramacion
+        +validarNoSolapamiento() boolean
+        +reasignarMedico(int idNuevoMedico) void
+    }
+
+    class ConsultaMedica {
+        +int id_consulta
+        +String folio_consulta
+        +int id_cita
+        +int id_paciente
+        +int id_medico
+        +float peso_registrado_kg
+        +float talla_registrada_cm
+        +String presion_arterial
+        +float temperatura_c
+        +String sintomas_subjetivos
+        +String exploracion_fisica
+        +String diagnostico
+        +String plan_tratamiento
+        +boolean requiere_especialidad
+        +actualizarCartillaPaciente() void
+    }
+
+    class ReferenciaEspecialidad {
+        +int id_referencia
+        +String folio_referencia
+        +int id_consulta
+        +int id_paciente
+        +int id_medico_general
+        +int id_especialidad_destino
+        +String motivo_referencia
+        +String prioridad
+        +String estado
+    }
+
+    class RecetaMedicaNOM024 {
+        +int id_receta
+        +String folio_receta
+        +int id_consulta
+        +int id_paciente
+        +int id_medico
+        +String fecha_expedicion
+        +String fecha_surtimiento
+        +String fecha_vencimiento_72h
+        +String firma_digital
+        +String leyenda_normativa
+        +validarNoControladosParaGeneral() boolean
+        +calcularVigencia72Horas() String
+    }
+
+    class DetalleReceta {
+        +int id_detalle_receta
+        +int id_receta
+        +int id_medicamento
+        +String dosis_indicada
+        +String frecuencia
+        +String duracion_tratamiento
+    }
+
+    class Medicamento {
+        +int id_medicamento
+        +String codigo_med
+        +String nombre_generico
+        +String forma_farmaceutica
+        +String posologia_gramaje
+        +boolean es_controlado
+        +float costo_base
+        +float precio_publico
+    }
+
+    class Factura {
+        +int id_factura
+        +String folio_factura
+        +int id_paciente
+        +String rfc_facturacion
+        +String constancia_fiscal_ref
+        +float subtotal
+        +float iva
+        +float total
+        +calcularCiclosHonorarios3Dias(int dias) float
+    }
+
+    class ConceptoFactura {
+        +int id_concepto
+        +int id_factura
+        +String tipo_servicio
+        +String descripcion
+        +int cantidad
+        +float costo_unitario
+        +float importe_neto
+    }
+
+    class NotificacionSMS {
+        +int id_notificacion
+        +int id_paciente
+        +int id_cita
+        +String telefono_destino
+        +String tipo_evento
+        +String mensaje
+        +String link_bot_reprogramacion
+    }
+
+    Parentesco &quot;1&quot; --&gt; &quot;0..*&quot; Paciente : clasifica
+    CategoriaCartilla &quot;1&quot; --&gt; &quot;0..*&quot; Paciente : categoriza_por_edad
+    Paciente &quot;1&quot; --&gt; &quot;0..*&quot; VacunaCartilla : registra_en_cartilla
+    Paciente &quot;1&quot; --&gt; &quot;0..*&quot; Cita : agenda
+    Medico &quot;1&quot; --&gt; &quot;0..*&quot; Cita : atiende
+    Especialidad &quot;0..1&quot; --&gt; &quot;0..*&quot; Medico : agrupa
+    Cita &quot;1&quot; --&gt; &quot;0..1&quot; ConsultaMedica : genera
+    ConsultaMedica &quot;1&quot; --&gt; &quot;0..1&quot; ReferenciaEspecialidad : deriva_a
+    Especialidad &quot;1&quot; --&gt; &quot;0..*&quot; ReferenciaEspecialidad : destino
+    ConsultaMedica &quot;1&quot; --&gt; &quot;0..*&quot; RecetaMedicaNOM024 : prescribe
+    RecetaMedicaNOM024 &quot;1&quot; *-- &quot;1..*&quot; DetalleReceta : contiene
+    Medicamento &quot;1&quot; --&gt; &quot;0..*&quot; DetalleReceta : incluye
+    Paciente &quot;1&quot; --&gt; &quot;0..*&quot; Factura : liquida_al_egreso
+    Factura &quot;1&quot; *-- &quot;1..*&quot; ConceptoFactura : desglosa
+    Cita &quot;1&quot; --&gt; &quot;0..*&quot; NotificacionSMS : dispara
+</div>
+<hr/>
+<h3>5.4 Diagrama de Base de Datos Normalizado en 3FN (<code>DBD-01</code>) (<code>SEC-5.4</code>)</h3>
+<h4>Justificación de Normalización (1FN, 2FN y 3FN)</h4>
+<ol>
+<li><strong>Primera Forma Normal (1FN — Atomicidad):</strong> Todos los atributos de las 16 tablas del esquema <code>database/schema.sql</code> contienen valores atómicos indivisibles. Las listas repetitivas se separaron en tablas detalle independientes: las vacunas del paciente en <code>cartilla_vacunas</code>, los medicamentos prescritos en una receta en <code>receta_detalles</code> y los renglones cobrados en una factura en <code>factura_conceptos</code>.</li>
+<li><strong>Segunda Forma Normal (2FN — Dependencia Funcional Completa):</strong> Todas las tablas poseen llaves primarias simples subrogadas (<code>INTEGER PRIMARY KEY</code>) y cada atributo no clave depende íntegramente de la llave primaria de su tabla. Los datos del medicamento (<code>nombre_generico</code>, <code>posologia_gramaje</code>, <code>es_controlado</code>, <code>precio_publico</code>) viven en <code>cat_medicamentos</code> y no se duplican en <code>receta_detalles</code>.</li>
+<li><strong>Tercera Forma Normal (3FN — Eliminación de Dependencias Transitivas):</strong> Se eliminó toda dependencia transitiva separando los catálogos maestros:</li>
+</ol>
+<ul>
+<li><code>cat_parentesco</code> almacena los códigos <code>1</code> a <code>5</code> y sus descripciones, referenciado vía <code>id_parentesco</code> en <code>pacientes</code>.</li>
+<li><code>cat_categoria_cartilla</code> almacena los rangos de edad (<code>edad_min</code>, <code>edad_max</code>) y nombres de etapa de vida, referenciado vía <code>id_categoria_cartilla</code> en <code>pacientes</code>.</li>
+<li><code>cat_especialidades</code> almacena las 22 especialidades médicas, sus horarios y costos de consulta, referenciado por <code>medicos</code>, <code>citas</code> y <code>referencias_especialidad</code>.</li>
+</ul>
+<div class="mermaid">
+erDiagram
+    CAT_PARENTESCO ||--o{ PACIENTES : &quot;id_parentesco&quot;
+    CAT_CATEGORIA_CARTILLA ||--o{ PACIENTES : &quot;id_categoria_cartilla&quot;
+    PACIENTES ||--o{ CARTILLA_VACUNAS : &quot;id_paciente&quot;
+    PACIENTES ||--o{ CITAS : &quot;id_paciente&quot;
+    PACIENTES ||--o{ ADMISIONES_URGENCIAS : &quot;id_paciente&quot;
+    PACIENTES ||--o{ FACTURAS : &quot;id_paciente&quot;
+    PACIENTES ||--o{ NOTIFICACIONES_SMS : &quot;id_paciente&quot;
+    CAT_ESPECIALIDADES ||--o{ MEDICOS : &quot;id_especialidad&quot;
+    CAT_ESPECIALIDADES ||--o{ CITAS : &quot;id_especialidad&quot;
+    CAT_ESPECIALIDADES ||--o{ REFERENCIAS_ESPECIALIDAD : &quot;id_especialidad_destino&quot;
+    MEDICOS ||--o{ CITAS : &quot;id_medico&quot;
+    MEDICOS ||--o{ CONSULTAS_MEDICAS : &quot;id_medico&quot;
+    MEDICOS ||--o{ RECETAS_MEDICAS : &quot;id_medico&quot;
+    CITAS ||--o| CONSULTAS_MEDICAS : &quot;id_cita&quot;
+    CITAS ||--o{ NOTIFICACIONES_SMS : &quot;id_cita&quot;
+    CONSULTAS_MEDICAS ||--o{ REFERENCIAS_ESPECIALIDAD : &quot;id_consulta&quot;
+    CONSULTAS_MEDICAS ||--o{ RECETAS_MEDICAS : &quot;id_consulta&quot;
+    RECETAS_MEDICAS ||--|{ RECETA_DETALLES : &quot;id_receta&quot;
+    CAT_MEDICAMENTOS ||--o{ RECETA_DETALLES : &quot;id_medicamento&quot;
+    FACTURAS ||--|{ FACTURA_CONCEPTOS : &quot;id_factura&quot;
+
+    CAT_PARENTESCO {
+        int id_parentesco PK
+        int codigo UK &quot;1..5&quot;
+        text descripcion
+    }
+    CAT_CATEGORIA_CARTILLA {
+        int id_categoria PK
+        text clave UK
+        text nombre
+        int edad_min
+        int edad_max
+    }
+    PACIENTES {
+        int id_paciente PK
+        text folio_expediente UK
+        text curp UK
+        text rfc
+        text nombre_completo
+        text fecha_nacimiento
+        float peso_kg
+        float talla_cm
+        int id_parentesco FK
+        int id_categoria_cartilla FK
+    }
+    MEDICOS {
+        int id_medico PK
+        text codigo_medico UK
+        text nombre_completo
+        text tipo_medico
+        int id_especialidad FK
+        text cedula_profesional UK
+        text institucion_egreso
+    }
+    CITAS {
+        int id_cita PK
+        text folio_cita UK
+        int id_paciente FK
+        int id_medico FK
+        text tipo_cita
+        int id_referencia_origen
+        text fecha_cita
+        text hora_inicio
+        text hora_fin
+        int duracion_min
+        text estado
+    }
+    CONSULTAS_MEDICAS {
+        int id_consulta PK
+        text folio_consulta UK
+        int id_cita FK
+        int id_paciente FK
+        int id_medico FK
+        float peso_registrado_kg
+        float talla_registrada_cm
+        text presion_arterial
+        text diagnostico
+        text plan_tratamiento
+    }
+    REFERENCIAS_ESPECIALIDAD {
+        int id_referencia PK
+        text folio_referencia UK
+        int id_consulta FK
+        int id_paciente FK
+        int id_medico_general FK
+        int id_especialidad_destino FK
+        text estado
+    }
+    RECETAS_MEDICAS {
+        int id_receta PK
+        text folio_receta UK
+        int id_consulta FK
+        text fecha_expedicion
+        text fecha_surtimiento
+        text fecha_vencimiento_72h
+        text firma_digital
+    }
+    RECETA_DETALLES {
+        int id_detalle_receta PK
+        int id_receta FK
+        int id_medicamento FK
+        text dosis_indicada
+        text frecuencia
+        text duracion_tratamiento
+    }
+    CAT_MEDICAMENTOS {
+        int id_medicamento PK
+        text codigo_med UK
+        text nombre_generico
+        text forma_farmaceutica
+        text posologia_gramaje
+        int es_controlado
+        float precio_publico
+    }
+    FACTURAS {
+        int id_factura PK
+        text folio_factura UK
+        int id_paciente FK
+        text rfc_facturacion
+        text constancia_fiscal_ref
+        float subtotal
+        float iva
+        float total
+    }
+    FACTURA_CONCEPTOS {
+        int id_concepto PK
+        int id_factura FK
+        text tipo_servicio
+        text descripcion
+        int cantidad
+        float costo_unitario
+        float importe_neto
+    }
+</div>
+<hr/>
+<h2>ANEXOS</h2>
+<h3>Anexo A: Glosario Técnico (<code>ANX-A</code>)</h3>
+<table border="1" cellspacing="0" cellpadding="6">
+<thead><tr><th>ID Glosario</th><th>Término Técnico</th><th>Definición</th></tr></thead><tbody>
+<tr><td><code>GLO-01</code></td><td><strong>3FN (Tercera Forma Normal)</strong></td><td>Nivel de normalización de bases de datos relacionales donde toda tabla está en 2FN y ningún atributo no primario depende transitivamente de la llave primaria.</td></tr>
+<tr><td><code>GLO-02</code></td><td><strong>API REST</strong></td><td>Interfaz de programación de aplicaciones basada en principios de transferencia de estado representacional sobre métodos estándar HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>).</td></tr>
+<tr><td><code>GLO-03</code></td><td><strong>CFDI</strong></td><td>Comprobante Fiscal Digital por Internet regulado por el SAT en México para respaldar la facturación de servicios médicos y hospitalarios.</td></tr>
+<tr><td><code>GLO-04</code></td><td><strong>CIE-10</strong></td><td>Clasificación Internacional de Enfermedades, 10.ª revisión, utilizada para codificar diagnósticos clínicos en el expediente y en la receta médica.</td></tr>
+<tr><td><code>GLO-05</code></td><td><strong>CURP</strong></td><td>Clave Única de Registro de Población de 18 caracteres alfanuméricos utilizada en México como identificador oficial de identidad personal.</td></tr>
+<tr><td><code>GLO-06</code></td><td><strong>DDL (Data Definition Language)</strong></td><td>Subconjunto del lenguaje SQL empleado para definir las estructuras de datos, tablas, llaves primarias, llaves foráneas y restricciones (<code>CREATE TABLE</code>).</td></tr>
+<tr><td><code>GLO-07</code></td><td><strong>HIS (Hospital Information System)</strong></td><td>Sistema de información integrado diseñado para gestionar los aspectos administrativos, financieros y clínicos de un hospital.</td></tr>
+<tr><td><code>GLO-08</code></td><td><strong>NOM-024-SSA3-2012</strong></td><td>Norma Oficial Mexicana que regula los Sistemas de Registro Electrónico para la Salud, el intercambio de información en salud y las recetas médicas electrónicas.</td></tr>
+<tr><td><code>GLO-09</code></td><td><strong>RFC con Homoclave</strong></td><td>Registro Federal de Contribuyentes compuesto por 13 caracteres para personas físicas, indispensable para la identificación fiscal y emisión de facturas.</td></tr>
+<tr><td><code>GLO-10</code></td><td><strong>SQLite</strong></td><td>Motor de base de datos relacional transaccional ACID autocontenido y embebido, integrado de forma nativa en Node.js mediante el módulo <code>node:sqlite</code>.</td></tr>
+<tr><td><code>GLO-11</code></td><td><strong>UML (Unified Modeling Language)</strong></td><td>Lenguaje unificado de modelado gráfico estándar para especificar, visualizar, construir y documentar artefactos de sistemas de software.</td></tr>
+</tbody></table>
+<h3>Anexo B: Referencias Bibliográficas y Normativas (<code>ANX-B</code>)</h3>
+<ol>
+<li><strong><code>REF-BIB-01</code>:</strong> Secretaría de Salud (2012). <em>Norma Oficial Mexicana NOM-024-SSA3-2012, Sistemas de información de registro electrónico para la salud. Intercambio de información en salud</em>. Diario Oficial de la Federación, México.</li>
+<li><strong><code>REF-BIB-02</code>:</strong> Secretaría de Salud (2012). <em>Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico</em>. Diario Oficial de la Federación, México.</li>
+<li><strong><code>REF-BIB-03</code>:</strong> Object Management Group (OMG) (2017). <em>OMG Unified Modeling Language (OMG UML), Version 2.5.1</em>. Needham, MA: OMG.</li>
+<li><strong><code>REF-BIB-04</code>:</strong> Sommerville, I. (2016). <em>Ingeniería de Software</em> (10.ª ed.). Pearson Educación.</li>
+<li><strong><code>REF-BIB-05</code>:</strong> Pressman, R. S., & Maxim, B. R. (2020). <em>Ingeniería del Software: Un enfoque práctico</em> (9.ª ed.). McGraw-Hill.</li>
+<li><strong><code>REF-BIB-06</code>:</strong> Elmasri, R., & Navathe, S. B. (2016). <em>Fundamentos de Sistemas de Bases de Datos</em> (7.ª ed.). Pearson.</li>
+<li><strong><code>REF-BIB-07</code>:</strong> OpenJS Foundation (2026). <em>Node.js v26 Documentation — Built-in SQLite Module (<code>node:sqlite</code>)</em>. Recuperado de https://nodejs.org/api/sqlite.html</li>
+</ol>
+  </div>
+</body>
+</html>

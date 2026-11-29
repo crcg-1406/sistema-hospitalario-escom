@@ -1,0 +1,14 @@
+# Archivos del sistema macOS
+.DS_Store
+
+# Logs de servidor y túneles
+sistema-hospitalario/logs/
+*.log
+
+# Dependencias Node.js (si llegaran a instalarse)
+node_modules/
+
+# Base de datos SQLite generada automáticamente al iniciar server.js
+sistema-hospitalario/database/*.db
+sistema-hospitalario/database/*.db-shm
+sistema-hospitalario/database/*.db-wal

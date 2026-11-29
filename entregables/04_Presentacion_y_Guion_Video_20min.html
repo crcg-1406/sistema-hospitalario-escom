@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>04_Presentacion_y_Guion_Video_20min — Complejo Hospitalario ESCOM</title>
+  <style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  background: #0f4c81;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.toolbar button {
+  background: #fff;
+  color: #0f4c81;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.doc-page {
+  max-width: 1050px;
+  margin: 2rem auto;
+  background: #ffffff;
+  padding: 2.75rem 3.25rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+h1 {
+  color: #0a355c;
+  font-size: 1.85rem;
+  border-bottom: 3px solid #0f4c81;
+  padding-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+h2 {
+  color: #0f4c81;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+}
+h3 {
+  color: #0369a1;
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+h4, h5 {
+  color: #1e3a8a;
+  margin-top: 1.2rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #e6f0fa;
+  color: #0a355c;
+  font-weight: 700;
+}
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.mermaid {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+blockquote {
+  border-left: 4px solid #0f4c81;
+  background: #eff6ff;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin: 2rem 0;
+}
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none !important; }
+  .doc-page {
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0.5cm;
+    max-width: 100%;
+  }
+}
+</style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Complejo Hospitalario Privado ESCOM</strong> · Equipo 1 (Admisión y Consulta General) — <code>04_Presentacion_y_Guion_Video_20min</code></div>
+    <button onclick="window.print()">Imprimir / Guardar como PDF</button>
+  </div>
+  <div class="doc-page">
+    <h1>PRESENTACIÓN DEL SISTEMA Y GUION DEL VIDEO (MÍNIMO 20 MINUTOS) (<code>DOC-PRES-V1.0</code>)</h1>
+<h2>SISTEMA DE GESTIÓN HOSPITALARIA — MÓDULO DE ADMISIÓN Y CONSULTA GENERAL (EQUIPO 1)</h2>
+<hr/>
+<h2>PARTE I: ESTRUCTURA DE DIAPOSITIVAS PARA LA PRESENTACIÓN DEL SISTEMA (<code>PRES-SLIDES</code>)</h2>
+<blockquote><strong>Fecha de Entrega y Exposición (NOTA 3):</strong> Del 07 de Diciembre al 11 de Diciembre en horario de clase.</blockquote>
+<h3><code>SLIDE-01</code>: Portada Institucional</h3>
+<ul>
+<li><strong>Título:</strong> Sistema de Gestión Hospitalaria — Módulo de Admisión y Consulta General</li>
+<li><strong>Complejo:</strong> Complejo Hospitalario Privado ESCOM</li>
+<li><strong>Equipo:</strong> Equipo 1 — Admisión y Consulta General</li>
+<li><strong>Actores del Módulo:</strong> <code>ACT-01</code> Paciente · <code>ACT-02</code> Recepcionista · <code>ACT-03</code> Médico General</li>
+</ul>
+<h3><code>SLIDE-02</code>: Problemática y Propuesta de Solución (<code>Cap. 1</code>)</h3>
+<ul>
+<li><strong>Problemática (<code>PROB-01</code> a <code>PROB-05</code>):</strong> Expedientes duplicados sin validación de parentesco, cartillas médicas desactualizadas por edad, traslape de citas, acceso a especialidades sin pase de medicina general y recetas fuera de la norma <strong>NOM-024-SSA3-2012</strong>.</li>
+<li><strong>Solución:</strong> Aplicación Web en <strong>Node.js + SQLite (3FN)</strong> centrada en la Página Principal y los 3 portales de Admisión y Consulta General.</li>
+</ul>
+<h3><code>SLIDE-03</code>: Objetivo General, Alcance y Metodología (<code>Cap. 2</code>)</h3>
+<ul>
+<li><strong><code>OBJ-G01</code>:</strong> Automatizar de extremo a extremo la admisión de pacientes, su Cartilla Médica evolutiva, la agenda médica sin solapamientos, la consulta general, la receta NOM-024, la referencia a 22 especialidades y la facturación al egreso.</li>
+<li><strong>Metodología Iterativa (5 etapas <code>MET-01</code> a <code>MET-05</code>)</strong> y 24 términos clave del negocio (<code>TRM-01</code> a <code>TRM-24</code>).</li>
+</ul>
+<h3><code>SLIDE-04</code>: Ecosistema de 16 Actores y Delimitación del Equipo 1 (<code>Cap. 3.2</code>)</h3>
+<ul>
+<li><strong>Visión Global:</strong> 16 actores hospitalarios en 4 áreas (Atención Médica, Servicios Hospitalarios, Administración y Formación Académica).</li>
+<li><strong>Foco del Equipo 1:</strong></li>
+<li><code>ACT-02</code> <strong>Recepcionista:</strong> Registro CURP/RFC, agenda general/especialidad, admisión a urgencias, reasignación por SMS y facturación al egreso.</li>
+<li><code>ACT-03</code> <strong>Médico General:</strong> Agenda diaria propia (<code>RN-07</code>), nota clínica, actualización de cartilla, receta NOM-024 y referencia a especialidad.</li>
+<li><code>ACT-01</code> <strong>Paciente:</strong> Cartilla médica digital, vacunas, historial de citas (sin acceso a expediente interno) y Bot SMS de reprogramación.</li>
+</ul>
+<h3><code>SLIDE-05</code>: Reglas de Negocio Críticas — Identificación y Cartilla (<code>RN-01</code> y <code>RN-02</code>)</h3>
+<ul>
+<li><strong><code>RN-01</code> Identificación y Parentesco:</strong> CURP + RFC con homoclave + Código numérico: <code>1</code> Titular, <code>2</code> Cónyuge, <code>3</code> Hijos, <code>4</code> Padres, <code>5</code> Hermanos.</li>
+<li><strong><code>RN-02</code> Cambio Automático de Cartilla por Edad:</strong></li>
+<li><code>&lt; 12 años</code>: Menores de Edad / Infantes</li>
+<li><code>12 a 17 años</code>: Adolescentes</li>
+<li><code>18 a 39 años</code>: Adultos Jóvenes</li>
+<li><code>40 a 64 años</code>: Adultos de Mediana Edad</li>
+<li><code>65 años y más</code>: Adultos Mayores</li>
+</ul>
+<h3><code>SLIDE-06</code>: Reglas de Negocio — Citas, Referencias y Reasignación (<code>RN-03</code>, <code>RN-04</code>, <code>RN-05</code>, <code>RN-06</code>, <code>RN-10</code>)</h3>
+<ul>
+<li><strong><code>RN-03</code> y <code>RN-04</code>:</strong> Medicina General L-V de 09:00 a 16:00 hrs (1 turno), duración de 15 a 30 min, <strong>prohibido solapar horarios</strong>.</li>
+<li><strong><code>RN-05</code> y <code>RN-06</code>:</strong> Para agendar Especialidad en Recepción (09:00-14:00 y 15:00-20:00) es <strong>obligatoria una Solicitud de Referencia previa del Médico General</strong> hacia cualquiera de las <strong>22 especialidades</strong> activas.</li>
+<li><strong><code>RN-10</code>:</strong> Ante falta de un médico, Recepción reasigna la cita y envía un <strong>SMS/WhatsApp con link de Bot</strong> para que el paciente confirme o cambie la fecha.</li>
+</ul>
+<h3><code>SLIDE-07</code>: Reglas de Negocio — Privacidad y Receta NOM-024-SSA3-2012 (<code>RN-07</code>, <code>RN-08</code>, <code>RN-09</code>)</h3>
+<ul>
+<li><strong><code>RN-07</code> Privacidad:</strong> El Médico General solo ve el expediente de <strong>sus propios pacientes</strong>; el Paciente solo ve su Cartilla e historial de citas (<strong>nunca el expediente clínico</strong>).</li>
+<li><strong><code>RN-08</code> Fármacos Controlados:</strong> El Médico General puede recetar fármacos libres y antibióticos generales, pero tiene <strong>bloqueado recetar medicamentos controlados</strong> (morfina, psicotrópicos, oncológicos, inmunosupresores).</li>
+<li><strong><code>RN-09</code> Receta NOM-024-SSA3-2012:</strong> Incluye fecha de expedición, fecha efectiva de surtimiento y <strong>vigencia obligatoria de 72 horas naturales</strong> (contemplando sábado y domingo).</li>
+</ul>
+<h3><code>SLIDE-08</code>: Reglas de Negocio — Costos y Facturación al Egreso (<code>RN-11</code> y <code>RN-12</code>)</h3>
+<ul>
+<li><strong>Pago al Egreso (sin pago anticipado):</strong></li>
+<li>Consulta Medicina General: <strong>$500.00 MXN</strong></li>
+<li>Estancia en Urgencias: <strong>$1,000.00 MXN</strong></li>
+<li>Consulta Especialidad: <strong>$1,200.00 a $2,000.00 MXN</strong></li>
+<li>Hospitalización: <strong>$200.00 MXN/día</strong> + <strong>1 ciclo de honorarios médicos ($1,200-$2,000) por cada 3 días</strong>.</li>
+<li>Medicamentos: Costo base + <strong>18% de margen hospitalario</strong> (rango 15%-20%).</li>
+</ul>
+<h3><code>SLIDE-09</code>: Modelado de Casos de Uso (<code>Cap. 4</code> — <code>CU-01</code> a <code>CU-10</code>)</h3>
+<ul>
+<li>Resumen visual de los 3 diagramas de casos de uso (<code>DCU-01</code>, <code>DCU-02</code>, <code>DCU-03</code>) y las 10 fichas especificadas con criterios de aceptación y mockups (<code>MOCK-01</code> a <code>MOCK-10</code>).</li>
+</ul>
+<h3><code>SLIDE-10</code>: Modelado UML — Secuencia, Actividades y Clases (<code>Cap. 5.1 a 5.3</code>)</h3>
+<ul>
+<li>Trazabilidad 1 a 1: 10 Diagramas de Secuencia (<code>DS-01</code> a <code>DS-10</code>), 10 Diagramas de Actividades (<code>DA-01</code> a <code>DA-10</code>) y Diagrama de Clases (<code>DC-01</code>).</li>
+</ul>
+<h3><code>SLIDE-11</code>: Base de Datos Relacional Normalizada en 3FN (<code>Cap. 5.4</code>)</h3>
+<ul>
+<li>Esquema SQLite (<code>DBD-01</code>) con 16 tablas normalizadas en Tercera Forma Normal (catálogos separados de parentesco, categorías de cartilla, 22 especialidades y medicamentos; tablas maestro-detalle para recetas y facturas).</li>
+</ul>
+<h3><code>SLIDE-12</code>: Demostración en Vivo y Resultados de las 20 Pruebas (<code>CP-01</code> a <code>CP-20</code>)</h3>
+<ul>
+<li>Ejecución en vivo del sistema en <code>http://localhost:3000</code> y matriz de pruebas 100% aprobadas conforme a los criterios de aceptación.</li>
+</ul>
+<hr/>
+<h2>PARTE II: GUION CRONOMETRADO PARA EL VIDEO DEL SISTEMA (DURACIÓN: 22 MINUTOS)</h2>
+<blockquote><strong>Cumplimiento de NOTA 4:</strong> <em>"El video debe tener una duración de 20 minutos mínimo."</em></blockquote>
+<blockquote>Este guion está estructurado en <strong>5 bloques cronometrados (22 minutos totales)</strong> para que los integrantes del Equipo 1 expongan tanto la trazabilidad documental como la ejecución funcional completa del sistema.</blockquote>
+<hr/>
+<h3>BLOQUE 1: Introducción, Arquitectura y Página Principal (Minuto 00:00 a 04:00 — 4 min)</h3>
+<ul>
+<li><strong>00:00 - 01:30 | Presentación del Equipo y Contexto del Módulo:</strong></li>
+<li>Mostrar la portada del Documento de Requerimientos (<code>01_Documento_de_Requerimientos.html</code>) y explicar que al <strong>Equipo 1</strong> le corresponde el módulo de <strong>Admisión y Consulta General</strong>, integrado exclusivamente por tres actores: <strong><code>ACT-01</code> Paciente</strong>, <strong><code>ACT-02</code> Recepcionista</strong> y <strong><code>ACT-03</code> Médico General</strong>.</li>
+<li><strong>01:30 - 02:30 | Arranque del Servidor Node.js y Base de Datos SQLite (3FN):</strong></li>
+<li>Mostrar la terminal ejecutando <code>node server.js</code> dentro de <code>sistema-hospitalario/</code>.</li>
+<li>Mostrar brevemente <code>database/schema.sql</code> explicando que la base de datos SQLite está normalizada en 3FN con 16 tablas y llaves foráneas activas.</li>
+<li><strong>02:30 - 04:00 | Recorrido por la Página Principal (<code>http://localhost:3000</code>):</strong></li>
+<li>Mostrar la <strong>Página Principal del Complejo Hospitalario Privado ESCOM</strong>:</li>
+<li>Señalar los KPIs en vivo (pacientes con cartilla, citas activas, consultas atendidas y las <strong>22 especialidades médicas</strong>).</li>
+<li>Explicar la tabla de horarios y tarifas oficiales ($500 Medicina General, $1,000 Urgencias, $1,200-$2,000 Especialidades, $200/día Cama + honorarios cada 3 días).</li>
+<li>Explicar la tabla de clasificación automática de Cartilla Médica por edad (<code>&lt;12</code>, <code>12-17</code>, <code>18-39</code>, <code>40-64</code>, <code>&gt;=65</code>) y los códigos de parentesco (<code>1</code> a <code>5</code>).</li>
+</ul>
+<hr/>
+<h3>BLOQUE 2: Demostración del Rol Recepcionista — Registro, Cartilla y Agenda (Minuto 04:00 a 10:00 — 6 min)</h3>
+<ul>
+<li><strong>04:00 - 06:00 | <code>CU-01</code> Alta de Pacientes, Parentesco y Cartilla Automática (<code>RN-01</code>, <code>RN-02</code>, <code>CP-01</code> a <code>CP-03</code>):</strong></li>
+<li>Entrar a <strong><code>Recepcionista (ACT-02)</code></strong> &rarr; Pestaña <strong><code>1. Registro de Pacientes (CURP/Cartilla)</code></strong>.</li>
+<li>Mostrar en el padrón inferior cómo el sistema ya clasificó automáticamente a los 5 integrantes de una familia según su edad:</li>
+<li><em>Carlos García (45 años, Cód. 1 Titular)</em> &rarr; <strong>Adultos de Mediana Edad</strong></li>
+<li><em>Laura Méndez (34 años, Cód. 2 Esposa)</em> &rarr; <strong>Adultos Jóvenes</strong></li>
+<li><em>Mateo García (8 años, Cód. 3 Hijo)</em> &rarr; <strong>Menores de Edad / Infantes</strong></li>
+<li><em>Valeria García (15 años, Cód. 3 Hija)</em> &rarr; <strong>Adolescentes</strong></li>
+<li><em>Jorge García (70 años, Cód. 4 Padre)</em> &rarr; <strong>Adultos Mayores</strong></li>
+<li><strong>Prueba en vivo <code>CP-01</code>:</strong> Registrar un nuevo paciente (ej. <em>Ana Sofía López Díaz</em>, CURP <code>LODA950412MDFRRL08</code>, RFC <code>LODA950412AB3</code>, Parentesco <code>1 - Titular</code>, fecha de nacimiento <code>1995-04-12</code>). Mostrar el mensaje <code>MSG-01</code> y su folio <code>EXP-LODA95-1</code>.</li>
+<li><strong>Prueba negativa en vivo <code>CP-03</code>:</strong> Intentar registrar de nuevo la misma CURP <code>GARC810514HDFRRL09</code> y mostrar cómo el sistema lanza la alerta roja <strong><code>ERR-01</code></strong>.</li>
+<li><strong>06:00 - 08:30 | <code>CU-02</code> y <code>CU-03</code> Programación de Citas Generales y de Especialidad (<code>RN-03</code>, <code>RN-04</code>, <code>RN-05</code>, <code>CP-04</code> a <code>CP-09</code>):</strong></li>
+<li>Pasar a la pestaña <strong><code>2. Agendar y Reasignar Citas</code></strong>.</li>
+<li><strong>Prueba negativa <code>CP-05</code> (Horario inválido):</strong> Intentar agendar una cita de Medicina General a las <code>18:30</code> hrs o en domingo y mostrar el bloqueo <strong><code>ERR-03</code></strong> (recordando que Medicina General es solo L-V de 09:00 a 16:00 hrs).</li>
+<li><strong>Prueba negativa <code>CP-06</code> (Anti-solapamiento <code>RN-04</code>):</strong> Intentar agendar una cita con el <em>Dr. Alejandro Ramírez</em> el día <code>2026-11-20</code> a las <code>10:05</code> hrs (cuando ya tiene una cita de <code>10:00 a 10:20</code>) y mostrar el bloqueo <strong><code>ERR-04</code></strong>.</li>
+<li><strong>Prueba positiva <code>CP-04</code>:</strong> Agendar la cita en un horario libre (ej. <code>2026-11-24</code> a las <code>11:00</code> hrs, duración <code>20 min</code>) y mostrar el mensaje <strong><code>MSG-03</code></strong> confirmando el envío del SMS al paciente.</li>
+<li><strong>Demostración de Cita de Especialidad (<code>CU-03</code>, <code>RN-05</code>):</strong> Cambiar el selector a <em>"Consulta de Especialidad"</em>, mostrar cómo aparece el recuadro amarillo que exige obligatoriamente seleccionar una <strong>Solicitud de Referencia del Médico General</strong> (ej. <code>REF-2026-0001</code> hacia Cardiología) y agendar la cita con el Cardiólogo.</li>
+<li><strong>08:30 - 10:00 | <code>CU-04</code> Reasignación por Falta de Médico y <code>CU-05</code> Admisión a Urgencias (<code>CP-10</code>, <code>CP-11</code>):</strong></li>
+<li>En la tarjeta <strong>"Reasignación por Ausencia de Médico"</strong>, seleccionar la cita <code>CIT-2026-0002</code> del Dr. Alejandro y reasignarla a la <em>Dra. Sofía Castellanos</em>. Mostrar el mensaje <strong><code>MSG-04</code></strong> con el link del Bot SMS enviado a la paciente.</li>
+<li>Pasar a la pestaña <strong><code>3. Admisión a Urgencias (Sin Cita)</code></strong>, explicar el flujo paso a paso desde que el paciente llega a urgencias y pasa por recepción, capturar un ingreso sin cita previa (indicando padecimientos, responsable, teléfono, motivo y triaje) y mostrar el contador de capacidad <strong><code>1 / 200 pacientes en turno</code></strong> (<code>MSG-06</code>).</li>
+</ul>
+<hr/>
+<h3>BLOQUE 3: Demostración del Rol Médico General — Consulta, Referencia y Receta NOM-024 (Minuto 10:00 a 16:00 — 6 min)</h3>
+<ul>
+<li><strong>10:00 - 11:30 | <code>RN-07</code> Privacidad del Expediente Clínico por Médico Asignado (<code>CP-14</code>):</strong></li>
+<li>Entrar a <strong><code>Médico General (ACT-03)</code></strong>.</li>
+<li>Cambiar el selector superior <strong>"Médico en Turno"</strong> entre el <em>Dr. Alejandro Ramírez</em>, la <em>Dra. Sofía Castellanos</em> y el <em>Dr. Héctor Morales</em>.</li>
+<li>Explicar cómo se cumple la regla del profesor (<code>RN-07</code>): a diferencia del médico de urgencias, cada Médico General solo puede ver la agenda y el expediente clínico de <strong>sus propios pacientes asignados</strong>.</li>
+<li><strong>11:30 - 13:30 | <code>CU-07</code> y <code>CU-08</code> Atención de Consulta, Actualización de Cartilla y Referencia a Especialidad (<code>CP-15</code>, <code>CP-16</code>):</strong></li>
+<li>Hacer clic en <strong><code>Atender</code></strong> sobre una cita programada.</li>
+<li>Capturar signos vitales, nuevo <strong>peso (kg)</strong>, nueva <strong>talla (cm)</strong>, presión arterial, temperatura, exploración física, diagnóstico clínico y plan de tratamiento.</li>
+<li>Activar la casilla <strong><code>¿Referir paciente a Consulta de Especialidad? (CU-08)</code></strong>, desplegar el selector para mostrar las <strong>22 especialidades médicas</strong> (superando el mínimo de 20 requerido en <code>RN-06</code>), elegir una especialidad y guardar la consulta.</li>
+<li>Mostrar el mensaje <strong><code>MSG-07</code></strong> que confirma tanto la actualización automática del peso y talla en la Cartilla Médica como la creación del folio <code>REF-2026-XXXX</code> enviado a Recepción.</li>
+<li><strong>13:30 - 16:00 | <code>CU-09</code> Expedición de Receta Médica NOM-024-SSA3-2012 y Bloqueo de Controlados (<code>RN-08</code>, <code>RN-09</code>, <code>CP-17</code>, <code>CP-18</code>):</strong></li>
+<li>Pasar a la pestaña <strong><code>2. Emitir Receta Médica NOM-024-SSA3-2012</code></strong>.</li>
+<li><strong>Prueba negativa en vivo <code>CP-17</code> (<code>RN-08</code>):</strong> Seleccionar la consulta recién atendida y elegir del inventario el medicamento <strong><code>FAR-C01 · Sulfato de Morfina [CONTROLADO - SOLO ESPECIALISTA]</code></strong> (o Clonazepam/Cisplatino). Presionar <em>"Firmar y Expedir Receta"</em> y mostrar la alerta roja <strong><code>ERR-06 (RN-08)</code></strong>, explicando que los psicotrópicos, opioides, sedantes, oncológicos e inmunosupresores solo pueden ser recetados por Médicos Especialistas con autorización del Director.</li>
+<li><strong>Prueba positiva en vivo <code>CP-18</code> (<code>RN-09</code>):</strong> Seleccionar ahora un medicamento de distribución general o antibiótico general (ej. <strong><code>FAR-003 · Amoxicilina con Ácido Clavulánico</code></strong>), indicar fecha de expedición, fecha de surtimiento, dosis, frecuencia y duración, y expedir la receta (<code>MSG-08</code>).</li>
+<li>Hacer clic en <strong><code>Ver Receta NOM-024</code></strong> para abrir el documento oficial en pantalla completa y señalar todos los elementos normativos exigidos por el profesor:</li>
+<li>Nombre del médico, firma digital, cédula profesional, universidad de donde egresó, nombre/domicilio/teléfono del complejo hospitalario.</li>
+<li>Nombre del paciente, edad, sexo, <strong>peso y talla</strong> y diagnóstico.</li>
+<li>Sustancia activa, forma farmacéutica, posología, presentación, frecuencia, duración, <strong>fecha de expedición</strong>, <strong>fecha de surtimiento</strong> y la <strong>leyenda obligatoria de 72 horas naturales de vigencia</strong>.</li>
+</ul>
+<hr/>
+<h3>BLOQUE 4: Demostración del Rol Paciente y Facturación al Egreso (Minuto 16:00 a 20:00 — 4 min)</h3>
+<ul>
+<li><strong>16:00 - 18:00 | <code>CU-10</code> Portal del Paciente, Cartilla Médica Digital y Bot SMS (<code>RN-02</code>, <code>RN-07</code>, <code>RN-10</code>, <code>CP-19</code>, <code>CP-20</code>):</strong></li>
+<li>Entrar a <strong><code>Portal Paciente (ACT-01)</code></strong>.</li>
+<li>Cambiar en el selector <strong>"Paciente Activo"</strong> entre los diferentes miembros de la familia para mostrar cómo la Cartilla Médica Digital muestra su categoría automática por edad, su código de parentesco (<code>1</code> a <code>5</code>), su peso y talla actualizados por el médico, sus vacunas y su <strong>Historial de Citas</strong>.</li>
+<li>Resaltar el cumplimiento de <strong><code>RN-07</code></strong>: el paciente ve su historial de citas y su cartilla, pero <strong>no puede ver su expediente clínico de notas médicas</strong>.</li>
+<li>Mostrar la <strong>Bandeja de Notificaciones SMS / WhatsApp</strong> donde llegó la alerta de reasignación médica con el link del Bot, y en la tarjeta <strong>"Autogestión de Cita vía Link Bot SMS"</strong>, reprogramar la cita a una nueva fecha hábil (Lunes a Viernes) mostrando el mensaje <strong><code>MSG-05</code></strong>.</li>
+<li><strong>18:00 - 20:00 | <code>CU-06</code> Liquidación de Cuenta y Facturación Digital al Egreso (<code>RN-11</code>, <code>RN-12</code>, <code>CP-12</code>, <code>CP-13</code>):</strong></li>
+<li>Regresar a <strong><code>Recepcionista (ACT-02)</code></strong> &rarr; Pestaña <strong><code>4. Pagos y Facturación al Egreso</code></strong>.</li>
+<li>Explicar que en el hospital privado no hay pago anticipado (<code>RN-12</code>): todo se cobra cuando el paciente egresa.</li>
+<li>Seleccionar al paciente, verificar su RFC y Constancia de Situación Fiscal, y marcar una consulta general (<code>$500</code>) más una estancia de <strong>5 días de hospitalización</strong>.</li>
+<li>Mostrar cómo el sistema aplica automáticamente la regla contable del profesor (<code>RN-11</code>): cobra 5 días de cama (<code>5 x $200 = $1,000</code>) más <strong>1 ciclo de 3 días de honorarios médicos</strong> (<code>$1,800</code>), y abrir el modal <strong><code>Ver Factura CFDI</code></strong> listo para imprimir o exportar a PDF.</li>
+</ul>
+<hr/>
+<h3>BLOQUE 5: Trazabilidad Documental, Diagramas UML y Conclusiones (Minuto 20:00 a 22:00 — 2 min)</h3>
+<ul>
+<li><strong>20:00 - 22:00 | Revisión de Entregables y Cierre:</strong></li>
+<li>Mostrar en pantalla los documentos generados en la carpeta <code>entregables/</code> en sus formatos <code>.md</code>, <code>.html</code> (con diagramas UML renderizados) y <code>.docx</code> (Word):</li>
+<li><code>01_Documento_de_Requerimientos</code> (Capítulos 1 al 5 completos con identificadores en todos los elementos conforme a <code>NOTA 1</code>).</li>
+<li><code>02_Documento_de_Pruebas</code> (20 casos de prueba trazados a los criterios de aceptación conforme a <code>NOTA 2</code>).</li>
+<li><code>03_Manual_de_Usuario_e_Instalacion</code>.</li>
+<li>Concluir destacando cómo el sistema cumple el 100% de las especificaciones de Admisión y Consulta General de manera funcional, limpia y eficaz.</li>
+</ul>
+  </div>
+</body>
+</html>

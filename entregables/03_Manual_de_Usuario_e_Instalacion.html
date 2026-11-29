@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>03_Manual_de_Usuario_e_Instalacion — Complejo Hospitalario ESCOM</title>
+  <style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  background: #0f4c81;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.toolbar button {
+  background: #fff;
+  color: #0f4c81;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.doc-page {
+  max-width: 1050px;
+  margin: 2rem auto;
+  background: #ffffff;
+  padding: 2.75rem 3.25rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+h1 {
+  color: #0a355c;
+  font-size: 1.85rem;
+  border-bottom: 3px solid #0f4c81;
+  padding-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+h2 {
+  color: #0f4c81;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+}
+h3 {
+  color: #0369a1;
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+h4, h5 {
+  color: #1e3a8a;
+  margin-top: 1.2rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #e6f0fa;
+  color: #0a355c;
+  font-weight: 700;
+}
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.86em;
+}
+pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.mermaid {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+blockquote {
+  border-left: 4px solid #0f4c81;
+  background: #eff6ff;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin: 2rem 0;
+}
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none !important; }
+  .doc-page {
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0.5cm;
+    max-width: 100%;
+  }
+}
+</style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Complejo Hospitalario Privado ESCOM</strong> · Equipo 1 (Admisión y Consulta General) — <code>03_Manual_de_Usuario_e_Instalacion</code></div>
+    <button onclick="window.print()">Imprimir / Guardar como PDF</button>
+  </div>
+  <div class="doc-page">
+    <h1>MANUAL DE USUARIO E INSTALACIÓN DEL SISTEMA (<code>DOC-MAN-V1.0</code>)</h1>
+<h2>SISTEMA DE GESTIÓN HOSPITALARIA — MÓDULO DE ADMISIÓN Y CONSULTA GENERAL (EQUIPO 1)</h2>
+<hr/>
+<h2>PARTE I: MANUAL DE INSTALACIÓN Y PUESTA EN MARCHA (<code>MAN-INST</code>)</h2>
+<h3>1.1 Requisitos del Sistema (<code>MAN-INST-01</code>)</h3>
+<p>Para ejecutar el sistema del <strong>Complejo Hospitalario Privado ESCOM — Módulo de Admisión y Consulta General</strong>, únicamente se requiere:</p>
+<ul>
+<li><strong>Sistema Operativo:</strong> macOS, Windows 10/11 o Linux.</li>
+<li><strong>Entorno de Ejecución:</strong> <strong>Node.js v22.5 o superior</strong> (probado y verificado en <strong>Node.js v26.3.0</strong>), el cual incluye de forma nativa el motor de base de datos relacional <strong>SQLite (<code>node:sqlite</code>)</strong> sin necesidad de compilar paquetes C++ ni instalar gestores de bases de datos externos.</li>
+<li><strong>Navegador Web:</strong> Google Chrome, Safari, Microsoft Edge o Mozilla Firefox.</li>
+</ul>
+<h3>1.2 Estructura de Archivos del Sistema (<code>MAN-INST-02</code>)</h3>
+<p>El código fuente del sistema funcional se encuentra en la carpeta <code>sistema-hospitalario/</code>:</p>
+<pre><code>sistema-hospitalario/
+├── package.json              # Metadatos y scripts de arranque (npm start)
+├── server.js                 # Servidor Backend Node.js + API REST + Inicializador SQLite
+├── database/
+│   ├── schema.sql            # Esquema relacional DDL normalizado en 3FN (16 tablas)
+│   └── hospital.db           # Base de datos SQLite autogenerada con datos semilla
+└── public/
+    ├── index.html            # Página Principal + Aplicación de Admisión y Consulta
+    ├── styles.css            # Hoja de estilos hospitalaria y formato de impresión (@media print)
+    └── app.js                # Lógica de cliente, validaciones y modales NOM-024 / CFDI</code></pre>
+<h3>1.3 Pasos para Instalar y Ejecutar el Sistema (<code>MAN-INST-03</code>)</h3>
+<ol>
+<li><strong>Abrir la terminal</strong> y ubicarse dentro de la carpeta del sistema:</li>
+</ol>
+<pre><code>   cd sistema-hospitalario</code></pre>
+<ol>
+<li><strong>Iniciar el servidor Node.js + SQLite:</strong></li>
+</ol>
+<pre><code>   node server.js</code></pre>
+<p><em>(O bien ejecutar <code>npm start</code>)</em>.</p>
+<ol>
+<li>Al arrancar, la consola mostrará el siguiente mensaje de confirmación:</li>
+</ol>
+<pre><code>   ====================================================================
+    SISTEMA DE GESTIÓN HOSPITALARIA - ADMISIÓN Y CONSULTA GENERAL
+    Servidor activo en: http://localhost:3000
+    Base de datos SQLite (3FN): .../sistema-hospitalario/database/hospital.db
+   ====================================================================</code></pre>
+<ol>
+<li><strong>Abrir el navegador web</strong> e ingresar a la dirección:</li>
+</ol>
+<pre><code>   http://localhost:3000</code></pre>
+<h3>1.4 Reinicio Limpio de la Base de Datos para Demostraciones (<code>MAN-INST-04</code>)</h3>
+<p>Si antes de la presentación en clase o de la grabación del video desean restaurar la base de datos SQLite a su estado inicial de fábrica (con los 5 pacientes semilla, las 22 especialidades, los médicos generales y especialistas, las vacunas y la receta NOM-024 de ejemplo):</p>
+<ol>
+<li>Detener el servidor en la terminal con <code>Ctrl + C</code>.</li>
+<li>Eliminar el archivo <code>database/hospital.db</code>:</li>
+</ol>
+<pre><code>   rm -f database/hospital.db</code></pre>
+<ol>
+<li>Volver a ejecutar <code>node server.js</code>. El servidor recreará automáticamente todas las tablas normalizadas en 3FN desde <code>database/schema.sql</code> e insertará los datos semilla.</li>
+</ol>
+<h3>1.5 Acceso Remoto para Presentación con Código QR y Registro de Logs (<code>MAN-INST-05</code>)</h3>
+<p>El propio comando <strong><code>node server.js</code></strong> integra todo en una sola ejecución:</p>
+<ol>
+<li>Levanta el servidor local (<code>http://localhost:3000</code>), el acceso en la misma red Wi-Fi (<code>http://&lt;IP-LOCAL&gt;:3000</code>) y abre automáticamente el túnel SSH interactivo de <code>localhost.run</code> (<code>ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:localhost:3000 nokey@localhost.run</code>), mostrando en pantalla la <strong>URL pública</strong> y su <strong>Código QR</strong> para entrar desde cualquier red Wi-Fi o datos móviles.</li>
+</ol>
+<ul>
+<li><em>(Si se desea ejecutar únicamente en modo local/offline sin túnel SSH, usar <code>node server.js --local</code>).</em></li>
+</ul>
+<ol>
+<li><strong>Logs persistentes:</strong> Todas las peticiones HTTP se guardan automáticamente en <code>logs/accesos.log</code> (consultables vía <code>/api/logs</code> o descargables en <code>/api/logs?download=1</code>).</li>
+<li><strong>Cierre completo:</strong> Al presionar <code>Control + C</code> (o <code>q</code> en la pantalla SSH), <code>server.js</code> termina el túnel SSH, cierra la base de datos SQLite y libera el puerto <code>3000</code> por completo.</li>
+</ol>
+<hr/>
+<h2>PARTE II: MANUAL DE USUARIO POR ROL (<code>MAN-USR</code>)</h2>
+<h3>2.1 Navegación en la Página Principal (<code>MAN-USR-01</code>)</h3>
+<p>Al ingresar a <code>http://localhost:3000</code>, se presenta la <strong>Página Principal del Complejo Hospitalario Privado ESCOM</strong>, diseñada específicamente con enfoque en el área de <strong>Admisión y Consulta General</strong>:</p>
+<ul>
+<li><strong>Barra Superior Institucional:</strong> Permite alternar en cualquier momento entre las 4 vistas del sistema:</li>
+</ul>
+<ol>
+<li><code>Página Principal</code></li>
+<li><code>Recepcionista (ACT-02)</code></li>
+<li><code>Médico General (ACT-03)</code></li>
+<li><code>Portal Paciente (ACT-01)</code></li>
+</ol>
+<ul>
+<li><strong>Panel de Indicadores (KPIs):</strong> Muestra en tiempo real el total de pacientes con cartilla activa, citas programadas, consultas atendidas y las <strong>22 especialidades médicas</strong> disponibles.</li>
+<li><strong>Tablas de Consulta Rápida:</strong> Resume los horarios oficiales (<code>09:00-16:00</code> Medicina General; <code>09:00-14:00</code> y <code>15:00-20:00</code> Especialidades), tarifas por servicio (<code>$500</code> General, <code>$1,000</code> Urgencias, <code>$1,200-$2,000</code> Especialidad, <code>$200/día</code> Hospitalización + ciclo de 3 días de honorarios), códigos de parentesco (<code>1</code> a <code>5</code>) y rangos de edad para la transición automática de la Cartilla Médica.</li>
+</ul>
+<hr/>
+<h3>2.2 Guía de Uso para el Rol Recepcionista (<code>ACT-02</code>) (<code>MAN-USR-02</code>)</h3>
+<p>Al hacer clic en <strong><code>Recepcionista (ACT-02)</code></strong>, el usuario dispone de 4 pestañas operativas:</p>
+<h4>A. Pestaña <code>1. Registro de Pacientes (CURP/Cartilla)</code> (<code>CU-01</code>)</h4>
+<ol>
+<li>Complete los campos obligatorios del paciente: <strong>Nombre completo</strong>, <strong>CURP</strong> (18 caracteres) y <strong>RFC con homoclave</strong> (13 caracteres).</li>
+<li>Seleccione el <strong>Código de Parentesco (<code>RN-01</code>)</strong>:</li>
+</ol>
+<ul>
+<li><code>1 - Titular (Derechohabiente principal)</code></li>
+<li><code>2 - Esposa o Cónyuge</code></li>
+<li><code>3 - Hijos</code></li>
+<li><code>4 - Padres</code></li>
+<li><code>5 - Hermanos</code></li>
+</ul>
+<ol>
+<li>Seleccione la <strong>Fecha de Nacimiento</strong>, peso, talla, tipo de sangre, teléfono celular (para notificaciones SMS), dirección, padecimientos crónicos y alergias.</li>
+<li>Haga clic en <strong><code>Registrar Paciente y Generar Cartilla</code></strong>.</li>
+<li>El sistema calculará automáticamente la edad del paciente y le asignará su categoría de Cartilla Médica (<code>Menores de Edad/Infantes</code>, <code>Adolescentes</code>, <code>Adultos Jóvenes</code>, <code>Adultos de Mediana Edad</code> o <code>Adultos Mayores</code>), mostrando su folio en la tabla inferior.</li>
+</ol>
+<h4>B. Pestaña <code>2. Agendar y Reasignar Citas</code> (<code>CU-02</code>, <code>CU-03</code>, <code>CU-04</code>)</h4>
+<ul>
+<li><strong>Para agendar una Cita de Medicina General (<code>CU-02</code>):</strong></li>
+</ul>
+<ol>
+<li>En <strong>Tipo de Cita</strong>, elija <em>"Consulta de Medicina General (09:00 a 16:00 L-V · Sin referencia)"</em>.</li>
+<li>Seleccione al paciente y al Médico General.</li>
+<li>Elija una fecha de <strong>Lunes a Viernes</strong>, una hora entre <strong>09:00 y 15:45</strong> y una duración de <strong>15, 20 o 30 minutos</strong>.</li>
+<li>Escriba el motivo de la consulta y presione <strong><code>Programar Cita y Enviar SMS al Paciente</code></strong>.</li>
+<li>Si el horario se empalma con otra cita del mismo médico o paciente, el sistema mostrará una alerta roja <code>ERR-04</code> impidiendo el traslape.</li>
+</ol>
+<ul>
+<li><strong>Para agendar una Cita de Especialidad (<code>CU-03</code>):</strong></li>
+</ul>
+<ol>
+<li>En <strong>Tipo de Cita</strong>, elija <em>"Consulta de Especialidad"</em>.</li>
+<li>El sistema mostrará un recuadro amarillo exigiendo seleccionar la <strong>Solicitud de Referencia del Médico General (<code>RN-05</code>)</strong>.</li>
+<li>Seleccione el folio de referencia pendiente (ej. <code>REF-2026-0001</code>), elija al Médico Especialista, la fecha (L-V) y una hora dentro del turno matutino (<code>09:00-14:00</code>) o vespertino (<code>15:00-20:00</code>).</li>
+<li>Presione <strong><code>Programar Cita y Enviar SMS al Paciente</code></strong>.</li>
+</ol>
+<ul>
+<li><strong>Para reasignar una cita por ausencia de un médico (<code>CU-04</code>):</strong></li>
+</ul>
+<ol>
+<li>En la tarjeta derecha <em>"Reasignación por Ausencia de Médico"</em>, seleccione la cita activa del doctor que faltó.</li>
+<li>Seleccione al <strong>Nuevo Médico Disponible</strong> en el área.</li>
+<li>Presione <strong><code>Ejecutar Reasignación y Enviar Link SMS</code></strong>. El paciente recibirá automáticamente en su bandeja un SMS con el enlace del Bot por si prefiere cambiar la fecha.</li>
+</ol>
+<h4>C. Pestaña <code>3. Admisión a Urgencias (Sin Cita)</code> (<code>CU-05</code>)</h4>
+<ol>
+<li>Cuando un paciente llega a Urgencias sin cita previa, seleccione su expediente en <strong>Paciente que Ingresa a Urgencias</strong>.</li>
+<li>Capture sus <strong>Padecimientos Crónicos</strong>, el <strong>Motivo de Urgencia</strong>, el <strong>Nombre y Teléfono del Familiar Responsable</strong> y el <strong>Triaje Inicial</strong> (<code>Verde</code>, <code>Naranja</code> o <code>Rojo</code>).</li>
+<li>Presione <strong><code>Registrar Ingreso a Urgencias y Canalizar a Médico</code></strong>. El sistema verificará que no se exceda el límite de 200 pacientes por turno y generará el folio <code>URG-2026-XXXX</code>.</li>
+</ol>
+<h4>D. Pestaña <code>4. Pagos y Facturación al Egreso</code> (<code>CU-06</code>)</h4>
+<ol>
+<li>Cuando el paciente concluye su consulta o recibe el alta médica, selecciónelo en <strong>Paciente que Egresa</strong> (su RFC se autocompletará).</li>
+<li>Verifique el folio de su <strong>Constancia de Situación Fiscal</strong> y el <strong>Método de Pago</strong>.</li>
+<li>Marque las casillas de los servicios devengados:</li>
+</ol>
+<ul>
+<li>Consulta de Medicina General (<code>$500.00 MXN</code>)</li>
+<li>Estancia en Urgencias (<code>$1,000.00 MXN</code>)</li>
+<li>Consulta de Especialidad (<code>$1,500.00 MXN</code>)</li>
+<li>Días de Hospitalización (<code>$200.00/día</code> + cálculo automático de honorarios médicos por cada ciclo de 3 días).</li>
+</ul>
+<ol>
+<li>Presione <strong><code>Liquidar Cuenta y Generar Factura CFDI</code></strong>.</li>
+<li>En la tabla derecha, haga clic en <strong><code>Ver Factura CFDI</code></strong> para abrir el comprobante fiscal listo para imprimir o guardar como PDF.</li>
+</ol>
+<hr/>
+<h3>2.3 Guía de Uso para el Rol Médico General (<code>ACT-03</code>) (<code>MAN-USR-03</code>)</h3>
+<p>Al hacer clic en <strong><code>Médico General (ACT-03)</code></strong>:</p>
+<ol>
+<li>En la esquina superior derecha, seleccione qué <strong>Médico en Turno</strong> está utilizando el consultorio (ej. <em>Dr. Alejandro Ramírez Mendoza</em> o <em>Dra. Sofía Castellanos Vega</em>). Conforme a la regla de privacidad <code>RN-07</code>, solo verá las citas y expedientes de sus propios pacientes asignados.</li>
+</ol>
+<h4>A. Pestaña <code>1. Agenda del Día y Atención de Consulta</code> (<code>CU-07</code> y <code>CU-08</code>)</h4>
+<ol>
+<li>En la tabla <em>"Mis Citas Asignadas del Día"</em>, presione el botón <strong><code>Atender</code></strong> junto a la cita programada.</li>
+<li>Capture los datos clínicos: <strong>Peso actual (kg)</strong>, <strong>Talla actual (cm)</strong>, <strong>Presión Arterial</strong>, <strong>Temperatura</strong>, <strong>Síntomas subjetivos</strong>, <strong>Exploración física</strong>, <strong>Diagnóstico Clínico (CIE-10)</strong> y <strong>Plan de Tratamiento</strong>.</li>
+<li><strong>Si el paciente requiere ser enviado a un Especialista (<code>CU-08</code>):</strong></li>
+</ol>
+<ul>
+<li>Marque la casilla <strong><code>¿Referir paciente a Consulta de Especialidad?</code></strong>.</li>
+<li>Elija una de las <strong>22 especialidades médicas</strong> disponibles, seleccione la prioridad (<code>Normal</code>, <code>Alta</code> o <code>Urgente</code>) y escriba el motivo de envío.</li>
+</ul>
+<ol>
+<li>Presione <strong><code>Guardar Consulta en Expediente y Actualizar Cartilla</code></strong>. El sistema guardará la nota clínica, actualizará el peso y la talla en la Cartilla Médica del paciente y, si marcó referencia, enviará la orden <code>REF-2026-XXXX</code> a Recepción.</li>
+</ol>
+<h4>B. Pestaña <code>2. Emitir Receta Médica NOM-024-SSA3-2012</code> (<code>CU-09</code>)</h4>
+<ol>
+<li>Seleccione la <strong>Consulta Médica Atendida</strong>, la <strong>Fecha de Expedición</strong> y la <strong>Fecha Efectiva de Surtimiento en Farmacia</strong>.</li>
+<li>Seleccione el <strong>Medicamento del Inventario de Farmacia</strong>:</li>
+</ol>
+<ul>
+<li>Si elige un medicamento de <code>[DISTRIBUCIÓN GENERAL]</code> (incluyendo antibióticos como Amoxicilina), la receta se emitirá correctamente.</li>
+<li>Si intenta elegir un medicamento <code>[CONTROLADO - SOLO ESPECIALISTA]</code> (como <em>Sulfato de Morfina</em> o <em>Clonazepam</em>), el sistema bloqueará la operación con la alerta <strong><code>ERR-06 (RN-08)</code></strong>, demostrando que solo los Médicos Especialistas pueden prescribir fármacos controlados.</li>
+</ul>
+<ol>
+<li>Capture dosis, frecuencia, duración e instrucciones y presione <strong><code>Firmar y Expedir Receta NOM-024-SSA3-2012</code></strong>.</li>
+<li>En la tabla derecha, haga clic en <strong><code>Ver Receta NOM-024</code></strong> para abrir el formato oficial con todos los datos exigidos por la norma <strong>NOM-024-SSA3-2012</strong>, firma digital, fecha de vencimiento a 72 horas y botón <strong><code>Imprimir / Guardar PDF</code></strong>.</li>
+</ol>
+<h4>C. Pestaña <code>3. Mis Consultas, Expedientes y Vacunación</code></h4>
+<ul>
+<li>Permite registrar nuevas vacunas aplicadas en la Cartilla Médica del paciente y revisar las notas clínicas históricas de los pacientes atendidos por el médico en turno.</li>
+</ul>
+<hr/>
+<h3>2.4 Guía de Uso para el Rol Paciente (<code>ACT-01</code>) (<code>MAN-USR-04</code>)</h3>
+<p>Al hacer clic en <strong><code>Portal Paciente (ACT-01)</code></strong>:</p>
+<ol>
+<li>En el selector superior <strong>Paciente Activo</strong>, elija cualquiera de los pacientes registrados (por ejemplo, puede alternar entre un titular de 45 años, su esposa de 34 años, su hijo infante de 8 años, su hija adolescente de 15 años o su padre adulto mayor de 70 años para observar cómo cambia automáticamente la categoría de la Cartilla Médica).</li>
+<li><strong>Cartilla Médica Digital (<code>CU-10</code>):</strong> Muestra la insignia automática de grupo etario, el código de parentesco (<code>1</code> a <code>5</code>), CURP, RFC, peso, talla, tipo de sangre, padecimientos crónicos, alergias, <strong>Esquema de Vacunación</strong> e <strong>Historial de Citas</strong> (manteniendo oculto el expediente clínico de notas médicas conforme a <code>RN-07</code>).</li>
+<li><strong>Bandeja de Notificaciones SMS / WhatsApp y Bot de Reprogramación:</strong></li>
+</ol>
+<ul>
+<li>En la tarjeta izquierda se visualizan todos los mensajes SMS enviados al teléfono del paciente.</li>
+<li>En la tarjeta derecha (<strong>Autogestión de Cita vía Link Bot SMS</strong>), el paciente puede seleccionar su cita reasignada, elegir una nueva fecha hábil (Lunes a Viernes) y nueva hora, y presionar <strong><code>Confirmar Cambio de Fecha vía Bot SMS</code></strong>.</li>
+</ul>
+  </div>
+</body>
+</html>
