@@ -22,13 +22,13 @@
         Página Principal
       </button>
       <button class="nav-btn" onclick="cambiarVistaPrincipal('recepcion')" id="nav-recepcion">
-        Recepcionista (ACT-02)
+        Recepcionista
       </button>
       <button class="nav-btn" onclick="cambiarVistaPrincipal('medico')" id="nav-medico">
-        Médico General (ACT-03)
+        Médico General
       </button>
       <button class="nav-btn" onclick="cambiarVistaPrincipal('paciente')" id="nav-paciente">
-        Portal Paciente (ACT-01)
+        Portal del Paciente
       </button>
     </nav>
   </header>
@@ -87,11 +87,11 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-header">
-            <h3>ACT-02 · Recepcionista</h3>
+            <h3>Recepcionista</h3>
             <span class="badge badge-blue">Admisión y Caja</span>
           </div>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
-            Registro de pacientes con CURP/RFC y código de parentesco (1 al 5), programación de citas de medicina general (09:00-16:00), citas de especialidad con referencia previa, admisión a urgencias sin cita, reasignación médica por SMS y facturación al egreso.
+            Registro de pacientes con CURP/RFC y código de parentesco (1 al 5), programación de citas de medicina general (09:00-16:00), citas de especialidad con referencia previa, admisión a urgencias sin cita, reasignación médica con notificación en el portal y facturación al egreso.
           </p>
           <button class="btn btn-primary" style="width:100%" onclick="cambiarVistaPrincipal('recepcion')">
             Abrir Panel de Recepción
@@ -100,7 +100,7 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>ACT-03 · Médico General</h3>
+            <h3>Médico General</h3>
             <span class="badge badge-green">Consulta Externa</span>
           </div>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
@@ -113,11 +113,11 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>ACT-01 · Paciente</h3>
+            <h3>Paciente</h3>
             <span class="badge badge-purple">Cartilla y Citas</span>
           </div>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
-            Visualización de Cartilla Médica Digital con clasificación automática por etapa de vida (Infante, Adolescente, Adulto Joven, Mediana Edad, Adulto Mayor), vacunas, historial de citas (sin acceso a notas de expediente) y reprogramación vía Bot SMS.
+            Visualización de Cartilla Médica Digital con clasificación automática por etapa de vida (Infante, Adolescente, Adulto Joven, Mediana Edad, Adulto Mayor), vacunas, historial de citas y reprogramación de citas reasignadas.
           </p>
           <button class="btn btn-outline" style="width:100%" onclick="cambiarVistaPrincipal('paciente')">
             Abrir Portal del Paciente
@@ -175,7 +175,6 @@
         <div class="card">
           <div class="card-header">
             <h3>Clasificación Automática de Cartilla y Parentesco</h3>
-            <span class="badge badge-blue">RN-01 y RN-02</span>
           </div>
           <div class="table-responsive">
             <table>
@@ -229,13 +228,13 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- VISTA 2: MÓDULO DE RECEPCIONISTA (ACT-02)                          -->
+    <!-- VISTA 2: MÓDULO DE RECEPCIONISTA -->
     <!-- ================================================================== -->
     <section id="view-recepcion" class="view-section">
       <div class="card" style="background: var(--primary-light); border-color: #93c5fd;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
-            <h2 style="color:var(--primary-dark); font-size:1.35rem;">Panel de Admisión y Recepción Hospitalaria (ACT-02)</h2>
+            <h2 style="color:var(--primary-dark); font-size:1.35rem;">Panel de Admisión y Recepción Hospitalaria</h2>
             <p style="font-size:0.88rem; color:#334155;">
               Gestión de pacientes (CURP/RFC + Parentesco), programación de citas generales y de especialidad con referencia, admisión a urgencias y facturación.
             </p>
@@ -263,8 +262,7 @@
       <div id="rec-pacientes" class="subview active">
         <div class="card">
           <div class="card-header">
-            <h3>Alta de Paciente y Asignación Automática de Cartilla Médica (CU-01)</h3>
-            <span class="badge badge-blue">RN-01 · RN-02</span>
+              <h3>Alta de Paciente y Asignación Automática de Cartilla Médica</h3>
           </div>
           <form id="form-nuevo-paciente" onsubmit="registrarPaciente(event)">
             <div class="form-grid">
@@ -281,7 +279,7 @@
                 <input type="text" class="form-control" id="pac-rfc" required maxlength="13" placeholder="Ej. LODA950412AB3" />
               </div>
               <div class="form-group">
-                <label>Código de Parentesco (RN-01) *</label>
+                <label>Código de Parentesco *</label>
                 <select class="form-control" id="pac-parentesco" required></select>
               </div>
               <div class="form-group">
@@ -289,7 +287,7 @@
                 <input type="text" class="form-control" id="pac-curp-titular" placeholder="Dejar vacío si es 1 - Titular" />
               </div>
               <div class="form-group">
-                <label>Fecha de Nacimiento (Calcula Cartilla RN-02) *</label>
+                <label>Fecha de Nacimiento *</label>
                 <input type="date" class="form-control" id="pac-fechanac" required />
               </div>
               <div class="form-group">
@@ -319,7 +317,7 @@
                 <input type="number" step="0.1" class="form-control" id="pac-talla" value="165.0" required />
               </div>
               <div class="form-group">
-                <label>Teléfono Celular (para Notificaciones SMS/WA) *</label>
+                <label>Teléfono Celular para Notificaciones *</label>
                 <input type="text" class="form-control" id="pac-telefono" required placeholder="55-1234-5678" />
               </div>
               <div class="form-group">
@@ -375,8 +373,7 @@
           <!-- Formulario Cita Medicina General o Especialidad -->
           <div class="card">
             <div class="card-header">
-              <h3>Agendar Cita Médica (CU-02 / CU-03)</h3>
-              <span class="badge badge-green">RN-03 · RN-04 · RN-05</span>
+              <h3>Agendar Cita Médica</h3>
             </div>
             <form id="form-nueva-cita" onsubmit="agendarCita(event)">
               <div class="form-grid">
@@ -389,7 +386,7 @@
                 </div>
 
                 <div class="form-group full-width" id="grupo-referencia-esp" style="display:none; background:#fef3c7; padding:0.75rem; border-radius:8px;">
-                  <label style="color:#92400e;">Solicitud de Referencia del Médico General (Obligatoria por RN-05) *</label>
+                  <label style="color:#92400e;">Solicitud de Referencia del Médico General *</label>
                   <select class="form-control" id="cita-referencia" onchange="seleccionarReferenciaEspecialidad()"></select>
                 </div>
 
@@ -428,7 +425,7 @@
                 </div>
               </div>
               <div style="margin-top:1.1rem;">
-                <button type="submit" class="btn btn-primary">Programar Cita y Enviar SMS al Paciente</button>
+                <button type="submit" class="btn btn-primary">Programar Cita</button>
               </div>
             </form>
           </div>
@@ -436,11 +433,10 @@
           <!-- Reasignación de Cita por Ausencia de Médico -->
           <div class="card">
             <div class="card-header">
-              <h3>Reasignación por Ausencia de Médico (CU-04)</h3>
-              <span class="badge badge-amber">RN-10 · Notificación Bot SMS</span>
+              <h3>Reasignación por Ausencia de Médico</h3>
             </div>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
-              En caso de falta de un médico, reasigne la cita a otro doctor disponible del área. El sistema enviará automáticamente un SMS/WhatsApp al paciente con un link de autogestión por si desea reprogramar la fecha.
+              En caso de falta de un médico, reasigne la cita a otro doctor disponible del área. La notificación quedará disponible en el portal del paciente con un enlace para reprogramar la fecha.
             </p>
             <form onsubmit="reasignarCitaMedico(event)">
               <div class="form-grid">
@@ -454,7 +450,7 @@
                 </div>
               </div>
               <div style="margin-top:1rem;">
-                <button type="submit" class="btn btn-secondary">Ejecutar Reasignación y Enviar Link SMS</button>
+                <button type="submit" class="btn btn-secondary">Reasignar Cita</button>
               </div>
             </form>
 
@@ -494,7 +490,7 @@
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
-              <h3>Registro de Admisión a Urgencias (CU-05 · Sin Cita Previa)</h3>
+              <h3>Registro de Admisión a Urgencias</h3>
               <span class="badge badge-red">Máx. 200 pac/turno · Ratio ideal 1:5</span>
             </div>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
@@ -565,8 +561,7 @@
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
-              <h3>Emisión de Cuenta y Factura Digital al Egreso (CU-06)</h3>
-              <span class="badge badge-green">RN-11 · RN-12 · Pago al Egreso</span>
+              <h3>Emisión de Cuenta y Factura Digital al Egreso</h3>
             </div>
             <form onsubmit="emitirFactura(event)">
               <div class="form-grid">
@@ -606,7 +601,7 @@
                 </div>
               </div>
               <div style="margin-top:1.1rem;">
-                <button type="submit" class="btn btn-primary">Liquidar Cuenta y Generar Factura CFDI</button>
+                <button type="submit" class="btn btn-primary">Liquidar Cuenta y Generar Factura Digital</button>
               </div>
             </form>
           </div>
@@ -636,15 +631,15 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- VISTA 3: MÓDULO DE MÉDICO GENERAL (ACT-03)                         -->
+    <!-- VISTA 3: MÓDULO DE MÉDICO GENERAL -->
     <!-- ================================================================== -->
     <section id="view-medico" class="view-section">
       <div class="card" style="background: #ecfdf5; border-color: #6ee7b7;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
-            <h2 style="color:#065f46; font-size:1.35rem;">Consultorio de Medicina General (ACT-03)</h2>
+            <h2 style="color:#065f46; font-size:1.35rem;">Consultorio de Medicina General</h2>
             <p style="font-size:0.88rem; color:#047857;">
-              RN-07 (Privacidad): El Médico General visualiza y atiende exclusivamente a sus propios pacientes asignados en el turno (09:00 a 16:00 hrs).
+              Seleccione al médico en turno para consultar su agenda y los pacientes asignados durante el horario de atención.
             </p>
           </div>
           <div class="role-selector-wrap">
@@ -656,10 +651,10 @@
 
       <div class="subtabs">
         <button class="subtab-btn active" onclick="cambiarSubtab('medico', 'med-agenda', this)">
-          1. Agenda del Día y Atención de Consulta (CU-07 / CU-08)
+          1. Agenda del Día y Atención de Consulta
         </button>
         <button class="subtab-btn" onclick="cambiarSubtab('medico', 'med-receta', this)">
-          2. Emitir Receta Médica NOM-024-SSA3-2012 (CU-09)
+          2. Emitir Receta Médica NOM-024-SSA3-2012
         </button>
         <button class="subtab-btn" onclick="cambiarSubtab('medico', 'med-expedientes', this)">
           3. Mis Consultas, Expedientes y Vacunación
@@ -673,6 +668,10 @@
             <div class="card-header">
               <h3>Mis Citas Asignadas del Día</h3>
               <span class="badge badge-green">Horario General: 09:00 a 16:00</span>
+            </div>
+            <div class="form-group">
+              <label for="agenda-fecha">Fecha de la agenda</label>
+              <input type="date" id="agenda-fecha" class="form-control" onchange="renderAgendaMedico()" />
             </div>
             <div class="table-responsive">
               <table>
@@ -693,7 +692,7 @@
 
           <div class="card">
             <div class="card-header">
-              <h3>Nota de Consulta Médica, Cartilla y Referencia (CU-07 / CU-08)</h3>
+              <h3>Nota de Consulta Médica, Cartilla y Referencia</h3>
               <span class="badge badge-blue">Actualiza Cartilla</span>
             </div>
             <form id="form-atender-consulta" onsubmit="registrarConsultaMedica(event)">
@@ -739,7 +738,7 @@
                 <div class="form-group full-width" style="background:#eff6ff; padding:0.85rem; border-radius:8px; border:1px solid #bfdbfe;">
                   <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; color:var(--primary-dark);">
                     <input type="checkbox" id="cons-req-esp" onchange="toggleReferenciaEspecialidad()" />
-                    <strong>¿Referir paciente a Consulta de Especialidad? (CU-08 · Genera orden para Recepción)</strong>
+                    <strong>¿Referir paciente a Consulta de Especialidad?</strong>
                   </label>
                   <div id="bloque-referencia-form" style="display:none; margin-top:0.75rem;" class="form-grid">
                     <div class="form-group">
@@ -774,11 +773,10 @@
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
-              <h3>Expedir Receta Médica — Norma NOM-024-SSA3-2012 (CU-09)</h3>
-              <span class="badge badge-amber">RN-08 · RN-09 (Vigencia 72 hrs)</span>
+              <h3>Expedir Receta Médica — Norma NOM-024-SSA3-2012</h3>
             </div>
             <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:1rem;">
-              <strong>Regla RN-08:</strong> El Médico General puede recetar medicamentos de distribución libre y antibióticos generales. Si intenta prescribir un medicamento <strong>Controlado</strong> (psicotrópicos, morfina, oncológicos, inmunosupresores), el sistema bloqueará la operación porque son exclusivos de Médicos Especialistas.
+              El Médico General puede recetar medicamentos de distribución libre y antibióticos generales. Si intenta prescribir un medicamento <strong>Controlado</strong> (psicotrópicos, morfina, oncológicos, inmunosupresores), el sistema bloqueará la operación porque son exclusivos de Médicos Especialistas.
             </p>
             <form onsubmit="emitirRecetaMedica(event)">
               <div class="form-grid">
@@ -882,7 +880,7 @@
 
           <div class="card">
             <div class="card-header">
-              <h3>Expedientes Clínicos de Mis Pacientes Atendidos (RN-07)</h3>
+              <h3>Expedientes Clínicos de Mis Pacientes Atendidos</h3>
             </div>
             <div class="table-responsive">
               <table>
@@ -904,15 +902,15 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- VISTA 4: PORTAL DEL PACIENTE (ACT-01)                              -->
+    <!-- VISTA 4: PORTAL DEL PACIENTE -->
     <!-- ================================================================== -->
     <section id="view-paciente" class="view-section">
       <div class="card" style="background: #f5f3ff; border-color: #c4b5fd;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
-            <h2 style="color:#5b21b6; font-size:1.35rem;">Portal del Paciente — Cartilla Médica e Historial de Citas (ACT-01)</h2>
+            <h2 style="color:#5b21b6; font-size:1.35rem;">Portal del Paciente — Cartilla Médica e Historial de Citas</h2>
             <p style="font-size:0.88rem; color:#6d28d9;">
-              RN-07: El Paciente puede consultar su Cartilla Médica actualizada, sus vacunas, sus recetas y su historial de citas (sin acceso al expediente clínico interno).
+              Consulte la Cartilla Médica actualizada, vacunas, recetas e historial de citas.
             </p>
           </div>
           <div class="role-selector-wrap">
@@ -975,7 +973,7 @@
             </div>
 
             <div>
-              <h4 style="color:var(--primary-dark); margin-bottom:0.6rem;">Historial de Citas del Paciente (CU-10)</h4>
+              <h4 style="color:var(--primary-dark); margin-bottom:0.6rem;">Historial de Citas del Paciente</h4>
               <div class="table-responsive">
                 <table>
                   <thead>
@@ -995,23 +993,22 @@
         </div>
       </div>
 
-      <!-- NOTIFICACIONES SMS / WHATSAPP Y BOT DE REPROGRAMACIÓN -->
+      <!-- NOTIFICACIONES Y REPROGRAMACIÓN -->
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <h3>Bandeja de Notificaciones SMS / WhatsApp del Paciente</h3>
-            <span class="badge badge-blue">RN-10</span>
+            <h3>Bandeja de Notificaciones del Paciente</h3>
           </div>
           <div id="cart-lista-sms" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h3>Autogestión de Cita vía Link Bot SMS (En caso de Reasignación)</h3>
+            <h3>Autogestión de Cita por Reasignación</h3>
             <span class="badge badge-purple">Bot de Reprogramación</span>
           </div>
           <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0.9rem;">
-            Si su médico faltó y se le reasignó otro doctor, o si desea cambiar la fecha desde el link enviado por SMS, seleccione su cita y elija el nuevo horario disponible (Lunes a Viernes de 09:00 a 16:00).
+            Si su médico faltó y se le reasignó otro doctor, seleccione su cita y elija un nuevo horario disponible (Lunes a Viernes de 09:00 a 16:00).
           </p>
           <form onsubmit="reprogramarCitaDesdeBotPaciente(event)">
             <div class="form-grid">
@@ -1029,7 +1026,7 @@
               </div>
             </div>
             <div style="margin-top:1rem;">
-              <button type="submit" class="btn btn-primary">Confirmar Cambio de Fecha vía Bot SMS</button>
+              <button type="submit" class="btn btn-primary">Confirmar Cambio de Fecha</button>
             </div>
           </form>
         </div>
