@@ -36,9 +36,9 @@ ProyectoFinal/
 │   ├── database/
 │   │   └── schema.sql                         # Esquema DDL SQLite normalizado en 3FN (16 tablas)
 │   └── public/                                # Interfaz Web Responsiva (HTML5 + CSS3 + JS)
-│       ├── index.html                         # Página Principal + Portales de Recepcionista, Médico y Paciente
-│       ├── styles.css                         # Estilos responsivos (desktop/móvil) y reglas de impresión
-│       └── app.js                             # Lógica de cliente, validaciones, modales NOM-024 y Factura CFDI
+│       ├── hospital_admision.html             # Página Principal + Portales de Recepcionista, Médico y Paciente
+│       ├── hospital_estilos.css               # Estilos responsivos (desktop/móvil) y reglas de impresión
+│       └── hospital_admision.js               # Lógica de cliente, validaciones, modales NOM-024 y Factura CFDI
 │
 └── entregables/                               # DOCUMENTACIÓN OFICIAL DE ENTREGA (.md, .html, .docx)
     ├── 01_Documento_de_Requerimientos.*       # Capítulos 1 al 5 (RF, RNF, RT, RN, CU, Mockups, UML, 3FN)
@@ -84,9 +84,9 @@ ProyectoFinal/
 
 | Archivo | Qué hace exactamente |
 | :--- | :--- |
-| **`index.html`** | Estructura la **Página Principal del Complejo Hospitalario Privado ESCOM** (KPIs, tarjetas de acceso por actor, tabla de tarifas oficiales, tabla de clasificación etaria y catálogo de 22 especialidades) y las vistas de **Recepcionista (`ACT-02`)**, **Médico General (`ACT-03`)** y **Portal Paciente (`ACT-01`)**, además del modal imprimible para Receta NOM-024 y Factura CFDI. |
-| **`styles.css`** | Diseño responsivo para computadora, tablet y celular (cuadrícula adaptativa, tablas con scroll táctil, prevención de desbordamientos) y reglas `@media print` que ocultan la página trasera al imprimir para que salga **únicamente la Factura CFDI o la Receta NOM-024 pura**. |
-| **`app.js`** | Consume la API REST, gestiona las vistas y formularios de los 3 actores, bloquea fechas pasadas en los campos de calendario (`inicializarFechasMinimas()`), detecta enlaces `?reprogramar=TOK-XXXX` del Bot SMS al abrir la página y construye las vistas imprimibles de la Receta NOM-024 y Factura CFDI. |
+| **`hospital_admision.html`** | Estructura la **Página Principal del Complejo Hospitalario Privado ESCOM** (KPIs, tarjetas de acceso por actor, tabla de tarifas oficiales, tabla de clasificación etaria y catálogo de 22 especialidades) y las vistas de **Recepcionista (`ACT-02`)**, **Médico General (`ACT-03`)** y **Portal Paciente (`ACT-01`)**, además del modal imprimible para Receta NOM-024 y Factura CFDI. |
+| **`hospital_estilos.css`** | Diseño responsivo para computadora, tablet y celular (cuadrícula adaptativa, tablas con scroll táctil, prevención de desbordamientos) y reglas `@media print` que ocultan la página trasera al imprimir para que salga **únicamente la Factura CFDI o la Receta NOM-024 pura**. |
+| **`hospital_admision.js`** | Consume la API REST, gestiona las vistas y formularios de los 3 actores, bloquea fechas pasadas en los campos de calendario (`inicializarFechasMinimas()`), detecta enlaces `?reprogramar=TOK-XXXX` del Bot SMS al abrir la página y construye las vistas imprimibles de la Receta NOM-024 y Factura CFDI. |
 
 ---
 
