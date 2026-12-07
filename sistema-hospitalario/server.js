@@ -1908,7 +1908,7 @@ const server = http.createServer(async (req, res) => {
       return await handleApi(req, res, parsedUrl);
     }
 
-    let filePath = parsedUrl.pathname === '/' ? '/index.html' : parsedUrl.pathname;
+    let filePath = parsedUrl.pathname === '/' ? '/hospital_admision.html' : parsedUrl.pathname;
     filePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
     const absPath = path.join(PUBLIC_DIR, filePath);
 
@@ -1920,7 +1920,7 @@ const server = http.createServer(async (req, res) => {
         'Cache-Control': 'no-cache'
       }, buf);
     } else {
-      const indexHtml = path.join(PUBLIC_DIR, 'index.html');
+      const indexHtml = path.join(PUBLIC_DIR, 'hospital_admision.html');
       const buf = fs.readFileSync(indexHtml);
       return enviarConCompresion(req, res, 200, {
         'Content-Type': 'text/html; charset=utf-8',
