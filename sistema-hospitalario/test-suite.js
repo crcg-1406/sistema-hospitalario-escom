@@ -1,5 +1,7 @@
 const { URL } = require('node:url');
 const { EventEmitter } = require('node:events');
+// Las pruebas empiezan con datos semilla y nunca abren hospital.db.
+process.env.HOSPITAL_TEST_DATABASE = 'memory';
 const { handleApi, db } = require('./server.js');
 
 async function callApi(method, urlStr, bodyObj = null) {
@@ -50,9 +52,6 @@ async function runTests() {
   console.log(' EJECUCIÓN AUTOMATIZADA DEL DOCUMENTO DE PRUEBAS (CP-01 A CP-20)');
   console.log(' MÓDULO: ADMISIÓN Y CONSULTA GENERAL (EQUIPO 1)');
   console.log('================================================================================\n');
-
-  // Limpiar registros de prueba previos si existen para idempotencia
-  db.prepare("DELETE FROM pacientes WHERE curp = 'LODA950412MDFRRL08'").run();
 
   const resultados = [];
   function registrar(id, cu, ca, ok, detalle) {
@@ -142,7 +141,20 @@ async function runTests() {
     duracion_min: 20,
     motivo_consulta: 'Intento de solapamiento con 10:30-10:50'
   });
-  registrar('CP-06', 'CU-02', 'CA-CU02-02', r06.status === 409 && r06.data.error_id === 'ERR-04', r06.data.mensaje);
+  const r06Paciente = await callApi('POST', '/api/citas', {
+    tipo_cita: 'GENERAL',
+    id_paciente: 2,
+    id_medico: 1,
+    fecha_cita: fechaHabil1,
+    hora_inicio: '10:35',
+    duracion_min: 20,
+    motivo_consulta: 'Intento de traslape del mismo paciente con otro médico'
+  });
+  const bloqueadoPorTraslape = r => r.status === 409 && r.data.error_id === 'ERR-04' &&
+    r.data.mensaje?.includes('Conflicto de horario');
+  registrar('CP-06', 'CU-02', 'CA-CU02-02',
+    bloqueadoPorTraslape(r06) && bloqueadoPorTraslape(r06Paciente),
+    `Mismo médico: ${r06.status}. Mismo paciente: ${r06Paciente.status}.`);
 
   // CP-07: Verificación de despacho de SMS al agendar cita (CA-CU02-03)
   registrar('CP-07', 'CU-02', 'CA-CU02-03', Boolean(r04.data.notificacion_sms), r04.data.notificacion_sms);
@@ -160,7 +172,7 @@ async function runTests() {
   registrar('CP-08', 'CU-03', 'CA-CU03-01', r08.status === 400 && r08.data.error_id === 'ERR-05', r08.data.mensaje);
 
   // CP-09: Agendar cita de Especialidad con Solicitud de Referencia válida (RN-05)
-  const r09 = await callApi('POST', '/api/citas', {
+  const citaEspecialidad = {
     tipo_cita: 'ESPECIALIDAD',
     id_referencia_origen: 1,
     id_especialidad: 1,
@@ -170,15 +182,45 @@ async function runTests() {
     hora_inicio: '11:00',
     duracion_min: 30,
     motivo_consulta: 'Valoración Cardiología con referencia REF-2026-0001'
-  });
-  registrar('CP-09', 'CU-03', 'CA-CU03-02/03', r09.status === 201 && r09.data.mensaje_id === 'MSG-03', r09.data.mensaje);
+  };
+  const otraEspecialidad = await callApi('POST', '/api/citas', { ...citaEspecialidad, id_especialidad: 2 });
+  const otroEspecialista = await callApi('POST', '/api/citas', { ...citaEspecialidad, id_medico: 5 });
+  const otroPaciente = await callApi('POST', '/api/citas', { ...citaEspecialidad, id_paciente: 3 });
+  const r09 = await callApi('POST', '/api/citas', citaEspecialidad);
+  const referenciaUsada = await callApi('POST', '/api/citas', { ...citaEspecialidad, hora_inicio: '12:00' });
+  const estadoReferencia = db.prepare('SELECT estado FROM referencias_especialidad WHERE id_referencia = ?').get(1);
+  const citasPorReferencia = db.prepare('SELECT COUNT(*) AS total FROM citas WHERE id_referencia_origen = ?').get(1);
+  registrar('CP-09', 'CU-03', 'CA-CU03-02/03',
+    [otraEspecialidad, otroEspecialista, otroPaciente].every(r => r.status === 400 && r.data.error_id === 'ERR-05') &&
+      r09.status === 201 && r09.data.mensaje_id === 'MSG-03' &&
+      referenciaUsada.status === 409 && referenciaUsada.data.error_id === 'ERR-05' &&
+      estadoReferencia?.estado === 'CITA_AGENDADA' && citasPorReferencia.total === 1,
+    `Válida: ${r09.status}. Especialidad, especialista y paciente incompatibles: ${otraEspecialidad.status}/${otroEspecialista.status}/${otroPaciente.status}. Reutilización: ${referenciaUsada.status}. Citas guardadas: ${citasPorReferencia.total}.`);
 
   // CP-10: Reasignación de cita por ausencia de médico y envío de link Bot SMS (RN-10)
   const r10 = await callApi('POST', '/api/citas/reasignar', {
     id_cita: 2,
     id_nuevo_medico: 2
   });
-  registrar('CP-10', 'CU-04', 'CA-CU04-01/02', r10.status === 200 && r10.data.mensaje_id === 'MSG-04', r10.data.mensaje);
+  const citaAgendada = db.prepare('SELECT id_cita FROM citas WHERE id_medico = 3 AND fecha_cita = ? AND hora_inicio = ?').get(fechaHabil1, '10:30');
+  const otraCita = await callApi('POST', '/api/citas', {
+    tipo_cita: 'GENERAL',
+    id_paciente: 3,
+    id_medico: 2,
+    fecha_cita: fechaHabil1,
+    hora_inicio: '10:40',
+    duracion_min: 20,
+    motivo_consulta: 'Horario ocupado del médico suplente'
+  });
+  const reasignacionOcupada = await callApi('POST', '/api/citas/reasignar', {
+    id_cita: citaAgendada?.id_cita,
+    id_nuevo_medico: 2
+  });
+  const medicoConservado = db.prepare('SELECT id_medico FROM citas WHERE id_cita = ?').get(citaAgendada?.id_cita ?? 0);
+  registrar('CP-10', 'CU-04', 'CA-CU04-01/02',
+    r10.status === 200 && r10.data.mensaje_id === 'MSG-04' && otraCita.status === 201 &&
+      bloqueadoPorTraslape(reasignacionOcupada) && medicoConservado?.id_medico === 3,
+    `Reasignación válida: ${r10.status}. Médico suplente ocupado: ${reasignacionOcupada.status}.`);
 
   // CP-11: Registro de Admisión a Urgencias sin cita previa (CU-05)
   const r11 = await callApi('POST', '/api/urgencias', {
@@ -219,7 +261,7 @@ async function runTests() {
 
   // CP-15 y CP-16: Atención de Consulta General, actualización de Cartilla y generación de Referencia a Especialidad (22 esp)
   const rCat = await callApi('GET', '/api/catalogos');
-  const r15 = await callApi('POST', '/api/consultas', {
+  const consultaDePrueba = {
     id_cita: 4,
     peso_registrado_kg: 71.8,
     talla_registrada_cm: 168.0,
@@ -233,9 +275,56 @@ async function runTests() {
     id_especialidad_destino: 17,
     prioridad_referencia: 'ALTA',
     motivo_referencia: 'Valoración integral geriátrica'
+  };
+  const citaCancelada = db.prepare('SELECT estado FROM citas WHERE id_cita = ?').get(3);
+  db.prepare('UPDATE citas SET estado = ? WHERE id_cita = ?').run('CANCELADA', 3);
+  const rechazoCancelada = await callApi('POST', '/api/consultas', {
+    ...consultaDePrueba,
+    id_cita: 3
   });
-  registrar('CP-15', 'CU-07', 'CA-CU07-02', r15.status === 201 && r15.data.mensaje_id === 'MSG-07', r15.data.mensaje);
-  registrar('CP-16', 'CU-08', 'CA-CU08-01/02', rCat.data.especialidades.length >= 20 && Boolean(r15.data.folio_referencia), `Catálogo con ${rCat.data.especialidades.length} especialidades (>=20) y referencia ${r15.data.folio_referencia} creada`);
+  const notaCancelada = db.prepare('SELECT id_consulta FROM consultas_medicas WHERE id_cita = ?').get(3);
+  const estadoCancelada = db.prepare('SELECT estado FROM citas WHERE id_cita = ?').get(3);
+  db.prepare('UPDATE citas SET estado = ? WHERE id_cita = ?').run(citaCancelada.estado, 3);
+  const r15 = await callApi('POST', '/api/consultas', consultaDePrueba);
+  registrar('CP-15', 'CU-07', 'CA-CU07-02',
+    rechazoCancelada.status === 409 && rechazoCancelada.data.error_id === 'ERR-04' &&
+      !notaCancelada && estadoCancelada.estado === 'CANCELADA' &&
+      r15.status === 201 && r15.data.mensaje_id === 'MSG-07',
+    `Cita cancelada: ${rechazoCancelada.status}. Consulta válida: ${r15.status}.`);
+  const especialidadesActivas = rCat.data.especialidades.filter(e => e.activo);
+  const especialistasDisponibles = rCat.data.medicos.filter(m => m.tipo_medico === 'ESPECIALISTA' && m.disponible);
+  const coberturaCompleta = especialidadesActivas.every(e =>
+    especialistasDisponibles.filter(m => m.id_especialidad === e.id_especialidad).length >= 2
+  );
+  const referenciaNueva = db.prepare('SELECT * FROM referencias_especialidad WHERE folio_referencia = ?')
+    .get(r15.data.folio_referencia ?? '');
+  const [especialista, suplente] = especialistasDisponibles.filter(m =>
+    m.id_especialidad === referenciaNueva?.id_especialidad_destino
+  );
+  const estadoInicial = referenciaNueva?.estado;
+  const citaDesdeReferencia = await callApi('POST', '/api/citas', {
+    tipo_cita: 'ESPECIALIDAD',
+    id_referencia_origen: referenciaNueva?.id_referencia,
+    id_paciente: referenciaNueva?.id_paciente,
+    id_medico: especialista?.id_medico,
+    fecha_cita: fechaHabil3,
+    hora_inicio: '15:00',
+    duracion_min: 20,
+    motivo_consulta: 'Agendamiento de la referencia recién emitida'
+  });
+  const citaReferida = db.prepare('SELECT id_cita FROM citas WHERE folio_cita = ?')
+    .get(citaDesdeReferencia.data.folio_cita ?? '');
+  const reasignacionEspecialidad = await callApi('POST', '/api/citas/reasignar', {
+    id_cita: citaReferida?.id_cita,
+    id_nuevo_medico: suplente?.id_medico
+  });
+  const medicoAsignado = db.prepare('SELECT id_medico FROM citas WHERE id_cita = ?')
+    .get(citaReferida?.id_cita ?? 0);
+  registrar('CP-16', 'CU-08', 'CA-CU08-01/02',
+    especialidadesActivas.length >= 20 && coberturaCompleta &&
+      estadoInicial === 'PENDIENTE_CITA' && citaDesdeReferencia.status === 201 &&
+      reasignacionEspecialidad.status === 200 && medicoAsignado?.id_medico === suplente?.id_medico,
+    `${especialidadesActivas.length} especialidades activas, ${especialistasDisponibles.length} especialistas disponibles. Cita nueva: ${citaDesdeReferencia.status}. Reasignación al suplente: ${reasignacionEspecialidad.status}.`);
 
   // CP-17: Bloqueo de prescripción de medicamento CONTROLADO por Médico General (RN-08 / ERR-06)
   const r17 = await callApi('POST', '/api/recetas', {
@@ -262,18 +351,48 @@ async function runTests() {
   registrar('CP-19', 'CU-10', 'CA-CU10-01/02', r19.status === 200 && r19.data.expediente_clinico === null, `Cartilla visible (${r19.data.paciente.categoria_cartilla_nombre}), expediente_clinico oculto: ${r19.data.expediente_clinico === null}`);
 
   // CP-20: Reprogramación de cita por el Paciente desde el Bot SMS (RN-10)
+  const citasDeControl = [];
+  for (const [idPaciente, idMedico, hora] of [[3, 2, '12:10'], [2, 3, '13:30']]) {
+    citasDeControl.push(await callApi('POST', '/api/citas', {
+      tipo_cita: 'GENERAL',
+      id_paciente: idPaciente,
+      id_medico: idMedico,
+      fecha_cita: fechaHabil3,
+      hora_inicio: hora,
+      duracion_min: 20,
+      motivo_consulta: 'Horario ocupado para verificar reprogramación'
+    }));
+  }
+  const cambiosRechazados = [];
+  for (const hora of ['12:20', '13:35', '15:50']) {
+    cambiosRechazados.push(await callApi('POST', '/api/citas/reprogramar-bot', {
+      id_cita: 2,
+      nueva_fecha: fechaHabil3,
+      nueva_hora: hora
+    }));
+  }
   const r20 = await callApi('POST', '/api/citas/reprogramar-bot', {
     id_cita: 2,
     nueva_fecha: fechaHabil3,
     nueva_hora: '12:30'
   });
-  registrar('CP-20', 'CU-10', 'CA-CU10-03', r20.status === 200 && r20.data.mensaje_id === 'MSG-05', r20.data.mensaje);
+  registrar('CP-20', 'CU-10', 'CA-CU10-03',
+    citasDeControl.every(r => r.status === 201) &&
+      bloqueadoPorTraslape(cambiosRechazados[0]) && bloqueadoPorTraslape(cambiosRechazados[1]) &&
+      cambiosRechazados[2].status === 400 && r20.status === 200 && r20.data.mensaje_id === 'MSG-05',
+    `Médico ocupado: ${cambiosRechazados[0].status}. Paciente ocupado: ${cambiosRechazados[1].status}. Fuera de turno: ${cambiosRechazados[2].status}. Cita contigua: ${r20.status}.`);
 
-  // Restaurar estado limpio de la cita 4 y cita 2 para que la demo web quede impecable
   const aprobadas = resultados.filter(r => r.estado === 'APROBADA').length;
+  const porcentaje = Math.round(aprobadas * 100 / resultados.length);
   console.log(`\n================================================================================`);
-  console.log(` RESUMEN FINAL: ${aprobadas} / ${resultados.length} CASOS DE PRUEBA APROBADOS (100%)`);
+  console.log(` RESUMEN FINAL: ${aprobadas} / ${resultados.length} CASOS DE PRUEBA APROBADOS (${porcentaje}%)`);
   console.log(`================================================================================`);
+  if (aprobadas !== resultados.length) process.exitCode = 1;
 }
 
-runTests();
+runTests()
+  .catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => db.close());

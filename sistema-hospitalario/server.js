@@ -8,7 +8,9 @@ const { DatabaseSync } = require('node:sqlite');
 
 const PORT = process.env.PORT || 3000;
 const DB_DIR = path.join(__dirname, 'database');
-const DB_PATH = path.join(DB_DIR, 'hospital.db');
+const DB_PATH = process.env.HOSPITAL_TEST_DATABASE === 'memory'
+  ? ':memory:'
+  : path.join(DB_DIR, 'hospital.db');
 const SCHEMA_PATH = path.join(DB_DIR, 'schema.sql');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const LOGS_DIR = path.join(__dirname, 'logs');
@@ -66,6 +68,34 @@ function horaAMinutos(horaStr) {
   return hh * 60 + mm;
 }
 
+function horarioConsultaValido(tipo, inicio, fin) {
+  if (tipo === 'GENERAL') return inicio >= '09:00' && fin <= '16:00';
+  if (tipo === 'ESPECIALIDAD') {
+    return (inicio >= '09:00' && fin <= '14:00') || (inicio >= '15:00' && fin <= '20:00');
+  }
+  return false;
+}
+
+function buscarTraslape(fecha, inicio, fin, idMedico, idPaciente, idExcluir = 0) {
+  return db.prepare(`
+    SELECT folio_cita, hora_inicio, hora_fin
+    FROM citas
+    WHERE fecha_cita = ?
+      AND estado IN ('PROGRAMADA', 'REPROGRAMADA')
+      AND (id_medico = ? OR id_paciente = ?)
+      AND id_cita <> ?
+      AND hora_inicio < ? AND hora_fin > ?
+    LIMIT 1
+  `).get(fecha, idMedico, idPaciente, idExcluir, fin, inicio);
+}
+
+function responderTraslape(res, cita) {
+  return sendJson(res, 409, {
+    error_id: 'ERR-04',
+    mensaje: `Conflicto de horario con la cita ${cita.folio_cita} (${cita.hora_inicio} - ${cita.hora_fin}). El médico o el paciente ya tiene una cita en ese horario.`
+  });
+}
+
 function esDiaLaboralLunesAViernes(fechaStr) {
   const d = new Date(fechaStr + 'T12:00:00');
   const day = d.getDay(); // 0 = Domingo, 6 = Sábado
@@ -81,6 +111,11 @@ function obtenerFechaHoyLocal() {
 }
 
 function validarFechaYHoraNoPasada(fechaStr, horaStr) {
+  const fecha = new Date(fechaStr + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaStr) || Number.isNaN(fecha.getTime()) ||
+      fecha.toISOString().slice(0, 10) !== fechaStr || !/^([01]\d|2[0-3]):[0-5]\d$/.test(horaStr)) {
+    return 'Seleccione una fecha y hora válidas.';
+  }
   const hoy = obtenerFechaHoyLocal();
   if (fechaStr < hoy) {
     return `ERR-03: No se pueden agendar ni reprogramar citas en fechas pasadas (${fechaStr} es anterior a hoy ${hoy}).`;
@@ -186,6 +221,8 @@ function initDatabase() {
     insMed.run('MED-ESP-03', 'Dr. Fernando Guzmán Laredo', 'ESPECIALISTA', 4, '5981234', 'Universidad de Guadalajara (UdeG)', '09:00', '20:00', '55-4123-9004', 1700.0, 1);
     insMed.run('MED-ESP-04', 'Dra. Claudia Domínguez Mena', 'ESPECIALISTA', 13, '6123984', 'Tecnológico de Monterrey (ITESM)', '09:00', '20:00', '55-4123-9013', 1600.0, 1);
   }
+
+  completarEspecialistasDeDemostracion();
 
   // Catálogo de Medicamentos (Distribución libre/general vs Controlados)
   // Precio público incluye margen del 18% (entre 15% y 20% indicado por el profesor)
@@ -356,10 +393,10 @@ function initDatabase() {
         motivo_consulta, estado, token_reprogramacion
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
-    insCita.run('CIT-2026-0001', 1, 1, 'GENERAL', null, null, '2026-11-20', '09:30', '09:50', 20, 'Control de presión arterial y cefalea matutina', 'ATENDIDA', 'TOK-0001');
-    insCita.run('CIT-2026-0002', 2, 1, 'GENERAL', null, null, '2026-11-20', '10:00', '10:20', 20, 'Dolor faríngeo y fiebre moderada de 2 días', 'PROGRAMADA', 'TOK-0002');
-    insCita.run('CIT-2026-0003', 3, 2, 'GENERAL', null, null, '2026-11-20', '11:00', '11:20', 20, 'Revisión pediátrica general y actualización de cartilla', 'PROGRAMADA', 'TOK-0003');
-    insCita.run('CIT-2026-0004', 4, 1, 'GENERAL', null, null, '2026-11-23', '12:00', '12:30', 30, 'Seguimiento glucémico y valoración geriátrica', 'PROGRAMADA', 'TOK-0004');
+    insCita.run('CIT-2026-0001', 1, 1, 'GENERAL', null, null, '2026-12-09', '09:30', '09:50', 20, 'Control de presión arterial y cefalea matutina', 'ATENDIDA', 'TOK-0001');
+    insCita.run('CIT-2026-0002', 2, 1, 'GENERAL', null, null, '2026-12-09', '10:00', '10:20', 20, 'Dolor faríngeo y fiebre moderada de 2 días', 'PROGRAMADA', 'TOK-0002');
+    insCita.run('CIT-2026-0003', 3, 2, 'GENERAL', null, null, '2026-12-09', '11:00', '11:20', 20, 'Revisión pediátrica general y actualización de cartilla', 'PROGRAMADA', 'TOK-0003');
+    insCita.run('CIT-2026-0004', 4, 1, 'GENERAL', null, null, '2026-12-09', '12:00', '12:30', 30, 'Seguimiento glucémico y valoración geriátrica', 'PROGRAMADA', 'TOK-0004');
 
     // Consulta médica de la cita 1
     const insCons = db.prepare(`
@@ -375,7 +412,7 @@ function initDatabase() {
       1,
       1,
       1,
-      '2026-11-20 09:45:00',
+      '2026-12-09 09:45:00',
       78.5,
       174.0,
       '145/92',
@@ -422,9 +459,9 @@ function initDatabase() {
       1,
       1,
       1,
-      '2026-11-20',
-      '2026-11-20',
-      '2026-11-23',
+      '2026-12-09',
+      '2026-12-09',
+      '2026-12-12',
       'Hipertensión Arterial Sistémica (CIE-10: I10) + Cefalea',
       78.5,
       174.0,
@@ -455,7 +492,7 @@ function initDatabase() {
       'SMS_WHATSAPP',
       '55-3011-2234',
       'CITA_AGENDADA',
-      '[Complejo Hospitalario] Hola Laura Méndez Pérez, tu cita CIT-2026-0002 con Dr. Alejandro Ramírez Mendoza fue agendada para el 2026-11-20 a las 10:00 hrs.',
+      '[Complejo Hospitalario] Hola Laura Méndez Pérez, tu cita CIT-2026-0002 con Dr. Alejandro Ramírez Mendoza fue agendada para el 2026-12-09 a las 10:00 hrs.',
       'http://localhost:3000/?reprogramar=TOK-0002'
     );
 
@@ -487,9 +524,51 @@ function initDatabase() {
         cantidad, costo_unitario, importe_neto
       ) VALUES (?, ?, ?, ?, ?, ?, ?)
     `);
-    insFacDet.run(1, 'CONSULTA_GENERAL', 'Honorarios Médicos - Consulta de Medicina General (Dr. Alejandro Ramírez)', '2026-11-20', 1, 500.00, 500.00);
-    insFacDet.run(1, 'MEDICAMENTO', 'Losartán Potásico 50 mg (Caja c/30 tabletas - Incluye margen farmacia 18%)', '2026-11-20', 1, 129.80, 129.80);
-    insFacDet.run(1, 'MEDICAMENTO', 'Paracetamol 500 mg (Caja c/20 tabletas - Incluye margen farmacia 18%)', '2026-11-20', 1, 47.20, 47.20);
+    insFacDet.run(1, 'CONSULTA_GENERAL', 'Honorarios Médicos - Consulta de Medicina General (Dr. Alejandro Ramírez)', '2026-12-09', 1, 500.00, 500.00);
+    insFacDet.run(1, 'MEDICAMENTO', 'Losartán Potásico 50 mg (Caja c/30 tabletas - Incluye margen farmacia 18%)', '2026-12-09', 1, 129.80, 129.80);
+    insFacDet.run(1, 'MEDICAMENTO', 'Paracetamol 500 mg (Caja c/20 tabletas - Incluye margen farmacia 18%)', '2026-12-09', 1, 47.20, 47.20);
+  }
+}
+
+function completarEspecialistasDeDemostracion() {
+  const especialidades = db.prepare(`
+    SELECT e.id_especialidad, e.codigo, e.nombre, e.costo_consulta,
+           COUNT(m.id_medico) AS disponibles
+    FROM cat_especialidades e
+    LEFT JOIN medicos m ON m.id_especialidad = e.id_especialidad
+      AND m.tipo_medico = 'ESPECIALISTA' AND m.disponible = 1
+    WHERE e.activo = 1
+    GROUP BY e.id_especialidad
+    HAVING COUNT(m.id_medico) < 2
+  `);
+  const codigoExistente = db.prepare('SELECT 1 FROM medicos WHERE codigo_medico = ? OR cedula_profesional = ?');
+  const insertar = db.prepare(`
+    INSERT INTO medicos (
+      codigo_medico, nombre_completo, tipo_medico, id_especialidad,
+      cedula_profesional, institucion_egreso, horario_inicio, horario_fin,
+      telefono_contacto, honorarios_base, disponible
+    ) VALUES (?, ?, 'ESPECIALISTA', ?, ?, 'Datos ficticios de demostración',
+             '09:00', '20:00', 'Sin teléfono de contacto', ?, 1)
+  `);
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const especialidad of especialidades.all()) {
+      let numero = 1;
+      for (let disponibles = especialidad.disponibles; disponibles < 2;) {
+        const codigo = `MED-DEMO-${especialidad.codigo}-${numero}`;
+        const cedula = `DEMO-${especialidad.codigo}-${numero}`;
+        const nombre = `Especialista de demostración ${numero} · ${especialidad.nombre}`;
+        numero++;
+        if (codigoExistente.get(codigo, cedula)) continue;
+        insertar.run(codigo, nombre, especialidad.id_especialidad, cedula, especialidad.costo_consulta);
+        disponibles++;
+      }
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
   }
 }
 
@@ -1085,8 +1164,6 @@ async function handleApi(req, res, parsedUrl) {
   const matchCartilla = pathname.match(/^\/api\/pacientes\/(\d+)\/cartilla$/);
   if (method === 'GET' && matchCartilla) {
     const idPaciente = Number(matchCartilla[1]);
-    const rolSolicitante = parsedUrl.searchParams.get('rol') || 'PACIENTE';
-
     sincronizarCategoriasCartilla();
     const paciente = db.prepare(`
       SELECT p.*,
@@ -1124,18 +1201,6 @@ async function handleApi(req, res, parsedUrl) {
       ORDER BY r.id_receta DESC
     `).all(idPaciente);
 
-    // RN-07: Solo si el rol es MEDICO_GENERAL se adjunta el expediente clínico de consultas_medicas
-    let expedienteClinico = null;
-    if (rolSolicitante === 'MEDICO_GENERAL') {
-      expedienteClinico = db.prepare(`
-        SELECT cm.*, m.nombre_completo as medico_nombre
-        FROM consultas_medicas cm
-        JOIN medicos m ON cm.id_medico = m.id_medico
-        WHERE cm.id_paciente = ?
-        ORDER BY cm.fecha_hora_atencion DESC
-      `).all(idPaciente);
-    }
-
     return sendJson(res, 200, {
       paciente: {
         ...paciente,
@@ -1145,10 +1210,8 @@ async function handleApi(req, res, parsedUrl) {
       historial_citas: citas,
       recetas,
       notificaciones,
-      expediente_clinico: expedienteClinico,
-      nota_privacidad: rolSolicitante === 'PACIENTE'
-        ? 'RN-07: Vista de Paciente. Se muestra la Cartilla Médica y el Historial de Citas (el expediente clínico de notas médicas es de acceso exclusivo para el personal médico).'
-        : 'Vista Médica Autorizada.'
+      expediente_clinico: null,
+      nota_privacidad: 'La cartilla muestra información personal, vacunas, recetas e historial de citas.'
     });
   }
 
@@ -1235,8 +1298,17 @@ async function handleApi(req, res, parsedUrl) {
       });
     }
 
+    if (!['GENERAL', 'ESPECIALIDAD'].includes(tipoCita)) {
+      return sendJson(res, 400, { error_id: 'ERR-03', mensaje: 'Seleccione un tipo de cita válido.' });
+    }
+    const pac = db.prepare('SELECT * FROM pacientes WHERE id_paciente = ?').get(idPaciente);
+    if (!pac) return sendJson(res, 404, { error_id: 'ERR-04', mensaje: 'Paciente no encontrado.' });
+    const med = db.prepare('SELECT * FROM medicos WHERE id_medico = ?').get(idMedico);
+    let idEspecialidad = null;
+    let idReferencia = null;
+
     // Validar duración entre 15 y 30 minutos (RN-03)
-    if (duracionMin < 15 || duracionMin > 30) {
+    if (!Number.isInteger(duracionMin) || duracionMin < 15 || duracionMin > 30) {
       return sendJson(res, 400, {
         error_id: 'ERR-03',
         mensaje: 'ERR-03: La duración de una consulta médica debe ser de entre 15 y 30 minutos.'
@@ -1261,12 +1333,12 @@ async function handleApi(req, res, parsedUrl) {
     }
 
     const horaFin = sumarMinutosHora(horaInicio, duracionMin);
-    const minInicio = horaAMinutos(horaInicio);
-    const minFin = horaAMinutos(horaFin);
-
     if (tipoCita === 'GENERAL') {
+      if (!med?.disponible || med.tipo_medico !== 'GENERAL') {
+        return sendJson(res, 400, { error_id: 'ERR-03', mensaje: 'Seleccione un médico general disponible.' });
+      }
       // RN-03: Horario de consulta general de 09:00 a 16:00 hrs
-      if (minInicio < horaAMinutos('09:00') || minFin > horaAMinutos('16:00')) {
+      if (!horarioConsultaValido(tipoCita, horaInicio, horaFin)) {
         return sendJson(res, 400, {
           error_id: 'ERR-03',
           mensaje: 'ERR-03: El horario de Consulta de Medicina General es estrictamente de 09:00 a 16:00 hrs (Lunes a Viernes).'
@@ -1274,11 +1346,11 @@ async function handleApi(req, res, parsedUrl) {
       }
     } else if (tipoCita === 'ESPECIALIDAD') {
       // RN-05: Para agendar especialidad en Recepción es OBLIGATORIA una Solicitud de Referencia previa del Médico General
-      const idReferencia = Number(body.id_referencia_origen || 0);
+      idReferencia = Number(body.id_referencia_origen || 0);
       if (!idReferencia) {
         return sendJson(res, 400, {
           error_id: 'ERR-05',
-          mensaje: 'ERR-05: No se puede agendar cita de Especialidad en Recepción sin una Solicitud de Referencia previa emitida por un Médico General (RN-05).'
+          mensaje: 'No se puede agendar una cita de especialidad sin una solicitud de referencia previa emitida por un Médico General.'
         });
       }
       const refExiste = db.prepare('SELECT * FROM referencias_especialidad WHERE id_referencia = ? AND id_paciente = ?').get(idReferencia, idPaciente);
@@ -1288,10 +1360,16 @@ async function handleApi(req, res, parsedUrl) {
           mensaje: 'ERR-05: La referencia a especialidad indicada no existe o no pertenece al paciente seleccionado.'
         });
       }
+      if (refExiste.estado !== 'PENDIENTE_CITA') {
+        return sendJson(res, 409, { error_id: 'ERR-05', mensaje: 'Esta referencia ya se utilizó para agendar una cita.' });
+      }
+      idEspecialidad = refExiste.id_especialidad_destino;
+      if ((body.id_especialidad != null && Number(body.id_especialidad) !== idEspecialidad) ||
+          !med?.disponible || med.tipo_medico !== 'ESPECIALISTA' || med.id_especialidad !== idEspecialidad) {
+        return sendJson(res, 400, { error_id: 'ERR-05', mensaje: 'Seleccione un especialista disponible de la especialidad indicada en la referencia.' });
+      }
       // Horario de consulta de especialidad: 09:00 a 14:00 (matutino) o 15:00 a 20:00 (vespertino)
-      const enMatutino = minInicio >= horaAMinutos('09:00') && minFin <= horaAMinutos('14:00');
-      const enVespertino = minInicio >= horaAMinutos('15:00') && minFin <= horaAMinutos('20:00');
-      if (!enMatutino && !enVespertino) {
+      if (!horarioConsultaValido(tipoCita, horaInicio, horaFin)) {
         return sendJson(res, 400, {
           error_id: 'ERR-03',
           mensaje: 'ERR-03: El horario de Consulta de Especialidad es de 09:00 a 14:00 hrs (Matutino) y de 15:00 a 20:00 hrs (Vespertino).'
@@ -1299,24 +1377,8 @@ async function handleApi(req, res, parsedUrl) {
       }
     }
 
-    // RN-04: Validar que NO exista solapamiento de horario para el mismo médico ni para el mismo paciente
-    const citasDia = db.prepare(`
-      SELECT * FROM citas
-      WHERE fecha_cita = ?
-        AND estado IN ('PROGRAMADA', 'REPROGRAMADA')
-        AND (id_medico = ? OR id_paciente = ?)
-    `).all(fechaCita, idMedico, idPaciente);
-
-    for (const c of citasDia) {
-      const cIni = horaAMinutos(c.hora_inicio);
-      const cFin = horaAMinutos(c.hora_fin);
-      if (minInicio < cFin && minFin > cIni) {
-        return sendJson(res, 409, {
-          error_id: 'ERR-04',
-          mensaje: `ERR-04: Conflicto de horario detectado con la cita ${c.folio_cita} (${c.hora_inicio} - ${c.hora_fin}). Las citas no pueden solaparse (RN-04).`
-        });
-      }
-    }
+    const conflicto = buscarTraslape(fechaCita, horaInicio, horaFin, idMedico, idPaciente);
+    if (conflicto) return responderTraslape(res, conflicto);
 
     const totalCitas = db.prepare('SELECT COUNT(*) as c FROM citas').get().c + 1;
     const folioCita = `CIT-2026-${String(totalCitas).padStart(4, '0')}`;
@@ -1329,40 +1391,36 @@ async function handleApi(req, res, parsedUrl) {
         motivo_consulta, estado, token_reprogramacion
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PROGRAMADA', ?)
     `);
-    const info = ins.run(
-      folioCita,
-      idPaciente,
-      idMedico,
-      tipoCita,
-      body.id_especialidad ? Number(body.id_especialidad) : null,
-      body.id_referencia_origen ? Number(body.id_referencia_origen) : null,
-      fechaCita,
-      horaInicio,
-      horaFin,
-      duracionMin,
-      motivo,
-      token
-    );
-
-    if (tipoCita === 'ESPECIALIDAD' && body.id_referencia_origen) {
-      db.prepare("UPDATE referencias_especialidad SET estado = 'CITA_AGENDADA' WHERE id_referencia = ?")
-        .run(Number(body.id_referencia_origen));
-    }
-
-    // Enviar notificación SMS / WhatsApp automática al paciente (RN-10)
-    const pac = db.prepare('SELECT * FROM pacientes WHERE id_paciente = ?').get(idPaciente);
-    const med = db.prepare('SELECT * FROM medicos WHERE id_medico = ?').get(idMedico);
     const linkBot = `${obtenerBaseUrl(req)}/?reprogramar=${token}`;
     const msgSms = `[Complejo Hospitalario] Hola ${pac.nombre_completo}, tu cita ${folioCita} (${tipoCita}) con ${med.nombre_completo} ha sido agendada para el ${fechaCita} de ${horaInicio} a ${horaFin} hrs.`;
 
-    db.prepare(`
-      INSERT INTO notificaciones_sms (id_paciente, id_cita, canal, telefono_destino, tipo_evento, mensaje, link_bot_reprogramacion)
-      VALUES (?, ?, 'SMS_WHATSAPP', ?, 'CITA_AGENDADA', ?, ?)
-    `).run(idPaciente, info.lastInsertRowid, pac.telefono, msgSms, linkBot);
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      if (idReferencia) {
+        const uso = db.prepare("UPDATE referencias_especialidad SET estado = 'CITA_AGENDADA' WHERE id_referencia = ? AND estado = 'PENDIENTE_CITA'")
+          .run(idReferencia);
+        if (uso.changes !== 1) {
+          db.exec('ROLLBACK');
+          return sendJson(res, 409, { error_id: 'ERR-05', mensaje: 'Esta referencia ya se utilizó para agendar una cita.' });
+        }
+      }
+      const info = ins.run(
+        folioCita, idPaciente, idMedico, tipoCita, idEspecialidad, idReferencia,
+        fechaCita, horaInicio, horaFin, duracionMin, motivo, token
+      );
+      db.prepare(`
+        INSERT INTO notificaciones_sms (id_paciente, id_cita, canal, telefono_destino, tipo_evento, mensaje, link_bot_reprogramacion)
+        VALUES (?, ?, 'SMS_WHATSAPP', ?, 'CITA_AGENDADA', ?, ?)
+      `).run(idPaciente, info.lastInsertRowid, pac.telefono, msgSms, linkBot);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
 
     return sendJson(res, 201, {
       mensaje_id: 'MSG-03',
-      mensaje: `Cita ${folioCita} agendada exitosamente. Se envió notificación SMS/WhatsApp al teléfono ${pac.telefono}.`,
+      mensaje: `Cita ${folioCita} agendada exitosamente. La notificación quedó disponible en el portal del paciente.`,
       folio_cita: folioCita,
       notificacion_sms: msgSms
     });
@@ -1383,12 +1441,22 @@ async function handleApi(req, res, parsedUrl) {
     }
 
     const nuevoMed = db.prepare('SELECT * FROM medicos WHERE id_medico = ?').get(idNuevoMedico);
+    if (!['PROGRAMADA', 'REPROGRAMADA'].includes(cita.estado)) {
+      return sendJson(res, 409, { error_id: 'ERR-04', mensaje: 'Sólo se pueden reasignar citas activas.' });
+    }
+    const tipoMedico = cita.tipo_cita === 'GENERAL' ? 'GENERAL' : 'ESPECIALISTA';
+    if (!nuevoMed?.disponible || nuevoMed.tipo_medico !== tipoMedico ||
+        (tipoMedico === 'ESPECIALISTA' && nuevoMed.id_especialidad !== cita.id_especialidad)) {
+      return sendJson(res, 400, { error_id: 'ERR-04', mensaje: 'Seleccione un médico disponible del área correspondiente.' });
+    }
+    const conflicto = buscarTraslape(cita.fecha_cita, cita.hora_inicio, cita.hora_fin, idNuevoMedico, cita.id_paciente, idCita);
+    if (conflicto) return responderTraslape(res, conflicto);
     const pac = db.prepare('SELECT * FROM pacientes WHERE id_paciente = ?').get(cita.id_paciente);
 
     db.prepare("UPDATE citas SET id_medico = ?, estado = 'REPROGRAMADA' WHERE id_cita = ?").run(idNuevoMedico, idCita);
 
     const linkBot = `${obtenerBaseUrl(req)}/?reprogramar=${cita.token_reprogramacion}`;
-    const msgSms = `[ALERTA SMS/BOT Hospital] Hola ${pac.nombre_completo}, por ausencia médica tu cita ${cita.folio_cita} del ${cita.fecha_cita} (${cita.hora_inicio}) fue reasignada a ${nuevoMed.nombre_completo}. Si deseas cambiar la fecha, ingresa al link de autogestión: ${linkBot} o llama al 55-8000-2400.`;
+    const msgSms = `[Notificación de cita] Hola ${pac.nombre_completo}, por ausencia médica tu cita ${cita.folio_cita} del ${cita.fecha_cita} (${cita.hora_inicio}) fue reasignada a ${nuevoMed.nombre_completo}. Puedes cambiar la fecha desde el enlace de autogestión: ${linkBot}.`;
 
     db.prepare(`
       INSERT INTO notificaciones_sms (id_paciente, id_cita, canal, telefono_destino, tipo_evento, mensaje, link_bot_reprogramacion)
@@ -1397,7 +1465,7 @@ async function handleApi(req, res, parsedUrl) {
 
     return sendJson(res, 200, {
       mensaje_id: 'MSG-04',
-      mensaje: `Cita ${cita.folio_cita} reasignada a ${nuevoMed.nombre_completo}. Notificación SMS/Bot enviada a ${pac.telefono}.`,
+      mensaje: `Cita ${cita.folio_cita} reasignada a ${nuevoMed.nombre_completo}. La notificación quedó disponible en el portal del paciente.`,
       notificacion_sms: msgSms,
       link_bot: linkBot
     });
@@ -1427,11 +1495,19 @@ async function handleApi(req, res, parsedUrl) {
     }
 
     const nuevaHoraFin = sumarMinutosHora(nuevaHora, cita.duracion_min);
+    if (!['PROGRAMADA', 'REPROGRAMADA'].includes(cita.estado)) {
+      return sendJson(res, 409, { error_id: 'ERR-04', mensaje: 'Sólo se pueden reprogramar citas activas.' });
+    }
+    if (!horarioConsultaValido(cita.tipo_cita, nuevaHora, nuevaHoraFin)) {
+      return sendJson(res, 400, { error_id: 'ERR-03', mensaje: 'La cita debe quedar dentro del horario de atención.' });
+    }
+    const conflicto = buscarTraslape(nuevaFecha, nuevaHora, nuevaHoraFin, cita.id_medico, cita.id_paciente, idCita);
+    if (conflicto) return responderTraslape(res, conflicto);
     db.prepare("UPDATE citas SET fecha_cita = ?, hora_inicio = ?, hora_fin = ?, estado = 'REPROGRAMADA' WHERE id_cita = ?")
       .run(nuevaFecha, nuevaHora, nuevaHoraFin, idCita);
 
     const pac = db.prepare('SELECT * FROM pacientes WHERE id_paciente = ?').get(cita.id_paciente);
-    const msgSms = `[Confirmación Bot SMS] Tu cita ${cita.folio_cita} ha sido reprogramada exitosamente para el ${nuevaFecha} de ${nuevaHora} a ${nuevaHoraFin} hrs.`;
+    const msgSms = `[Confirmación de cambio] Tu cita ${cita.folio_cita} ha sido reprogramada exitosamente para el ${nuevaFecha} de ${nuevaHora} a ${nuevaHoraFin} hrs.`;
 
     db.prepare(`
       INSERT INTO notificaciones_sms (id_paciente, id_cita, canal, telefono_destino, tipo_evento, mensaje, link_bot_reprogramacion)
@@ -1527,7 +1603,10 @@ async function handleApi(req, res, parsedUrl) {
       return sendJson(res, 404, { error_id: 'ERR-04', mensaje: 'La cita indicada no existe.' });
     }
     if (cita.estado === 'ATENDIDA') {
-      return sendJson(res, 409, { error_id: 'ERR-04', mensaje: 'Esta cita ya fue atendida y cuenta con nota clínica.' });
+      return sendJson(res, 409, { error_id: 'ERR-04', mensaje: 'Esta cita ya está marcada como atendida.' });
+    }
+    if (!['PROGRAMADA', 'REPROGRAMADA'].includes(cita.estado)) {
+      return sendJson(res, 409, { error_id: 'ERR-04', mensaje: 'Sólo se puede registrar una consulta para una cita activa.' });
     }
 
     const peso = Number(body.peso_registrado_kg || 70);
@@ -1687,7 +1766,7 @@ async function handleApi(req, res, parsedUrl) {
       if (medico.tipo_medico === 'GENERAL' && medFarm.es_controlado === 1) {
         return sendJson(res, 403, {
           error_id: 'ERR-06',
-          mensaje: `ERR-06 (RN-08): Permiso denegado. El medicamento "${medFarm.nombre_generico}" es CONTROLADO (psicotrópico/oncológico/inmunosupresor) y solo puede ser prescrito por un Médico Especialista con autorización del Director.`
+          mensaje: `No se puede emitir la receta: el medicamento "${medFarm.nombre_generico}" es controlado y sólo puede ser prescrito por un Médico Especialista.`
         });
       }
     }

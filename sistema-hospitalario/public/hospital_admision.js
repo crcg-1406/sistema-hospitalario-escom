@@ -135,7 +135,7 @@ function renderSelectoresGenerales() {
   cambioTipoCita();
 
   // Citas activas para reasignar por falta de médico
-  const citasActivas = estadoGlobal.citas.filter(c => c.estado === 'PROGRAMADA' || c.estado === 'REPROGRAMADA');
+  const citasActivas = estadoGlobal.citas.filter(esCitaActiva);
   document.getElementById('reasig-cita').innerHTML = citasActivas
     .map(c => `<option value="${c.id_cita}">${c.folio_cita} · ${c.paciente_nombre} (${c.fecha_cita} ${c.hora_inicio}) — Médico actual: ${c.medico_nombre}</option>`)
     .join('');
@@ -149,7 +149,7 @@ function renderSelectoresGenerales() {
     .map(e => `<option value="${e.id_especialidad}">${e.codigo} — ${e.nombre} ($${e.costo_consulta} MXN)</option>`)
     .join('');
 
-  // Medicamentos en receta NOM-024 (mostrando libres vs controlados para demostrar RN-08)
+  // Medicamentos disponibles para receta
   document.getElementById('rec-medicamento').innerHTML = estadoGlobal.medicamentos
     .map(m => {
       const tag = m.es_controlado ? ' [CONTROLADO - SOLO ESPECIALISTA]' : ' [DISTRIBUCIÓN GENERAL]';
@@ -181,7 +181,7 @@ function cambioTipoCita() {
 
   if (tipo === 'GENERAL') {
     grupoRef.style.display = 'none';
-    const medGen = estadoGlobal.medicos.filter(m => m.tipo_medico === 'GENERAL');
+    const medGen = estadoGlobal.medicos.filter(m => m.tipo_medico === 'GENERAL' && m.disponible);
     selMed.innerHTML = medGen
       .map(m => `<option value="${m.id_medico}">${m.nombre_completo} (Medicina General · ${m.horario_inicio}-${m.horario_fin})</option>`)
       .join('');
@@ -196,10 +196,6 @@ function cambioTipoCita() {
         .map(r => `<option value="${r.id_referencia}" data-pac="${r.id_paciente}" data-esp="${r.id_especialidad_destino}">${r.folio_referencia} · ${r.paciente_nombre} -> ${r.especialidad_nombre}</option>`)
         .join('');
     }
-    const medEsp = estadoGlobal.medicos.filter(m => m.tipo_medico === 'ESPECIALISTA');
-    selMed.innerHTML = medEsp
-      .map(m => `<option value="${m.id_medico}">${m.nombre_completo} (Especialista en ${m.especialidad_nombre})</option>`)
-      .join('');
     seleccionarReferenciaEspecialidad();
   }
 }
@@ -210,6 +206,13 @@ function seleccionarReferenciaEspecialidad() {
   if (opt && opt.dataset.pac) {
     document.getElementById('cita-paciente').value = opt.dataset.pac;
   }
+  const idEspecialidad = Number(opt?.dataset.esp);
+  const especialistas = estadoGlobal.medicos.filter(m =>
+    m.tipo_medico === 'ESPECIALISTA' && m.disponible && m.id_especialidad === idEspecialidad
+  );
+  document.getElementById('cita-medico').innerHTML = especialistas.length
+    ? especialistas.map(m => `<option value="${m.id_medico}">${m.nombre_completo} · ${m.especialidad_nombre}</option>`).join('')
+    : `<option value="">${idEspecialidad ? 'Sin especialistas disponibles para esta referencia' : 'Selecciona una referencia primero'}</option>`;
 }
 
 // ============================================================================
@@ -302,7 +305,7 @@ function renderTablaFacturas() {
         <td><strong>$${Number(f.total).toFixed(2)} MXN</strong></td>
         <td>
           <button class="btn btn-sm btn-outline" onclick="verFacturaModal(${f.id_factura})">
-            Ver Factura CFDI
+            Ver factura digital
           </button>
         </td>
       </tr>
@@ -504,19 +507,24 @@ async function emitirFactura(e) {
 }
 
 // ============================================================================
-// MÓDULO DE MÉDICO GENERAL (ACT-03)
+// MÓDULO DE MÉDICO GENERAL
 // ============================================================================
-async function cargarDatosMedicoActivo() {
-  const sel = document.getElementById('selector-medico-activo');
-  if (!sel || !sel.value) return;
-  const idMedico = Number(sel.value);
+function esCitaActiva(cita) {
+  return cita.estado === 'PROGRAMADA' || cita.estado === 'REPROGRAMADA';
+}
 
-  // RN-07: Solo filtramos las citas y consultas asignadas a este Médico General
-  const misCitas = estadoGlobal.citas.filter(c => c.id_medico === idMedico);
+function renderAgendaMedico() {
+  const idMedico = Number(document.getElementById('selector-medico-activo').value);
+  const selectorFecha = document.getElementById('agenda-fecha');
+  const fecha = selectorFecha.value || obtenerFechaLocalStr();
+  selectorFecha.value = fecha;
+  const misCitas = estadoGlobal.citas
+    .filter(c => c.id_medico === idMedico && c.fecha_cita === fecha)
+    .sort((a, b) => a.hora_inicio.localeCompare(b.hora_inicio));
   const tbody = document.getElementById('tabla-citas-medico');
 
   if (misCitas.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted)">No tiene citas asignadas en su agenda actual.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted)">No hay citas asignadas para esta fecha.</td></tr>';
   } else {
     tbody.innerHTML = misCitas
       .map(c => `
@@ -527,9 +535,9 @@ async function cargarDatosMedicoActivo() {
           <td>${c.motivo_consulta}</td>
           <td><span class="badge ${c.estado === 'ATENDIDA' ? 'badge-green' : 'badge-blue'}">${c.estado}</span></td>
           <td>
-            ${c.estado !== 'ATENDIDA'
+            ${esCitaActiva(c)
               ? `<button class="btn btn-sm btn-secondary" onclick="seleccionarCitaParaAtender(${c.id_cita})">Atender</button>`
-              : '<small style="color:var(--success); font-weight:700;">Atendida</small>'
+              : '<span aria-hidden="true">—</span>'
             }
           </td>
         </tr>
@@ -538,19 +546,29 @@ async function cargarDatosMedicoActivo() {
   }
 
   // Selector de citas pendientes para el formulario de consulta
-  const pendientes = misCitas.filter(c => c.estado !== 'ATENDIDA');
+  const pendientes = misCitas.filter(esCitaActiva);
   const selConsCita = document.getElementById('cons-cita');
+  const idSeleccionado = Number(selConsCita.value);
   if (pendientes.length === 0) {
     selConsCita.innerHTML = '<option value="">-- Sin citas pendientes por atender --</option>';
   } else {
     selConsCita.innerHTML = pendientes
       .map(c => `<option value="${c.id_cita}" data-peso="${c.peso_kg}" data-talla="${c.talla_cm}">${c.folio_cita} — ${c.paciente_nombre} (${c.fecha_cita} ${c.hora_inicio})</option>`)
       .join('');
+    if (pendientes.some(c => c.id_cita === idSeleccionado)) selConsCita.value = idSeleccionado;
     prellenarSignosCita();
   }
+}
 
-  // Consultas atendidas por este médico (RN-07)
+async function cargarDatosMedicoActivo() {
+  const sel = document.getElementById('selector-medico-activo');
+  renderAgendaMedico();
+  if (!sel.value) return;
+  const idMedico = Number(sel.value);
+
+  // Consultas atendidas por el médico seleccionado
   const resCons = await fetch(`/api/consultas?id_medico=${idMedico}`).then(r => r.json());
+  if (Number(sel.value) !== idMedico) return;
   document.getElementById('rec-consulta').innerHTML = resCons
     .map(cm => `<option value="${cm.id_consulta}">${cm.folio_consulta} · ${cm.paciente_nombre} — Diagnóstico: ${cm.diagnostico}</option>`)
     .join('');
@@ -713,7 +731,7 @@ async function registrarVacunaMedico(e) {
 }
 
 // ============================================================================
-// PORTAL DEL PACIENTE (ACT-01) - CARTILLA MÉDICA Y BOT SMS
+// PORTAL DEL PACIENTE - CARTILLA MÉDICA Y REPROGRAMACIÓN
 // ============================================================================
 async function cargarCartillaPacienteActivo() {
   const sel = document.getElementById('selector-paciente-activo');
@@ -761,7 +779,7 @@ async function cargarCartillaPacienteActivo() {
       .join('');
   }
 
-  // Tabla Historial de Citas (RN-07: Sin acceso al expediente clínico interno)
+  // Tabla de historial de citas
   const tbCit = document.getElementById('cart-tabla-citas');
   if (data.historial_citas.length === 0) {
     tbCit.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted)">Sin historial de citas registradas.</td></tr>';
@@ -779,16 +797,16 @@ async function cargarCartillaPacienteActivo() {
       .join('');
   }
 
-  // Notificaciones SMS
+  // Notificaciones registradas en el portal
   const contSms = document.getElementById('cart-lista-sms');
   if (data.notificaciones.length === 0) {
-    contSms.innerHTML = '<div style="color:var(--text-muted)">No tiene notificaciones SMS registradas.</div>';
+    contSms.innerHTML = '<div style="color:var(--text-muted)">No tiene notificaciones registradas.</div>';
   } else {
     contSms.innerHTML = data.notificaciones
       .map(n => `
         <div style="padding:0.8rem; background:#f8fafc; border-left:4px solid var(--primary); border-radius:8px; font-size:0.85rem; overflow-wrap:anywhere; word-break:break-word;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.25rem; color:var(--text-muted); font-size:0.76rem; margin-bottom:0.25rem;">
-            <span><strong>${n.canal}</strong> · ${n.tipo_evento}</span>
+            <span><strong>Notificación del sistema</strong> · ${n.tipo_evento}</span>
             <span>${n.fecha_envio}</span>
           </div>
           <div>${n.mensaje}</div>
@@ -798,7 +816,7 @@ async function cargarCartillaPacienteActivo() {
   }
 
   // Selector de citas activas en el Bot de Reprogramación
-  const citasActPac = data.historial_citas.filter(c => c.estado !== 'ATENDIDA');
+  const citasActPac = data.historial_citas.filter(esCitaActiva);
   const selBot = document.getElementById('bot-cita');
   if (citasActPac.length === 0) {
     selBot.innerHTML = '<option value="">-- No tiene citas pendientes por reprogramar --</option>';
@@ -958,7 +976,7 @@ function verFacturaModal(idFactura) {
     <div class="receta-nom024">
       <div class="receta-header">
         <div>
-          <span class="badge badge-green">COMPROBANTE FISCAL DIGITAL POR INTERNET (CFDI 4.0)</span>
+          <span class="badge badge-green">FACTURA DIGITAL</span>
           <h2 style="color:var(--primary-dark); margin-top:0.35rem;">${inst.nombre}</h2>
           <div style="font-size:0.82rem; color:#475569;">
             ${inst.domicilio}<br/>
@@ -1021,7 +1039,7 @@ async function manejarEnlaceBotReprogramacion() {
   const token = params.get('reprogramar');
   if (!token) return;
 
-  const cita = estadoGlobal.citas.find(c => c.token_reprogramacion === token);
+  const cita = estadoGlobal.citas.find(c => c.token_reprogramacion === token && esCitaActiva(c));
   if (!cita) return;
 
   document.getElementById('selector-paciente-activo').value = cita.id_paciente;
@@ -1029,7 +1047,7 @@ async function manejarEnlaceBotReprogramacion() {
   await cargarCartillaPacienteActivo();
   const selBot = document.getElementById('bot-cita');
   if (selBot) selBot.value = cita.id_cita;
-  mostrarToast(`Bot SMS activo para cita ${cita.folio_cita} (${cita.paciente_nombre}). Elija nueva fecha y hora si desea reprogramarla.`, 'success');
+  mostrarToast(`Autogestión activa para la cita ${cita.folio_cita} (${cita.paciente_nombre}). Elija nueva fecha y hora si desea reprogramarla.`, 'success');
 }
 
 function obtenerFechaLocalStr(dateObj = new Date()) {
